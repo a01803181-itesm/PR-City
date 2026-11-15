@@ -4,7 +4,7 @@ PR City simulation in Unity
 
 ## Project Tree Structure
 
-```bash
+```txt
 .
 |-- .gitignore
 |-- README.md
