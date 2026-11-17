@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PR-City Grid Map Editor | Mesa OrthogonalMooreGrid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Toolbar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">PR-CITY</span>
+      <div>
+        <h1>Grid Map Editor</h1>
+        <span class="subtitle">Mesa 3.3 OrthogonalMooreGrid &bull; city.json Builder</span>
+      </div>
+    </div>
+
+    <div class="toolbar-group">
+      <label class="field-inline" title="Grid Width (X axis)">
+        <span>W (X)</span>
+        <input type="number" id="input-width" value="38" min="1" max="200" />
+      </label>
+      <label class="field-inline" title="Grid Height (Z axis)">
+        <span>H (Z)</span>
+        <input type="number" id="input-height" value="54" min="1" max="200" />
+      </label>
+      <label class="field-checkbox" title="Wrap around edges (Torus)">
+        <input type="checkbox" id="input-torus" checked />
+        <span>Torus</span>
+      </label>
+      <button id="btn-resize" class="btn btn-secondary" title="Resize grid (preserves existing cells)">Apply Size</button>
+    </div>
+
+    <div class="toolbar-group">
+      <label class="field-inline" title="Coordinate label mode on rulers">
+        <span>Rulers</span>
+        <select id="select-ruler-mode">
+          <option value="both">Both (x,z &amp; Col,Row)</option>
+          <option value="xz">Unity (x, z) [0-idx]</option>
+          <option value="colrow">Diagram (Col, Row) [1-idx]</option>
+        </select>
+      </label>
+      <button id="btn-zoom-out" class="btn btn-icon" title="Zoom Out (-)">&minus;</button>
+      <span id="zoom-label" class="zoom-readout">100%</span>
+      <button id="btn-zoom-in" class="btn btn-icon" title="Zoom In (+)">+</button>
+      <button id="btn-zoom-fit" class="btn btn-secondary" title="Fit map in viewport">Fit</button>
+    </div>
+
+    <div class="toolbar-group">
+      <label class="field-checkbox" title="Overlay docs/architecture/city_map.png for tracing">
+        <input type="checkbox" id="toggle-overlay" />
+        <span>Ref Map</span>
+      </label>
+      <input type="range" id="slider-overlay-opacity" min="0" max="100" value="45" title="Reference Map Opacity" class="slider-compact" />
+    </div>
+
+    <div class="toolbar-group actions-right">
+      <button id="btn-undo" class="btn btn-secondary" title="Undo (Ctrl+Z)" disabled>Undo</button>
+      <button id="btn-redo" class="btn btn-secondary" title="Redo (Ctrl+Y)" disabled>Redo</button>
+      <button id="btn-validate" class="btn btn-secondary" title="Validate cell configurations">Validate</button>
+      <button id="btn-import" class="btn btn-secondary" title="Import an existing city.json file">Import JSON</button>
+      <input type="file" id="file-import" accept=".json,application/json" hidden />
+      <button id="btn-export" class="btn btn-primary" title="Export city.json">Export city.json</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Dock: Tools, Palette & Brush Presets -->
+    <aside class="sidebar sidebar-left">
+      <!-- Drawing Tools -->
+      <section class="panel">
+        <h2 class="panel-title">1. Drawing Tool</h2>
+        <div class="tool-grid" id="tool-buttons">
+          <button class="tool-btn active" data-tool="brush" title="Brush Paint (Shortcut: B) - Click or drag to paint cells">
+            <span class="tool-key">B</span>
+            <span>Brush</span>
+          </button>
+          <button class="tool-btn" data-tool="rect" title="Rectangle Fill (Shortcut: R) - Drag box to fill area">
+            <span class="tool-key">R</span>
+            <span>Rect Fill</span>
+          </button>
+          <button class="tool-btn" data-tool="select" title="Select / Inspect (Shortcut: V) - Click or drag-select cells to inspect">
+            <span class="tool-key">V</span>
+            <span>Select</span>
+          </button>
+          <button class="tool-btn" data-tool="edge" title="Border Edge Toggle (Shortcut: E) - Click directly on cell edges to toggle Side borders">
+            <span class="tool-key">E</span>
+            <span>Edge Tool</span>
+          </button>
+          <button class="tool-btn" data-tool="flow" title="Flow Drag Painter (Shortcut: F) - Drag along cells to set flow in drag direction">
+            <span class="tool-key">F</span>
+            <span>Flow Drag</span>
+          </button>
+          <button class="tool-btn" data-tool="picker" title="Eyedropper (Shortcut: I) - Copy cell configuration to brush">
+            <span class="tool-key">I</span>
+            <span>Eyedropper</span>
+          </button>
+        </div>
+
+        <div class="sub-options">
+          <div class="sub-title">Brush / Rect Applies:</div>
+          <div class="checkbox-row">
+            <label><input type="checkbox" id="apply-type" checked /> Type</label>
+            <label><input type="checkbox" id="apply-borders" checked /> Borders</label>
+            <label><input type="checkbox" id="apply-flow" checked /> Flow</label>
+          </div>
+          <label class="checkbox-block" title="When using Rect Fill, automatically place borders around the outer perimeter of the filled rectangle">
+            <input type="checkbox" id="rect-perimeter-borders" />
+            <span>Rect Fill: Auto-Outline Perimeter Borders</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Cell Type Palette -->
+      <section class="panel">
+        <h2 class="panel-title">2. Cell Type (CellType)</h2>
+        <div class="palette-list" id="cell-type-palette">
+          <button class="palette-btn active" data-type="ROAD">
+            <span class="swatch swatch-road"></span>
+            <div class="palette-info">
+              <strong>ROAD</strong>
+              <small>Vehicular Set[Side] flow</small>
+            </div>
+            <kbd>1</kbd>
+          </button>
+          <button class="palette-btn" data-type="PAVEMENT">
+            <span class="swatch swatch-pavement"></span>
+            <div class="palette-info">
+              <strong>PAVEMENT</strong>
+              <small>Sidewalk + optional PTL</small>
+            </div>
+            <kbd>2</kbd>
+          </button>
+          <button class="palette-btn" data-type="CROSSWALK">
+            <span class="swatch swatch-crosswalk"></span>
+            <div class="palette-info">
+              <strong>CROSSWALK</strong>
+              <small>Ped &amp; Veh flow + optional VTL</small>
+            </div>
+            <kbd>3</kbd>
+          </button>
+          <button class="palette-btn" data-type="PARK">
+            <span class="swatch swatch-park"></span>
+            <div class="palette-info">
+              <strong>PARK</strong>
+              <small>Parking lot (index &amp; capacity)</small>
+            </div>
+            <kbd>4</kbd>
+          </button>
+          <button class="palette-btn" data-type="BUILDING">
+            <span class="swatch swatch-building"></span>
+            <div class="palette-info">
+              <strong>BUILDING</strong>
+              <small>Edificio (obstacle block)</small>
+            </div>
+            <kbd>5</kbd>
+          </button>
+          <button class="palette-btn" data-type="MEDIAN_STRIP">
+            <span class="swatch swatch-median"></span>
+            <div class="palette-info">
+              <strong>MEDIAN_STRIP</strong>
+              <small>Camell&oacute;n (divider island)</small>
+            </div>
+            <kbd>6</kbd>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Brush Borders (Set[Side]) -->
+      <section class="panel">
+        <div class="panel-header-row">
+          <h2 class="panel-title">3. Brush Borders (Set[Side])</h2>
+          <button id="btn-clear-brush-borders" class="btn-link">Clear</button>
+        </div>
+        <p class="panel-hint">Click edges to toggle active brush borders:</p>
+
+        <div class="border-widget" id="brush-border-widget">
+          <button class="edge-btn edge-top" data-side="Z_POSITIVE" title="Top Edge: Z_POSITIVE (+Z)">Z_POS (&uarr;)</button>
+          <button class="edge-btn edge-left" data-side="X_NEGATIVE" title="Left Edge: X_NEGATIVE (-X)">X_NEG (&larr;)</button>
+          <div class="edge-center">CELL</div>
+          <button class="edge-btn edge-right" data-side="X_POSITIVE" title="Right Edge: X_POSITIVE (+X)">X_POS (&rarr;)</button>
+          <button class="edge-btn edge-bottom" data-side="Z_NEGATIVE" title="Bottom Edge: Z_NEGATIVE (-Z)">Z_NEG (&darr;)</button>
+        </div>
+
+        <div class="sub-title">Pavement / Border Shape Presets:</div>
+        <div class="preset-shapes" id="border-shape-presets">
+          <!-- Populated dynamically with the 14 shapes from pavement_shapes.png + None/All -->
+        </div>
+      </section>
+
+      <!-- Active Brush Flow -->
+      <section class="panel">
+        <div class="panel-header-row">
+          <h2 class="panel-title">4. Brush Flow Direction</h2>
+        </div>
+
+        <!-- Road / Pavement Primary Flow -->
+        <div id="brush-flow-primary-group">
+          <div class="sub-title" id="brush-flow-label">Road Flow (Set[Side]):</div>
+          <div class="compass-widget" id="brush-flow-compass">
+            <button class="compass-btn compass-up" data-side="Z_POSITIVE" title="Z_POSITIVE (+Z / Up)">&uarr;<span>Z+</span></button>
+            <button class="compass-btn compass-left" data-side="X_NEGATIVE" title="X_NEGATIVE (-X / Left)">&larr;<span>X-</span></button>
+            <div class="compass-center">&bull;</div>
+            <button class="compass-btn compass-right" data-side="X_POSITIVE" title="X_POSITIVE (+X / Right)">&rarr;<span>X+</span></button>
+            <button class="compass-btn compass-down" data-side="Z_NEGATIVE" title="Z_NEGATIVE (-Z / Down)">&darr;<span>Z-</span></button>
+          </div>
+          <div class="quick-flow-btns" id="road-flow-shortcuts">
+            <button class="btn-chip" data-shortcut="v2">2-Way Vert (&uarr;&darr;)</button>
+            <button class="btn-chip" data-shortcut="h2">2-Way Horiz (&larr;&rarr;)</button>
+            <button class="btn-chip" data-shortcut="all4">4-Way (+)</button>
+            <button class="btn-chip" data-shortcut="none">None</button>
+          </div>
+        </div>
+
+        <!-- Crosswalk Secondary Flow (Vehicular Flow) -->
+        <div id="brush-flow-secondary-group" class="hidden">
+          <div class="sub-title">Crosswalk Vehicular Flow (Side):</div>
+          <div class="compass-widget" id="brush-veh-flow-compass">
+            <button class="compass-btn compass-up" data-side="Z_POSITIVE">&uarr;<span>Z+</span></button>
+            <button class="compass-btn compass-left" data-side="X_NEGATIVE">&larr;<span>X-</span></button>
+            <div class="compass-center">VEH</div>
+            <button class="compass-btn compass-right" data-side="X_POSITIVE">&rarr;<span>X+</span></button>
+            <button class="compass-btn compass-down active" data-side="Z_NEGATIVE">&darr;<span>Z-</span></button>
+          </div>
+        </div>
+
+        <!-- Brush Park Options -->
+        <div id="brush-park-group" class="hidden">
+          <div class="field-row">
+            <label>Next Park Index</label>
+            <input type="number" id="brush-park-index" value="1" min="1" max="999" />
+          </div>
+          <label class="checkbox-block">
+            <input type="checkbox" id="brush-park-auto-inc" checked />
+            <span>Auto-increment index on paint</span>
+          </label>
+          <div class="field-row">
+            <label>Default Capacity</label>
+            <input type="number" id="brush-park-capacity" value="5" min="1" max="100" />
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Interactive Canvas Area -->
+    <main class="canvas-Stage">
+      <div class="canvas-scroll-container" id="canvas-container">
+        <canvas id="grid-canvas"></canvas>
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <footer class="statusbar">
+        <div id="status-hover">Hover: <strong>(--, --)</strong></div>
+        <div id="status-selection">Selected: <strong>1 cell</strong></div>
+        <div id="status-tool">Tool: <strong>Brush</strong></div>
+        <div id="status-message" class="status-msg">Ready. Hold Space or Middle-Click to pan, Scroll to zoom.</div>
+      </footer>
+    </main>
+
+    <!-- Right Dock: Selected Cell Inspector & Utilities -->
+    <aside class="sidebar sidebar-right">
+      <section class="panel">
+        <div class="panel-header-row">
+          <h2 class="panel-title">Cell Inspector</h2>
+          <span id="inspector-badge" class="badge">1 Selected</span>
+        </div>
+
+        <div id="inspector-coords" class="coord-box">
+          <div><span>Unity / Mesa (x, z):</span> <strong id="insp-xz">(0, 53)</strong></div>
+          <div><span>Diagram (Col, Row):</span> <strong id="insp-colrow">Col 1, Row 1</strong></div>
+        </div>
+
+        <!-- Cell Type -->
+        <div class="field-group">
+          <label class="field-label">Cell Type</label>
+          <select id="insp-cell-type" class="full-select">
+            <option value="ROAD">ROAD</option>
+            <option value="PAVEMENT">PAVEMENT</option>
+            <option value="CROSSWALK">CROSSWALK</option>
+            <option value="PARK">PARK</option>
+            <option value="BUILDING">BUILDING</option>
+            <option value="MEDIAN_STRIP">MEDIAN_STRIP</option>
+          </select>
+        </div>
+
+        <!-- Cell Borders -->
+        <div class="field-group">
+          <div class="panel-header-row">
+            <label class="field-label">Cell Borders (Set[Side])</label>
+            <button id="insp-clear-borders" class="btn-link">Clear</button>
+          </div>
+          <div class="border-widget" id="insp-border-widget">
+            <button class="edge-btn edge-top" data-side="Z_POSITIVE">Z_POS (&uarr;)</button>
+            <button class="edge-btn edge-left" data-side="X_NEGATIVE">X_NEG (&larr;)</button>
+            <div class="edge-center">BORDERS</div>
+            <button class="edge-btn edge-right" data-side="X_POSITIVE">X_POS (&rarr;)</button>
+            <button class="edge-btn edge-bottom" data-side="Z_NEGATIVE">Z_NEG (&darr;)</button>
+          </div>
+        </div>
+
+        <!-- Contextual: ROAD -->
+        <div id="insp-section-road" class="context-section">
+          <label class="field-label">Road Vehicular Flow (Set[Side])</label>
+          <div class="side-toggles" id="insp-road-flows">
+            <label class="side-check"><input type="checkbox" value="Z_POSITIVE" /> &uarr; Z_POSITIVE</label>
+            <label class="side-check"><input type="checkbox" value="Z_NEGATIVE" /> &darr; Z_NEGATIVE</label>
+            <label class="side-check"><input type="checkbox" value="X_NEGATIVE" /> &larr; X_NEGATIVE</label>
+            <label class="side-check"><input type="checkbox" value="X_POSITIVE" /> &rarr; X_POSITIVE</label>
+          </div>
+        </div>
+
+        <!-- Contextual: PAVEMENT -->
+        <div id="insp-section-pavement" class="context-section hidden">
+          <div class="field-group">
+            <label class="field-label">Pedestrian Flow (Side)</label>
+            <select id="insp-pavement-flow" class="full-select">
+              <option value="Z_POSITIVE">&uarr; Z_POSITIVE (Top)</option>
+              <option value="Z_NEGATIVE">&darr; Z_NEGATIVE (Bottom)</option>
+              <option value="X_POSITIVE">&rarr; X_POSITIVE (Right)</option>
+              <option value="X_NEGATIVE">&larr; X_NEGATIVE (Left)</option>
+            </select>
+          </div>
+
+          <div class="tl-card">
+            <label class="checkbox-block">
+              <input type="checkbox" id="insp-ptl-enabled" />
+              <strong>Pedestrian Traffic Light (PTL)</strong>
+            </label>
+            <div id="insp-ptl-fields" class="tl-fields hidden">
+              <div class="field-row">
+                <label>Initial Light</label>
+                <select id="insp-ptl-light">
+                  <option value="GREEN">GREEN</option>
+                  <option value="YELLOW">YELLOW</option>
+                  <option value="RED">RED</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label>Facing Side</label>
+                <select id="insp-ptl-direction">
+                  <option value="Z_POSITIVE">&uarr; Z_POSITIVE</option>
+                  <option value="Z_NEGATIVE">&darr; Z_NEGATIVE</option>
+                  <option value="X_POSITIVE">&rarr; X_POSITIVE</option>
+                  <option value="X_NEGATIVE">&larr; X_NEGATIVE</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual: CROSSWALK -->
+        <div id="insp-section-crosswalk" class="context-section hidden">
+          <div class="field-group">
+            <label class="field-label">Pedestrian Flow (Side)</label>
+            <select id="insp-cw-ped-flow" class="full-select">
+              <option value="X_POSITIVE">&rarr; X_POSITIVE (Right)</option>
+              <option value="X_NEGATIVE">&larr; X_NEGATIVE (Left)</option>
+              <option value="Z_POSITIVE">&uarr; Z_POSITIVE (Top)</option>
+              <option value="Z_NEGATIVE">&darr; Z_NEGATIVE (Bottom)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Vehicular Flow (Side)</label>
+            <select id="insp-cw-veh-flow" class="full-select">
+              <option value="Z_NEGATIVE">&darr; Z_NEGATIVE (Bottom)</option>
+              <option value="Z_POSITIVE">&uarr; Z_POSITIVE (Top)</option>
+              <option value="X_POSITIVE">&rarr; X_POSITIVE (Right)</option>
+              <option value="X_NEGATIVE">&larr; X_NEGATIVE (Left)</option>
+            </select>
+          </div>
+
+          <div class="tl-card">
+            <label class="checkbox-block">
+              <input type="checkbox" id="insp-vtl-enabled" />
+              <strong>Vehicular Traffic Light (VTL)</strong>
+            </label>
+            <div id="insp-vtl-fields" class="tl-fields hidden">
+              <div class="field-row">
+                <label>Initial Light</label>
+                <select id="insp-vtl-light">
+                  <option value="GREEN">GREEN</option>
+                  <option value="YELLOW">YELLOW</option>
+                  <option value="RED">RED</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label>Facing Side</label>
+                <select id="insp-vtl-direction">
+                  <option value="Z_POSITIVE">&uarr; Z_POSITIVE</option>
+                  <option value="Z_NEGATIVE">&darr; Z_NEGATIVE</option>
+                  <option value="X_POSITIVE">&rarr; X_POSITIVE</option>
+                  <option value="X_NEGATIVE">&larr; X_NEGATIVE</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual: PARK -->
+        <div id="insp-section-park" class="context-section hidden">
+          <div class="field-row">
+            <label>Park Index (#)</label>
+            <div class="inline-input-btn">
+              <input type="number" id="insp-park-index" value="1" min="1" max="999" />
+              <button id="btn-next-park-idx" class="btn-chip" title="Assign next unused Park index">Next Free</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label>Capacity</label>
+            <input type="number" id="insp-park-capacity" value="5" min="1" max="100" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Batch / Smart Helpers -->
+      <section class="panel">
+        <h2 class="panel-title">Smart Map Helpers</h2>
+        <div class="helper-btns">
+          <button id="btn-auto-borders-sel" class="btn btn-secondary btn-full" title="Automatically place borders where selected cells touch a different CellType">
+            Auto-Border Selected Cells
+          </button>
+          <button id="btn-auto-borders-all" class="btn btn-secondary btn-full" title="Automatically infer borders between different CellTypes across the entire map">
+            Auto-Border Entire Map
+          </button>
+          <button id="btn-clear-map" class="btn btn-danger btn-full" title="Reset all cells in the grid">
+            Reset / Clear Map
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Cell JSON Preview & Stats -->
+      <section class="panel">
+        <h2 class="panel-title">Cell JSON Preview</h2>
+        <pre id="json-cell-preview" class="code-preview"></pre>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Map Statistics</h2>
+        <div id="map-stats" class="stats-grid"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Validation / Export Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Map Validation Report</h3>
+        <button id="btn-modal-close" class="btn-icon">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="btn-modal-copy" class="btn btn-secondary hidden">Copy JSON to Clipboard</button>
+        <button id="btn-modal-download" class="btn btn-primary hidden">Download city.json</button>
+        <button id="btn-modal-ok" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
