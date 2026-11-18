@@ -284,7 +284,10 @@
         34
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -342,7 +345,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -354,7 +359,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -386,7 +393,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -398,7 +407,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -751,7 +762,9 @@
         34
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE",
@@ -765,7 +778,11 @@
         35
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 4,
       "capacity": 5
     },
@@ -811,7 +828,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -823,7 +842,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -855,7 +876,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -880,7 +903,11 @@
         46
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 2,
       "capacity": 5
     },
@@ -1224,7 +1251,10 @@
         34
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -1284,7 +1314,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -1296,7 +1328,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -1328,7 +1362,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -1340,7 +1376,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -1626,7 +1664,11 @@
         25
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 5,
       "capacity": 5
     },
@@ -1718,7 +1760,10 @@
         34
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_NEGATIVE",
@@ -1727,7 +1772,7 @@
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -1737,8 +1782,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -1758,7 +1803,11 @@
         37
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 3,
       "capacity": 5
     },
@@ -1790,7 +1839,9 @@
         40
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "pedestrian_flow": "Z_POSITIVE",
       "vehicular_flows": [
         "X_POSITIVE"
@@ -1803,7 +1854,9 @@
         41
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "pedestrian_flow": "Z_POSITIVE",
       "vehicular_flows": [
         "X_POSITIVE"
@@ -1811,7 +1864,7 @@
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -1842,7 +1895,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -1854,7 +1909,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -1878,8 +1935,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -1888,7 +1945,11 @@
         48
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 1,
       "capacity": 5
     },
@@ -1990,7 +2051,11 @@
         4
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 6,
       "capacity": 5
     },
@@ -2192,7 +2257,10 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -2217,7 +2285,9 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2229,7 +2299,9 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2241,7 +2313,9 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2253,7 +2327,9 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2265,7 +2341,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2277,7 +2355,9 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2289,7 +2369,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2301,7 +2383,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2326,7 +2410,9 @@
         35
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "pedestrian_flow": "X_NEGATIVE",
       "vehicular_flows": [
         "Z_NEGATIVE"
@@ -2334,7 +2420,7 @@
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -2343,7 +2429,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2368,7 +2456,9 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2380,7 +2470,9 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2417,7 +2509,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2429,7 +2523,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2467,7 +2563,9 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2479,7 +2577,9 @@
         47
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "pedestrian_flow": "X_POSITIVE",
       "vehicular_flows": [
         "Z_NEGATIVE"
@@ -2487,7 +2587,7 @@
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -2509,7 +2609,9 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2521,7 +2623,9 @@
         50
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2533,7 +2637,9 @@
         51
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2545,7 +2651,9 @@
         52
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2557,7 +2665,9 @@
         53
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2569,7 +2679,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2581,7 +2693,9 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2593,7 +2707,9 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2605,7 +2721,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2630,7 +2748,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2642,7 +2762,9 @@
         6
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2654,7 +2776,9 @@
         7
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2666,7 +2790,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2678,7 +2804,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2690,7 +2818,9 @@
         10
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2702,7 +2832,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2714,7 +2846,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2726,7 +2860,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2738,7 +2874,9 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2750,7 +2888,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2762,7 +2902,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2774,7 +2916,9 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2786,7 +2930,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2798,7 +2944,9 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2810,7 +2958,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2822,7 +2972,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2834,7 +2986,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2846,7 +3000,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2908,7 +3064,9 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2920,7 +3078,9 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2932,7 +3092,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2944,7 +3106,9 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2969,7 +3133,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2981,7 +3147,9 @@
         34
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -2993,7 +3161,9 @@
         35
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "pedestrian_flow": "X_NEGATIVE",
       "vehicular_flows": [
         "Z_NEGATIVE"
@@ -3006,7 +3176,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3031,7 +3203,9 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3043,7 +3217,9 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3055,7 +3231,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3093,7 +3271,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3105,7 +3285,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
@@ -3143,7 +3325,9 @@
         47
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "pedestrian_flow": "X_POSITIVE",
       "vehicular_flows": [
         "Z_NEGATIVE"
@@ -3156,7 +3340,9 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3181,7 +3367,9 @@
         50
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3193,7 +3381,9 @@
         51
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3205,7 +3395,9 @@
         52
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3217,7 +3409,9 @@
         53
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3229,7 +3423,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3241,7 +3437,9 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3253,7 +3451,9 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3265,7 +3465,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3277,7 +3479,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3289,7 +3493,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3301,7 +3507,9 @@
         6
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3313,7 +3521,9 @@
         7
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3325,7 +3535,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3337,7 +3549,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3349,7 +3563,9 @@
         10
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3361,7 +3577,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3373,7 +3591,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3385,7 +3605,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3397,7 +3619,9 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3409,7 +3633,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3421,7 +3647,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3433,7 +3661,9 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3445,7 +3675,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3457,7 +3689,9 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3469,7 +3703,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3481,7 +3717,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3493,7 +3731,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3505,7 +3745,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3517,7 +3759,9 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3529,7 +3773,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3541,7 +3787,9 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3553,7 +3801,10 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -3607,7 +3858,10 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -3662,7 +3916,10 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -3707,7 +3964,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -3719,7 +3978,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -3753,7 +4014,9 @@
         45
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_NEGATIVE"
@@ -3766,7 +4029,9 @@
         46
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_NEGATIVE"
@@ -3774,7 +4039,7 @@
       "vtl": {
         "enabled": true,
         "direction": "X_POSITIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -3805,7 +4070,10 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -3860,8 +4128,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3871,8 +4139,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3882,8 +4150,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3893,8 +4161,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3904,8 +4172,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3915,8 +4183,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3926,8 +4194,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3937,8 +4205,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3948,8 +4216,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3959,8 +4227,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3970,8 +4238,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3981,8 +4249,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -3992,8 +4260,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4003,8 +4271,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4014,8 +4282,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4025,8 +4293,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4036,8 +4304,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4047,8 +4315,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4058,8 +4326,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4069,8 +4337,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4080,8 +4348,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4091,8 +4359,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4102,8 +4370,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4113,8 +4381,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4124,8 +4392,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4135,8 +4403,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4146,8 +4414,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4157,8 +4425,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -4208,7 +4476,10 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -4263,7 +4534,10 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -4308,7 +4582,9 @@
         41
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_POSITIVE"
@@ -4321,7 +4597,9 @@
         42
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_POSITIVE"
@@ -4329,7 +4607,7 @@
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -4360,7 +4638,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -4372,7 +4652,9 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -4406,7 +4688,10 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -4460,7 +4745,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4472,7 +4759,9 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4484,7 +4773,9 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4496,7 +4787,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4508,7 +4801,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4520,7 +4815,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4532,7 +4829,9 @@
         6
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4544,7 +4843,9 @@
         7
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4556,7 +4857,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4568,7 +4871,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4580,7 +4885,9 @@
         10
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4592,7 +4899,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4604,7 +4913,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4616,7 +4927,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4628,7 +4941,9 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4640,7 +4955,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4652,7 +4969,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4664,7 +4983,9 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4676,7 +4997,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4688,7 +5011,9 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4700,7 +5025,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4712,7 +5039,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4724,7 +5053,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4736,7 +5067,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4748,7 +5081,9 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4760,7 +5095,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4772,7 +5109,9 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4784,7 +5123,9 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4796,7 +5137,9 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4808,7 +5151,9 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4820,7 +5165,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4832,7 +5179,9 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4857,7 +5206,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4869,7 +5220,9 @@
         34
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4881,7 +5234,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4893,7 +5248,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4918,7 +5275,9 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4930,7 +5289,9 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4942,7 +5303,9 @@
         40
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "pedestrian_flow": "X_POSITIVE",
       "vehicular_flows": [
         "Z_POSITIVE"
@@ -4950,7 +5313,7 @@
       "vtl": {
         "enabled": true,
         "direction": "Z_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -4985,7 +5348,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -4997,7 +5362,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5035,7 +5402,9 @@
         47
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5047,7 +5416,9 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5072,7 +5443,9 @@
         50
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5084,7 +5457,9 @@
         51
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5096,7 +5471,9 @@
         52
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5108,7 +5485,9 @@
         53
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5120,7 +5499,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5145,7 +5526,9 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5157,7 +5540,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5169,7 +5554,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5194,7 +5581,9 @@
         6
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5206,7 +5595,9 @@
         7
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5244,7 +5635,9 @@
         10
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5256,7 +5649,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5268,7 +5663,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5280,7 +5677,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5292,7 +5691,9 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5304,7 +5705,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5316,7 +5719,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5328,7 +5733,9 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5340,7 +5747,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5365,7 +5774,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5377,7 +5788,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5389,7 +5802,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5401,7 +5816,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5413,7 +5830,9 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5438,7 +5857,9 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5450,7 +5871,9 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5475,7 +5898,9 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5487,7 +5912,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5499,7 +5926,9 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5561,7 +5990,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5573,7 +6004,9 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5585,7 +6018,9 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5597,7 +6032,9 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5609,7 +6046,9 @@
         40
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "pedestrian_flow": "X_POSITIVE",
       "vehicular_flows": [
         "Z_POSITIVE"
@@ -5622,7 +6061,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5647,7 +6088,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5672,7 +6115,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5697,7 +6142,9 @@
         47
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5709,7 +6156,9 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5721,7 +6170,9 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5733,7 +6184,9 @@
         50
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5745,7 +6198,9 @@
         51
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5770,7 +6225,9 @@
         53
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -5783,8 +6240,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -5793,7 +6250,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -5807,8 +6267,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -5828,8 +6288,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -5838,7 +6298,11 @@
         5
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 13,
       "capacity": 5
     },
@@ -5870,7 +6334,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -5883,7 +6349,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -5897,8 +6365,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -5978,8 +6446,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -5988,7 +6456,11 @@
         19
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 12,
       "capacity": 5
     },
@@ -6050,7 +6522,10 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6064,8 +6539,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6075,8 +6550,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6085,7 +6560,11 @@
         28
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 11,
       "capacity": 5
     },
@@ -6117,9 +6596,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6128,7 +6607,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -6164,7 +6645,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -6177,9 +6660,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6239,7 +6722,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6254,8 +6740,8 @@
       "cell_type": "BUILDING",
       "borders": [
         "Z_POSITIVE",
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6264,7 +6750,11 @@
         44
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 8,
       "capacity": 5
     },
@@ -6276,8 +6766,8 @@
       "cell_type": "BUILDING",
       "borders": [
         "Z_POSITIVE",
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6286,7 +6776,10 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6341,8 +6834,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6351,7 +6844,11 @@
         52
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 7,
       "capacity": 5
     },
@@ -6362,8 +6859,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -6382,7 +6879,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6449,7 +6949,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6462,7 +6964,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6601,7 +7105,10 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6660,7 +7167,11 @@
         31
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 10,
       "capacity": 5
     },
@@ -6720,7 +7231,11 @@
         36
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 9,
       "capacity": 5
     },
@@ -6774,7 +7289,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6817,7 +7335,10 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6900,7 +7421,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6965,7 +7489,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -6978,7 +7504,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7117,7 +7645,10 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7173,8 +7704,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -7183,7 +7714,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -7219,7 +7752,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -7284,7 +7819,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7325,7 +7863,10 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7406,7 +7947,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7471,7 +8015,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7484,7 +8030,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7498,8 +8046,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -7559,7 +8107,11 @@
         16
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 18,
       "capacity": 5
     },
@@ -7638,7 +8190,10 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -7651,397 +8206,415 @@
         26
       ],
       "cell_type": "BUILDING",
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        27
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        28
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        29
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        30
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        31
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        32
+      ],
+      "cell_type": "ROAD",
+      "borders": [
+        "Z_NEGATIVE"
+      ],
+      "flow": [
+        "X_POSITIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        13,
+        33
+      ],
+      "cell_type": "ROAD",
+      "borders": [],
+      "flow": [
+        "X_POSITIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        13,
+        34
+      ],
+      "cell_type": "ROAD",
+      "borders": [],
+      "flow": [
+        "X_NEGATIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        13,
+        35
+      ],
+      "cell_type": "ROAD",
+      "borders": [
+        "Z_POSITIVE"
+      ],
+      "flow": [
+        "X_NEGATIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        13,
+        36
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        37
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        38
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        39
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        40
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        41
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        42
+      ],
+      "cell_type": "ROAD",
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "flow": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        13,
+        43
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        44
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        45
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        46
+      ],
+      "cell_type": "ROAD",
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "flow": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        13,
+        47
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_NEGATIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        13,
+        48
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        13,
+        49
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        13,
+        50
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        13,
+        51
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        13,
+        52
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        13,
+        53
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        14,
+        0
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        14,
+        1
+      ],
+      "cell_type": "ROAD",
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "flow": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        14,
+        2
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_NEGATIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        14,
+        3
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        14,
+        4
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        14,
+        5
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        14,
+        6
+      ],
+      "cell_type": "BUILDING",
+      "borders": []
+    },
+    {
+      "coordinate": [
+        14,
+        7
+      ],
+      "cell_type": "BUILDING",
+      "borders": [
+        "Z_POSITIVE"
+      ]
+    },
+    {
+      "coordinate": [
+        14,
+        8
+      ],
+      "cell_type": "ROAD",
+      "borders": [
+        "Z_NEGATIVE"
+      ],
+      "flow": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        14,
+        9
+      ],
+      "cell_type": "ROAD",
+      "borders": [],
+      "flow": [
+        "Z_POSITIVE",
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
+    },
+    {
+      "coordinate": [
+        14,
+        10
+      ],
+      "cell_type": "ROAD",
       "borders": [
         "X_POSITIVE",
-        "Z_NEGATIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        27
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        28
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        29
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        30
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        31
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_POSITIVE",
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        32
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "X_POSITIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        13,
-        33
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "X_POSITIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        13,
-        34
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
         "X_NEGATIVE"
       ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        13,
-        35
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "X_NEGATIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        13,
-        36
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_NEGATIVE",
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        37
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        38
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        39
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        40
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        41
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_POSITIVE",
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        42
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        13,
-        43
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_NEGATIVE",
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        44
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        45
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_POSITIVE",
-        "X_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        46
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        13,
-        47
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_NEGATIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        13,
-        48
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        13,
-        49
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        13,
-        50
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        13,
-        51
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        13,
-        52
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        13,
-        53
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        14,
-        0
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        14,
-        1
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        14,
-        2
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_NEGATIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        14,
-        3
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        14,
-        4
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        14,
-        5
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        14,
-        6
-      ],
-      "cell_type": "BUILDING",
-      "borders": []
-    },
-    {
-      "coordinate": [
-        14,
-        7
-      ],
-      "cell_type": "BUILDING",
-      "borders": [
-        "Z_POSITIVE"
-      ]
-    },
-    {
-      "coordinate": [
-        14,
-        8
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        14,
-        9
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
-      "flow": [
-        "Z_POSITIVE",
-        "X_NEGATIVE",
-        "X_POSITIVE"
-      ],
-      "vtl": null
-    },
-    {
-      "coordinate": [
-        14,
-        10
-      ],
-      "cell_type": "ROAD",
-      "borders": [],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8054,7 +8627,10 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8067,7 +8643,10 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8080,7 +8659,10 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8093,7 +8675,10 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8106,7 +8691,10 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8119,7 +8707,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -8133,7 +8723,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
@@ -8206,7 +8799,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE",
@@ -8220,7 +8815,10 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8233,7 +8831,10 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8246,7 +8847,10 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8259,7 +8863,10 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8272,7 +8879,10 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8285,7 +8895,10 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8348,7 +8961,10 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8361,7 +8977,10 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8374,7 +8993,10 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8387,7 +9009,10 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8400,7 +9025,10 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8413,7 +9041,10 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8441,7 +9072,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -8455,7 +9088,10 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8468,7 +9104,10 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -8481,7 +9120,10 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
@@ -8562,7 +9204,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -8627,7 +9272,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -8640,7 +9287,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -8654,8 +9303,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -8725,7 +9374,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -8799,7 +9451,10 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -8813,8 +9468,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -8874,7 +9529,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -8910,7 +9567,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -8923,9 +9582,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -8985,7 +9644,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE",
@@ -8999,7 +9660,10 @@
         43
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ],
       "index": 14,
       "capacity": 5
     },
@@ -9010,8 +9674,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -9106,7 +9770,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9172,7 +9839,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9185,7 +9854,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9258,7 +9929,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9323,7 +9997,11 @@
         24
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 17,
       "capacity": 5
     },
@@ -9333,7 +10011,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE",
@@ -9400,7 +10080,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -9449,7 +10131,11 @@
         36
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 15,
       "capacity": 5
     },
@@ -9503,7 +10189,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9617,7 +10306,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9674,7 +10366,11 @@
         7
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 19,
       "capacity": 5
     },
@@ -9698,7 +10394,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9773,7 +10471,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9837,8 +10538,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -9847,7 +10548,10 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -9904,7 +10608,11 @@
         31
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 16,
       "capacity": 5
     },
@@ -9951,7 +10659,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -10016,7 +10726,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10129,7 +10842,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10143,8 +10859,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -10202,7 +10918,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10215,7 +10933,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10229,8 +10949,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -10260,7 +10980,11 @@
         13
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 24,
       "capacity": 5
     },
@@ -10302,7 +11026,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10316,8 +11043,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -10387,7 +11114,10 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10401,8 +11131,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -10463,7 +11193,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -10499,7 +11231,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -10512,8 +11246,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -10573,7 +11307,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10697,7 +11434,10 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
@@ -10710,7 +11450,10 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10723,7 +11466,10 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10736,7 +11482,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -10750,7 +11498,10 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
@@ -10783,7 +11534,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -10810,7 +11563,10 @@
         10
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10823,7 +11579,10 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10836,7 +11595,10 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10849,7 +11611,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -10863,7 +11627,10 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10876,7 +11643,10 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10889,7 +11659,10 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10917,7 +11690,10 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10930,7 +11706,10 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10943,7 +11722,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -10957,7 +11738,10 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10970,7 +11754,10 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -10983,7 +11770,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -10997,7 +11786,10 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11010,7 +11802,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -11024,7 +11818,10 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11037,7 +11834,10 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11050,7 +11850,10 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11063,7 +11866,10 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11076,7 +11882,10 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11089,7 +11898,10 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11152,7 +11964,10 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11165,7 +11980,10 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11178,7 +11996,10 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11191,7 +12012,10 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11204,7 +12028,10 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11217,7 +12044,10 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11245,7 +12075,10 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11258,7 +12091,10 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11271,7 +12107,10 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11284,7 +12123,9 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
@@ -11298,7 +12139,10 @@
         47
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
@@ -11311,7 +12155,10 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
@@ -11395,9 +12242,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -11406,7 +12253,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11419,7 +12268,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11452,7 +12303,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11465,7 +12318,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11479,8 +12334,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -11550,7 +12405,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11564,8 +12422,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -11575,8 +12433,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -11585,7 +12443,11 @@
         20
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 23,
       "capacity": 5
     },
@@ -11617,7 +12479,10 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11712,7 +12577,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -11748,7 +12615,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -11761,9 +12630,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -11823,7 +12692,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11868,7 +12740,11 @@
         46
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 20,
       "capacity": 5
     },
@@ -11879,9 +12755,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
+        "Z_POSITIVE",
         "Z_NEGATIVE",
-        "Z_POSITIVE"
+        "X_NEGATIVE"
       ]
     },
     {
@@ -11890,7 +12766,10 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -11971,7 +12850,11 @@
         3
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 25,
       "capacity": 5
     },
@@ -11995,7 +12878,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12028,7 +12913,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12041,7 +12928,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12114,7 +13003,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12173,7 +13065,10 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12254,7 +13149,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -12303,7 +13200,11 @@
         36
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 22,
       "capacity": 5
     },
@@ -12358,7 +13259,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12417,7 +13321,10 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12507,7 +13414,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12520,7 +13429,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12553,7 +13464,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12566,7 +13479,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12639,7 +13554,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12696,7 +13614,10 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -12777,7 +13698,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -12813,7 +13736,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -12870,7 +13795,11 @@
         41
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 21,
       "capacity": 5
     },
@@ -12880,7 +13809,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE",
@@ -12938,7 +13869,10 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13027,7 +13961,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13040,7 +13976,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13073,7 +14011,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13086,7 +14026,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13159,7 +14101,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13216,7 +14161,10 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13298,7 +14246,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -13334,7 +14284,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -13389,8 +14341,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -13399,7 +14351,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13456,7 +14411,10 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13547,7 +14505,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13560,7 +14520,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13593,7 +14555,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13606,7 +14570,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13681,7 +14647,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13740,7 +14709,10 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13815,7 +14787,11 @@
         31
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 28,
       "capacity": 5
     },
@@ -13862,7 +14838,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -13928,7 +14906,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -13985,7 +14966,10 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -14063,7 +15047,11 @@
         2
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 32,
       "capacity": 5
     },
@@ -14085,7 +15073,9 @@
         4
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_NEGATIVE",
@@ -14094,7 +15084,7 @@
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -14103,7 +15093,9 @@
         5
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_NEGATIVE",
@@ -14118,8 +15110,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -14139,7 +15131,9 @@
         8
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_NEGATIVE",
@@ -14148,7 +15142,7 @@
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -14157,7 +15151,9 @@
         9
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_NEGATIVE",
@@ -14172,8 +15168,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -14203,7 +15199,11 @@
         13
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 31,
       "capacity": 5
     },
@@ -14245,7 +15245,10 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -14259,8 +15262,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -14280,7 +15283,11 @@
         20
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 30,
       "capacity": 5
     },
@@ -14312,7 +15319,10 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -14377,7 +15387,11 @@
         29
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 29,
       "capacity": 5
     },
@@ -14399,9 +15413,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -14410,14 +15424,16 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -14450,7 +15466,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -14464,8 +15482,8 @@
       "cell_type": "BUILDING",
       "borders": [
         "Z_POSITIVE",
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -14474,7 +15492,11 @@
         37
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 27,
       "capacity": 5
     },
@@ -14526,7 +15548,10 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -14540,8 +15565,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -14591,7 +15616,10 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -14605,9 +15633,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
+        "Z_POSITIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE",
-        "Z_POSITIVE"
+        "X_POSITIVE"
       ]
     },
     {
@@ -14616,7 +15644,11 @@
         50
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
       "index": 26,
       "capacity": 5
     },
@@ -14627,8 +15659,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ]
     },
     {
@@ -14657,7 +15689,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14669,7 +15703,9 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14694,7 +15730,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14732,7 +15770,9 @@
         6
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14744,7 +15784,9 @@
         7
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14782,7 +15824,9 @@
         10
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "pedestrian_flow": "X_NEGATIVE",
       "vehicular_flows": [
         "Z_NEGATIVE"
@@ -14790,7 +15834,7 @@
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -14799,7 +15843,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14811,7 +15857,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14836,7 +15884,9 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14848,7 +15898,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14860,7 +15912,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14885,7 +15939,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14897,7 +15953,9 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14922,7 +15980,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14934,7 +15994,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14959,7 +16021,9 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14971,7 +16035,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14983,7 +16049,9 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -14995,7 +16063,9 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15007,7 +16077,9 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15032,7 +16104,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15044,7 +16118,9 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15106,7 +16182,9 @@
         36
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "pedestrian_flow": "X_POSITIVE",
       "vehicular_flows": [
         "Z_NEGATIVE"
@@ -15114,7 +16192,7 @@
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -15136,7 +16214,9 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15148,7 +16228,9 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15160,7 +16242,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15172,7 +16256,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15197,7 +16283,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15209,7 +16297,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15221,7 +16311,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15233,7 +16325,9 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15245,7 +16339,9 @@
         47
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15270,7 +16366,9 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15295,7 +16393,9 @@
         51
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15307,7 +16407,9 @@
         52
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15319,7 +16421,9 @@
         53
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15981,7 +17085,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -15993,7 +17099,9 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16005,7 +17113,9 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16017,7 +17127,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16029,7 +17141,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16041,7 +17155,9 @@
         5
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16105,7 +17221,9 @@
         10
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "pedestrian_flow": "X_NEGATIVE",
       "vehicular_flows": [
         "Z_NEGATIVE"
@@ -16118,7 +17236,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16130,7 +17250,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16142,7 +17264,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16154,7 +17278,9 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16166,7 +17292,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16178,7 +17306,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16190,7 +17320,9 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16202,7 +17334,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16214,7 +17348,9 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16226,7 +17362,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16238,7 +17376,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16250,7 +17390,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16262,7 +17404,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16274,7 +17418,9 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16312,7 +17458,9 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16324,7 +17472,9 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16336,7 +17486,9 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16348,7 +17500,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16360,7 +17514,9 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16372,7 +17528,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16384,7 +17542,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16396,7 +17556,9 @@
         34
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16408,7 +17570,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16420,7 +17584,9 @@
         36
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "pedestrian_flow": "Z_NEGATIVE",
       "vehicular_flows": [
         "X_POSITIVE"
@@ -16433,7 +17599,9 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16471,7 +17639,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16483,7 +17653,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16495,7 +17667,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16507,7 +17681,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16519,7 +17695,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16531,7 +17709,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16543,7 +17723,9 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16555,7 +17737,9 @@
         47
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16567,7 +17751,9 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16579,7 +17765,9 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16617,7 +17805,9 @@
         52
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16629,7 +17819,9 @@
         53
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE"
       ],
@@ -16642,8 +17834,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16653,8 +17845,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16664,8 +17856,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16675,8 +17867,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16686,8 +17878,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16697,9 +17889,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16708,7 +17900,9 @@
         6
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -16747,7 +17941,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -16761,9 +17957,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16773,8 +17969,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16784,8 +17980,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16795,8 +17991,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16806,8 +18002,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16817,8 +18013,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16828,8 +18024,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16839,8 +18035,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16850,8 +18046,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16861,8 +18057,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16872,8 +18068,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16883,8 +18079,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16894,8 +18090,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16905,8 +18101,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16916,9 +18112,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16927,7 +18123,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -16940,7 +18138,9 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -16954,9 +18154,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16966,8 +18166,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16977,8 +18177,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16988,8 +18188,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -16999,8 +18199,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17010,8 +18210,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17021,8 +18221,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17032,8 +18232,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17043,8 +18243,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17054,8 +18254,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17065,9 +18265,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17076,7 +18276,9 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -17089,7 +18291,9 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -17103,9 +18307,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17115,8 +18319,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17126,8 +18330,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17137,8 +18341,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17148,8 +18352,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17159,8 +18363,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17170,8 +18374,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17181,8 +18385,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17192,8 +18396,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17203,9 +18407,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17214,7 +18418,9 @@
         50
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -17227,7 +18433,9 @@
         51
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -17241,9 +18449,9 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
         "Z_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17253,8 +18461,8 @@
       ],
       "cell_type": "MEDIAN_STRIP",
       "borders": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -17263,7 +18471,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17275,7 +18485,9 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17287,7 +18499,9 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17299,7 +18513,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17311,7 +18527,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17323,7 +18541,9 @@
         5
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "pedestrian_flow": "X_POSITIVE",
       "vehicular_flows": [
         "Z_POSITIVE"
@@ -17331,7 +18551,7 @@
       "vtl": {
         "enabled": true,
         "direction": "Z_NEGATIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -17392,7 +18612,9 @@
         10
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17404,7 +18626,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17416,7 +18640,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17428,7 +18654,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17440,7 +18668,9 @@
         14
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17452,7 +18682,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17464,7 +18696,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17476,7 +18710,9 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17488,7 +18724,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17500,7 +18738,9 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17512,7 +18752,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17524,7 +18766,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17536,7 +18780,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17548,7 +18794,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17560,7 +18808,9 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17598,7 +18848,9 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17610,7 +18862,9 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17622,7 +18876,9 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17634,7 +18890,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17646,7 +18904,9 @@
         31
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17658,7 +18918,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17670,7 +18932,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17682,7 +18946,9 @@
         34
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17694,7 +18960,9 @@
         35
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17706,7 +18974,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17718,7 +18988,9 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17756,7 +19028,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17768,7 +19042,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17780,7 +19056,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17792,7 +19070,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17804,7 +19084,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17816,7 +19098,9 @@
         45
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17828,7 +19112,9 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17840,7 +19126,9 @@
         47
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17852,7 +19140,9 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17864,7 +19154,9 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17902,7 +19194,9 @@
         52
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -17914,7 +19208,9 @@
         53
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18575,7 +19871,9 @@
         0
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18587,7 +19885,9 @@
         1
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18599,7 +19899,9 @@
         2
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18611,7 +19913,9 @@
         3
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18623,7 +19927,9 @@
         4
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18635,7 +19941,9 @@
         5
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "pedestrian_flow": "X_POSITIVE",
       "vehicular_flows": [
         "Z_POSITIVE"
@@ -18648,7 +19956,9 @@
         6
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18660,7 +19970,9 @@
         7
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18698,7 +20010,9 @@
         10
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18710,7 +20024,9 @@
         11
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18722,7 +20038,9 @@
         12
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18734,7 +20052,9 @@
         13
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18759,7 +20079,9 @@
         15
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18771,7 +20093,9 @@
         16
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18783,7 +20107,9 @@
         17
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18795,7 +20121,9 @@
         18
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18807,7 +20135,9 @@
         19
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18819,7 +20149,9 @@
         20
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18831,7 +20163,9 @@
         21
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18843,7 +20177,9 @@
         22
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18855,7 +20191,9 @@
         23
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18867,7 +20205,9 @@
         24
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18879,7 +20219,9 @@
         25
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18891,7 +20233,9 @@
         26
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18903,7 +20247,9 @@
         27
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18915,7 +20261,9 @@
         28
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18927,7 +20275,9 @@
         29
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18939,7 +20289,9 @@
         30
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -18964,7 +20316,9 @@
         32
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19026,7 +20380,9 @@
         37
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19038,7 +20394,9 @@
         38
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19050,7 +20408,9 @@
         39
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19062,7 +20422,9 @@
         40
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19100,7 +20462,9 @@
         43
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19112,7 +20476,9 @@
         44
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19137,7 +20503,9 @@
         46
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19149,7 +20517,9 @@
         47
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19161,7 +20531,9 @@
         48
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19173,7 +20545,9 @@
         49
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19185,7 +20559,9 @@
         50
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19197,7 +20573,9 @@
         51
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19209,7 +20587,9 @@
         52
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "X_POSITIVE"
+      ],
       "flow": [
         "Z_POSITIVE"
       ],
@@ -19315,7 +20695,9 @@
         8
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "pedestrian_flow": "Z_POSITIVE",
       "vehicular_flows": [
         "X_NEGATIVE",
@@ -19329,7 +20711,9 @@
         9
       ],
       "cell_type": "CROSSWALK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "pedestrian_flow": "Z_POSITIVE",
       "vehicular_flows": [
         "X_NEGATIVE",
@@ -19338,7 +20722,7 @@
       "vtl": {
         "enabled": true,
         "direction": "X_POSITIVE",
-        "light": "GREEN"
+        "light": "YELLOW"
       }
     },
     {
@@ -19348,8 +20732,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19389,7 +20773,11 @@
         14
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 38,
       "capacity": 5
     },
@@ -19551,8 +20939,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19561,7 +20949,11 @@
         31
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 37,
       "capacity": 5
     },
@@ -19572,9 +20964,9 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19583,7 +20975,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -19619,7 +21013,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -19632,8 +21028,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19673,7 +21069,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -19686,7 +21084,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -19700,8 +21100,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19711,8 +21111,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19721,7 +21121,11 @@
         45
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 34,
       "capacity": 5
     },
@@ -19732,8 +21136,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19793,8 +21197,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -19803,7 +21207,10 @@
         53
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "index": 33,
       "capacity": 5
     },
@@ -19879,7 +21286,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -19892,7 +21301,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -20097,7 +21508,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -20133,7 +21546,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -20181,7 +21596,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -20194,7 +21611,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -20368,7 +21787,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -20381,7 +21802,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -20583,7 +22006,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_POSITIVE"
       ],
@@ -20619,7 +22044,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -20668,7 +22095,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -20681,7 +22110,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -20842,7 +22273,11 @@
         7
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 39,
       "capacity": 5
     },
@@ -20866,7 +22301,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -21059,7 +22496,11 @@
         32
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 36,
       "capacity": 5
     },
@@ -21106,7 +22547,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -21146,7 +22589,11 @@
         40
       ],
       "cell_type": "PARK",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE",
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
       "index": 35,
       "capacity": 5
     },
@@ -21170,7 +22617,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -21330,8 +22779,8 @@
       ],
       "cell_type": "BUILDING",
       "borders": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ]
     },
     {
@@ -21340,7 +22789,9 @@
         8
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
@@ -21353,7 +22804,9 @@
         9
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
@@ -21555,7 +23008,9 @@
         33
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
@@ -21593,7 +23048,9 @@
         36
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE"
       ],
@@ -21642,7 +23099,9 @@
         41
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_NEGATIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
@@ -21655,7 +23114,9 @@
         42
       ],
       "cell_type": "ROAD",
-      "borders": [],
+      "borders": [
+        "Z_POSITIVE"
+      ],
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
