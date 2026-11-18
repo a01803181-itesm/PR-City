@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from enum import Enum
+from random import Random
 from typing import Set, Any, Optional, Tuple
 from abc import ABC, abstractmethod
 
@@ -11,20 +14,46 @@ from agents.traffic_light import VTL, PTL
 
 class Side(Enum):
     X_POSITIVE = 1
-    X_NEGAVTIVE = 2
+    X_NEGATIVE = 2
     Z_POSITIVE = 3
     Z_NEGATIVE = 4
 
-class PRCityCell(ABC, Cell):
-    __borders: Set[Side]
+class CellType(Enum):
+    PARK = 1
+    CROSSWALK = 2
+    PAVEMENT = 3
+    ROAD = 4
+    MEDIAN_STRIP = 5
+    BUILDING = 6
 
-    def __init__(self, coordinate: Coordinate, borders: Set[Side]) -> None:
-        super().__init__(coordinate=coordinate)
-        self.__borders = borders
+class PRCityCell(ABC, Cell):
+    _mesa_properties: Set[str] = set()
+    __borders: Set[Side]
+    __cell_type: CellType
+
+    def __init__(
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+        cell_type: CellType,
+        capacity: Optional[int] = None,
+        random: Optional[Random] = None,
+    ) -> None:
+        super().__init__(
+            coordinate=coordinate,
+            capacity=capacity,
+            random=random if random is not None else Random(),
+        )
+        self.__borders = set(borders)
+        self.__cell_type = cell_type
 
     @property
     def borders(self) -> Set[Side]:
         return self.__borders
+
+    @property
+    def cell_type(self) -> CellType:
+        return self.__cell_type
 
     @abstractmethod
     def peek(self) -> Any:
@@ -40,17 +69,17 @@ class Park(PRCityCell):
     __parked: Set[Vehicle]
 
     def __init__(
-            self,
-            coordinate: Coordinate,
-            borders: Set[Side],
-            index: int,
-            capacity: int = 5,
-            parked: Set[Vehicle] = set()
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+        index: int,
+        capacity: int = 5,
+        parked: Optional[Set[Vehicle]] = None,
     ) -> None:
-        super().__init__(coordinate, borders)
-        self.__index = index
         self.__capacity = capacity
-        self.__parked = parked
+        super().__init__(coordinate, borders, CellType.PARK, capacity=capacity)
+        self.__index = index
+        self.__parked = set(parked) if parked is not None else set()
 
     @property
     def index(self) -> int:
@@ -59,6 +88,11 @@ class Park(PRCityCell):
     @property
     def capacity(self) -> int:
         return self.__capacity
+
+    @capacity.setter
+    def capacity(self, value: Optional[int]) -> None:
+        if value is not None:
+            self.__capacity = value
 
     def peek(self) -> Set[Vehicle]:
         return self.__parked
@@ -72,24 +106,24 @@ class Park(PRCityCell):
 
 class Crosswalk(PRCityCell):
     __pedestrian_flow: Side
-    __vehicular_flow: Side
+    __vehicular_flows: Set[Side]
     __pedestrian: Optional[Pedestrian]
     __vehicle: Optional[Vehicle]
     __vtl: Optional[VTL]
 
     def __init__(
-            self,
-            coordinate: Coordinate,
-            borders: Set[Side],
-            pedestrian_flow: Side,
-            vehicular_flow: Side,
-            pedestrian: Optional[Pedestrian] = None,
-            vehicle: Optional[Vehicle] = None,
-            vtl: Optional[VTL] = None
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+        pedestrian_flow: Side,
+        vehicular_flows: Set[Side],
+        pedestrian: Optional[Pedestrian] = None,
+        vehicle: Optional[Vehicle] = None,
+        vtl: Optional[VTL] = None,
     ) -> None:
-        super().__init__(coordinate, borders)
+        super().__init__(coordinate, borders, CellType.CROSSWALK)
         self.__pedestrian_flow = pedestrian_flow
-        self.__vehicular_flow = vehicular_flow
+        self.__vehicular_flows = set(vehicular_flows)
         self.__pedestrian = pedestrian
         self.__vehicle = vehicle
         self.__vtl = vtl
@@ -99,8 +133,8 @@ class Crosswalk(PRCityCell):
         return self.__pedestrian_flow
 
     @property
-    def vehicular_flow(self) -> Side:
-        return self.__vehicular_flow
+    def vehicular_flows(self) -> Set[Side]:
+        return self.__vehicular_flows
 
     @property
     def vtl(self) -> Optional[VTL]:
@@ -128,14 +162,14 @@ class Pavement(PRCityCell):
     __ptl: Optional[PTL]
 
     def __init__(
-            self,
-            coordinate: Coordinate,
-            borders: Set[Side],
-            flow: Side,
-            pedestrian: Optional[Pedestrian] = None,
-            ptl: Optional[PTL] = None,
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+        flow: Side,
+        pedestrian: Optional[Pedestrian] = None,
+        ptl: Optional[PTL] = None,
     ) -> None:
-        super().__init__(coordinate, borders)
+        super().__init__(coordinate, borders, CellType.PAVEMENT)
         self.__flow = flow
         self.__pedestrian = pedestrian
         self.__ptl = ptl
@@ -154,29 +188,36 @@ class Pavement(PRCityCell):
     def add(self, pedestrian: Pedestrian) -> None:
         self.__pedestrian = pedestrian
 
-    def remove(self) -> Pedestrian:
-        p: Pedestrian = self.__pedestrian
+    def remove(self) -> Optional[Pedestrian]:
+        p: Optional[Pedestrian] = self.__pedestrian
         self.__pedestrian = None
         return p
 
 class Road(PRCityCell):
-    __flow: Side
+    __flow: Set[Side]
     __vehicle: Optional[Vehicle]
+    __vtl: Optional[VTL]
 
     def __init__(
-            self,
-            coordinate: Coordinate,
-            borders: Set[Side],
-            flow: Set[Side],
-            vehicle: Optional[Vehicle] = None
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+        flow: Set[Side],
+        vehicle: Optional[Vehicle] = None,
+        vtl: Optional[VTL] = None,
     ) -> None:
-        super().__init__(self, coordinate, borders)
-        self.__flow = flow
+        super().__init__(coordinate, borders, CellType.ROAD)
+        self.__flow = set(flow)
         self.__vehicle = vehicle
+        self.__vtl = vtl
 
     @property
     def flow(self) -> Set[Side]:
         return self.__flow
+
+    @property
+    def vtl(self) -> Optional[VTL]:
+        return self.__vtl
 
     def peek(self) -> Optional[Vehicle]:
         return self.__vehicle
@@ -184,7 +225,42 @@ class Road(PRCityCell):
     def add(self, vehicle: Vehicle) -> None:
         self.__vehicle = vehicle
 
-    def remove(self) -> Vehicle:
-        v: Vehicle = self.__vehicle
+    def remove(self) -> Optional[Vehicle]:
+        v: Optional[Vehicle] = self.__vehicle
         self.__vehicle = None
         return v
+
+class MedianStrip(PRCityCell):
+    def __init__(
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+    ) -> None:
+        super().__init__(coordinate, borders, CellType.MEDIAN_STRIP)
+
+    def peek(self) -> None:
+        return None
+
+    def add(self, agent: Any) -> None:
+        raise ValueError(f"Cannot add agent {agent} to a MedianStrip cell at {self.coordinate}.")
+
+    def remove(self) -> None:
+        return None
+
+
+class Building(PRCityCell):
+    def __init__(
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+    ) -> None:
+        super().__init__(coordinate, borders, CellType.BUILDING)
+
+    def peek(self) -> None:
+        return None
+
+    def add(self, agent: Any) -> None:
+        raise ValueError(f"Cannot add agent {agent} to a Building cell at {self.coordinate}.")
+
+    def remove(self) -> None:
+        return None
