@@ -60,7 +60,7 @@ const state = {
   brushBorders: new Set(),
   brushRoadFlows: new Set(["Z_NEGATIVE"]),
   brushSingleFlow: "Z_POSITIVE",
-  brushCwVehFlow: "Z_NEGATIVE",
+  brushCwVehFlows: new Set(["Z_NEGATIVE"]),
   brushParkIndex: 1,
   brushParkAutoInc: true,
   brushParkCapacity: 5,
@@ -113,12 +113,13 @@ function createDefaultCell(x, z, type = "ROAD") {
   };
   if (type === "ROAD") {
     base.flow = [];
+    base.vtl = null;
   } else if (type === "PAVEMENT") {
     base.flow = "Z_POSITIVE";
     base.ptl = null;
   } else if (type === "CROSSWALK") {
     base.pedestrian_flow = "X_POSITIVE";
-    base.vehicular_flow = "Z_NEGATIVE";
+    base.vehicular_flows = ["Z_NEGATIVE"];
     base.vtl = null;
   } else if (type === "PARK") {
     base.index = 1;
@@ -244,7 +245,12 @@ function loadReferenceImage() {
     state.overlayImage = img;
     render();
   };
-  img.src = "../docs/architecture/city_map.png";
+  img.onerror = () => {
+    if (!img.src.endsWith("../docs/architecture/city_map.png")) {
+      img.src = "../docs/architecture/city_map.png";
+    }
+  };
+  img.src = "../../../../docs/architecture/city_map.png";
 }
 
 // Canvas Sizing & Coordinate Conversion
@@ -523,6 +529,9 @@ function drawCellDetails(ctx, cell, px, py, cs) {
     for (const side of flows) {
       drawFlowArrow(ctx, cx, cy, cs * 0.34, side, "#9ece6a", 1.6);
     }
+    if (cell.vtl && cell.vtl.enabled !== false) {
+      drawTrafficLightBadge(ctx, px, py, cs, cell.vtl, "V");
+    }
   } else if (cell.cell_type === "PAVEMENT") {
     if (cell.flow) {
       drawFlowArrow(ctx, cx, cy, cs * 0.3, cell.flow, "#e0e7ff", 1.5);
@@ -531,8 +540,13 @@ function drawCellDetails(ctx, cell, px, py, cs) {
       drawTrafficLightBadge(ctx, px, py, cs, cell.ptl, "P");
     }
   } else if (cell.cell_type === "CROSSWALK") {
-    if (cell.vehicular_flow) {
-      drawFlowArrow(ctx, cx, cy, cs * 0.34, cell.vehicular_flow, "#7dcfff", 1.5);
+    const vehFlows = Array.isArray(cell.vehicular_flows)
+      ? cell.vehicular_flows
+      : cell.vehicular_flow
+      ? [cell.vehicular_flow]
+      : [];
+    for (const vSide of vehFlows) {
+      drawFlowArrow(ctx, cx, cy, cs * 0.34, vSide, "#7dcfff", 1.5);
     }
     if (cell.pedestrian_flow) {
       drawFlowArrow(ctx, cx, cy, cs * 0.24, cell.pedestrian_flow, "#ffffff", 1.4);
@@ -651,9 +665,10 @@ function applyBrushToCell(x, z) {
       // Initialize type-specific defaults when switching type
       if (newType === "ROAD") {
         cell.flow = Array.from(state.brushRoadFlows);
+        cell.vtl = cell.vtl || null;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
-        delete cell.vtl;
+        delete cell.vehicular_flows;
         delete cell.ptl;
         delete cell.index;
         delete cell.capacity;
@@ -662,13 +677,15 @@ function applyBrushToCell(x, z) {
         cell.ptl = cell.ptl || null;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
+        delete cell.vehicular_flows;
         delete cell.vtl;
         delete cell.index;
         delete cell.capacity;
       } else if (newType === "CROSSWALK") {
         cell.pedestrian_flow = state.brushSingleFlow;
-        cell.vehicular_flow = state.brushCwVehFlow;
+        cell.vehicular_flows = Array.from(state.brushCwVehFlows);
         cell.vtl = cell.vtl || null;
+        delete cell.vehicular_flow;
         delete cell.flow;
         delete cell.ptl;
         delete cell.index;
@@ -683,6 +700,7 @@ function applyBrushToCell(x, z) {
         delete cell.flow;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
+        delete cell.vehicular_flows;
         delete cell.vtl;
         delete cell.ptl;
       } else {
@@ -690,6 +708,7 @@ function applyBrushToCell(x, z) {
         delete cell.flow;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
+        delete cell.vehicular_flows;
         delete cell.vtl;
         delete cell.ptl;
         delete cell.index;
@@ -712,7 +731,7 @@ function applyBrushToCell(x, z) {
       cell.flow = state.brushSingleFlow;
     } else if (cell.cell_type === "CROSSWALK") {
       cell.pedestrian_flow = state.brushSingleFlow;
-      cell.vehicular_flow = state.brushCwVehFlow;
+      cell.vehicular_flows = Array.from(state.brushCwVehFlows);
     }
   }
 }
@@ -737,7 +756,12 @@ function pickCellToBrush(x, z) {
     state.brushSingleFlow = cell.flow || "Z_POSITIVE";
   } else if (cell.cell_type === "CROSSWALK") {
     state.brushSingleFlow = cell.pedestrian_flow || "X_POSITIVE";
-    state.brushCwVehFlow = cell.vehicular_flow || "Z_NEGATIVE";
+    const vFlows = Array.isArray(cell.vehicular_flows)
+      ? cell.vehicular_flows
+      : cell.vehicular_flow
+      ? [cell.vehicular_flow]
+      : ["Z_NEGATIVE"];
+    state.brushCwVehFlows = new Set(vFlows);
   } else if (cell.cell_type === "PARK") {
     state.brushParkIndex = cell.index || 1;
     state.brushParkCapacity = cell.capacity || 5;
@@ -999,7 +1023,9 @@ function initLeftSidebar() {
 
   document.querySelectorAll("#brush-veh-flow-compass .compass-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.brushCwVehFlow = btn.dataset.side;
+      const side = btn.dataset.side;
+      if (state.brushCwVehFlows.has(side)) state.brushCwVehFlows.delete(side);
+      else state.brushCwVehFlows.add(side);
       syncBrushWidgets();
     });
   });
@@ -1082,7 +1108,7 @@ function syncBrushWidgets() {
   });
 
   document.querySelectorAll("#brush-veh-flow-compass .compass-btn").forEach((btn) => {
-    btn.classList.toggle("active", state.brushCwVehFlow === btn.dataset.side);
+    btn.classList.toggle("active", state.brushCwVehFlows.has(btn.dataset.side));
   });
 }
 
@@ -1098,9 +1124,10 @@ function initRightInspector() {
       cell.cell_type = newType;
       if (newType === "ROAD") {
         cell.flow = Array.isArray(cell.flow) ? cell.flow : ["Z_NEGATIVE"];
+        cell.vtl = cell.vtl || null;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
-        delete cell.vtl;
+        delete cell.vehicular_flows;
         delete cell.ptl;
         delete cell.index;
         delete cell.capacity;
@@ -1109,13 +1136,19 @@ function initRightInspector() {
         cell.ptl = cell.ptl || null;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
+        delete cell.vehicular_flows;
         delete cell.vtl;
         delete cell.index;
         delete cell.capacity;
       } else if (newType === "CROSSWALK") {
         cell.pedestrian_flow = cell.pedestrian_flow || "X_POSITIVE";
-        cell.vehicular_flow = cell.vehicular_flow || "Z_NEGATIVE";
+        cell.vehicular_flows = Array.isArray(cell.vehicular_flows)
+          ? cell.vehicular_flows
+          : cell.vehicular_flow
+          ? [cell.vehicular_flow]
+          : ["Z_NEGATIVE"];
         cell.vtl = cell.vtl || null;
+        delete cell.vehicular_flow;
         delete cell.flow;
         delete cell.ptl;
         delete cell.index;
@@ -1126,12 +1159,14 @@ function initRightInspector() {
         delete cell.flow;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
+        delete cell.vehicular_flows;
         delete cell.vtl;
         delete cell.ptl;
       } else {
         delete cell.flow;
         delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
+        delete cell.vehicular_flows;
         delete cell.vtl;
         delete cell.ptl;
         delete cell.index;
@@ -1175,7 +1210,7 @@ function initRightInspector() {
     render();
   });
 
-  // Road flows
+  // Road flows & VTL
   document.querySelectorAll("#insp-road-flows input[type='checkbox']").forEach((chk) => {
     chk.addEventListener("change", () => {
       pushHistory();
@@ -1193,6 +1228,26 @@ function initRightInspector() {
       render();
     });
   });
+
+  const updateRoadVTLFromInspector = () => {
+    pushHistory();
+    const enabled = document.getElementById("insp-road-vtl-enabled").checked;
+    const light = document.getElementById("insp-road-vtl-light").value;
+    const direction = document.getElementById("insp-road-vtl-direction").value;
+    for (const key of state.selectedCoords) {
+      const cell = state.cells[key];
+      if (cell && cell.cell_type === "ROAD") {
+        cell.vtl = enabled ? { enabled: true, light, direction } : null;
+      }
+    }
+    syncInspector();
+    updateStats();
+    saveToLocalStorage();
+    render();
+  };
+  document.getElementById("insp-road-vtl-enabled").addEventListener("change", updateRoadVTLFromInspector);
+  document.getElementById("insp-road-vtl-light").addEventListener("change", updateRoadVTLFromInspector);
+  document.getElementById("insp-road-vtl-direction").addEventListener("change", updateRoadVTLFromInspector);
 
   // Pavement flow & PTL
   document.getElementById("insp-pavement-flow").addEventListener("change", (e) => {
@@ -1238,15 +1293,23 @@ function initRightInspector() {
     render();
   });
 
-  document.getElementById("insp-cw-veh-flow").addEventListener("change", (e) => {
-    pushHistory();
-    for (const key of state.selectedCoords) {
-      const cell = state.cells[key];
-      if (cell && cell.cell_type === "CROSSWALK") cell.vehicular_flow = e.target.value;
-    }
-    syncInspector();
-    saveToLocalStorage();
-    render();
+  document.querySelectorAll("#insp-cw-veh-flows input[type='checkbox']").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      pushHistory();
+      const checkedSides = Array.from(
+        document.querySelectorAll("#insp-cw-veh-flows input[type='checkbox']:checked")
+      ).map((el) => el.value);
+      for (const key of state.selectedCoords) {
+        const cell = state.cells[key];
+        if (cell && cell.cell_type === "CROSSWALK") {
+          cell.vehicular_flows = [...checkedSides];
+          delete cell.vehicular_flow;
+        }
+      }
+      syncInspector();
+      saveToLocalStorage();
+      render();
+    });
   });
 
   const updateVTLFromInspector = () => {
@@ -1360,6 +1423,13 @@ function syncInspector() {
     document.querySelectorAll("#insp-road-flows input[type='checkbox']").forEach((chk) => {
       chk.checked = fSet.has(chk.value);
     });
+    const hasRoadVTL = Boolean(cell.vtl && cell.vtl.enabled !== false);
+    document.getElementById("insp-road-vtl-enabled").checked = hasRoadVTL;
+    document.getElementById("insp-road-vtl-fields").classList.toggle("hidden", !hasRoadVTL);
+    if (hasRoadVTL) {
+      document.getElementById("insp-road-vtl-light").value = cell.vtl.light || "GREEN";
+      document.getElementById("insp-road-vtl-direction").value = cell.vtl.direction || "Z_POSITIVE";
+    }
   } else if (cell.cell_type === "PAVEMENT") {
     document.getElementById("insp-pavement-flow").value = cell.flow || "Z_POSITIVE";
     const hasPTL = Boolean(cell.ptl && cell.ptl.enabled !== false);
@@ -1371,7 +1441,15 @@ function syncInspector() {
     }
   } else if (cell.cell_type === "CROSSWALK") {
     document.getElementById("insp-cw-ped-flow").value = cell.pedestrian_flow || "X_POSITIVE";
-    document.getElementById("insp-cw-veh-flow").value = cell.vehicular_flow || "Z_NEGATIVE";
+    const vFlows = Array.isArray(cell.vehicular_flows)
+      ? cell.vehicular_flows
+      : cell.vehicular_flow
+      ? [cell.vehicular_flow]
+      : [];
+    const vfSet = new Set(vFlows);
+    document.querySelectorAll("#insp-cw-veh-flows input[type='checkbox']").forEach((chk) => {
+      chk.checked = vfSet.has(chk.value);
+    });
     const hasVTL = Boolean(cell.vtl && cell.vtl.enabled !== false);
     document.getElementById("insp-vtl-enabled").checked = hasVTL;
     document.getElementById("insp-vtl-fields").classList.toggle("hidden", !hasVTL);
@@ -1448,7 +1526,9 @@ function updateStats() {
   };
   for (const cell of Object.values(state.cells)) {
     counts[cell.cell_type] = (counts[cell.cell_type] || 0) + 1;
-    if (cell.cell_type === "CROSSWALK" && cell.vtl && cell.vtl.enabled !== false) counts.VTL++;
+    if ((cell.cell_type === "CROSSWALK" || cell.cell_type === "ROAD") && cell.vtl && cell.vtl.enabled !== false) {
+      counts.VTL++;
+    }
     if (cell.cell_type === "PAVEMENT" && cell.ptl && cell.ptl.enabled !== false) counts.PTL++;
   }
 
@@ -1490,6 +1570,14 @@ function formatCellForExport(cell) {
 
   if (cell.cell_type === "ROAD") {
     out.flow = Array.from(new Set(cell.flow || []));
+    out.vtl =
+      cell.vtl && cell.vtl.enabled !== false
+        ? {
+            enabled: true,
+            direction: cell.vtl.direction || "Z_POSITIVE",
+            light: cell.vtl.light || "GREEN",
+          }
+        : null;
   } else if (cell.cell_type === "PAVEMENT") {
     out.flow = cell.flow || "Z_POSITIVE";
     out.ptl =
@@ -1502,7 +1590,12 @@ function formatCellForExport(cell) {
         : null;
   } else if (cell.cell_type === "CROSSWALK") {
     out.pedestrian_flow = cell.pedestrian_flow || "X_POSITIVE";
-    out.vehicular_flow = cell.vehicular_flow || "Z_NEGATIVE";
+    const vFlows = Array.isArray(cell.vehicular_flows)
+      ? cell.vehicular_flows
+      : cell.vehicular_flow
+      ? [cell.vehicular_flow]
+      : [];
+    out.vehicular_flows = Array.from(new Set(vFlows));
     out.vtl =
       cell.vtl && cell.vtl.enabled !== false
         ? {
@@ -1557,13 +1650,36 @@ function importCityData(data, recordHistory = true) {
       cell.borders = Array.isArray(raw.borders) ? raw.borders : [];
       if (cell.cell_type === "ROAD") {
         cell.flow = Array.isArray(raw.flow) ? raw.flow : raw.flow ? [raw.flow] : [];
+        cell.vtl =
+          raw.vtl && raw.vtl.enabled !== false
+            ? {
+                enabled: true,
+                direction: raw.vtl.direction || "Z_POSITIVE",
+                light: raw.vtl.light || "GREEN",
+              }
+            : null;
       } else if (cell.cell_type === "PAVEMENT") {
         cell.flow = raw.flow || "Z_POSITIVE";
-        cell.ptl = raw.ptl ? { enabled: true, direction: raw.ptl.direction || "X_POSITIVE", light: raw.ptl.light || "GREEN" } : null;
+        cell.ptl =
+          raw.ptl && raw.ptl.enabled !== false
+            ? {
+                enabled: true,
+                direction: raw.ptl.direction || "X_POSITIVE",
+                light: raw.ptl.light || "GREEN",
+              }
+            : null;
       } else if (cell.cell_type === "CROSSWALK") {
         cell.pedestrian_flow = raw.pedestrian_flow || "X_POSITIVE";
-        cell.vehicular_flow = raw.vehicular_flow || "Z_NEGATIVE";
-        cell.vtl = raw.vtl ? { enabled: true, direction: raw.vtl.direction || "Z_POSITIVE", light: raw.vtl.light || "GREEN" } : null;
+        const rawVF = raw.vehicular_flows !== undefined ? raw.vehicular_flows : raw.vehicular_flow;
+        cell.vehicular_flows = Array.isArray(rawVF) ? rawVF : rawVF ? [rawVF] : ["Z_NEGATIVE"];
+        cell.vtl =
+          raw.vtl && raw.vtl.enabled !== false
+            ? {
+                enabled: true,
+                direction: raw.vtl.direction || "Z_POSITIVE",
+                light: raw.vtl.light || "GREEN",
+              }
+            : null;
       } else if (cell.cell_type === "PARK") {
         cell.index = Number(raw.index ?? 1);
         cell.capacity = Number(raw.capacity ?? 5);

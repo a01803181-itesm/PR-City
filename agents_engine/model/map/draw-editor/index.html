@@ -122,7 +122,7 @@
             <span class="swatch swatch-road"></span>
             <div class="palette-info">
               <strong>ROAD</strong>
-              <small>Vehicular Set[Side] flow</small>
+              <small>Set[Side] flow + optional VTL</small>
             </div>
             <kbd>1</kbd>
           </button>
@@ -138,7 +138,7 @@
             <span class="swatch swatch-crosswalk"></span>
             <div class="palette-info">
               <strong>CROSSWALK</strong>
-              <small>Ped &amp; Veh flow + optional VTL</small>
+              <small>Ped flow + Set[Side] Veh flows + VTL</small>
             </div>
             <kbd>3</kbd>
           </button>
@@ -215,9 +215,9 @@
           </div>
         </div>
 
-        <!-- Crosswalk Secondary Flow (Vehicular Flow) -->
+        <!-- Crosswalk Secondary Flow (Vehicular Flows Set[Side]) -->
         <div id="brush-flow-secondary-group" class="hidden">
-          <div class="sub-title">Crosswalk Vehicular Flow (Side):</div>
+          <div class="sub-title">Crosswalk Vehicular Flows (Set[Side]):</div>
           <div class="compass-widget" id="brush-veh-flow-compass">
             <button class="compass-btn compass-up" data-side="Z_POSITIVE">&uarr;<span>Z+</span></button>
             <button class="compass-btn compass-left" data-side="X_NEGATIVE">&larr;<span>X-</span></button>
@@ -310,6 +310,32 @@
             <label class="side-check"><input type="checkbox" value="X_NEGATIVE" /> &larr; X_NEGATIVE</label>
             <label class="side-check"><input type="checkbox" value="X_POSITIVE" /> &rarr; X_POSITIVE</label>
           </div>
+
+          <div class="tl-card">
+            <label class="checkbox-block">
+              <input type="checkbox" id="insp-road-vtl-enabled" />
+              <strong>Vehicular Traffic Light (VTL)</strong>
+            </label>
+            <div id="insp-road-vtl-fields" class="tl-fields hidden">
+              <div class="field-row">
+                <label>Initial Light</label>
+                <select id="insp-road-vtl-light">
+                  <option value="GREEN">GREEN</option>
+                  <option value="YELLOW">YELLOW</option>
+                  <option value="RED">RED</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label>Facing Side</label>
+                <select id="insp-road-vtl-direction">
+                  <option value="Z_POSITIVE">&uarr; Z_POSITIVE</option>
+                  <option value="Z_NEGATIVE">&darr; Z_NEGATIVE</option>
+                  <option value="X_POSITIVE">&rarr; X_POSITIVE</option>
+                  <option value="X_NEGATIVE">&larr; X_NEGATIVE</option>
+                </select>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Contextual: PAVEMENT -->
@@ -363,13 +389,13 @@
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label">Vehicular Flow (Side)</label>
-            <select id="insp-cw-veh-flow" class="full-select">
-              <option value="Z_NEGATIVE">&darr; Z_NEGATIVE (Bottom)</option>
-              <option value="Z_POSITIVE">&uarr; Z_POSITIVE (Top)</option>
-              <option value="X_POSITIVE">&rarr; X_POSITIVE (Right)</option>
-              <option value="X_NEGATIVE">&larr; X_NEGATIVE (Left)</option>
-            </select>
+            <label class="field-label">Vehicular Flows (Set[Side])</label>
+            <div class="side-toggles" id="insp-cw-veh-flows">
+              <label class="side-check"><input type="checkbox" value="Z_POSITIVE" /> &uarr; Z_POSITIVE</label>
+              <label class="side-check"><input type="checkbox" value="Z_NEGATIVE" /> &darr; Z_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_NEGATIVE" /> &larr; X_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_POSITIVE" /> &rarr; X_POSITIVE</label>
+            </div>
           </div>
 
           <div class="tl-card">

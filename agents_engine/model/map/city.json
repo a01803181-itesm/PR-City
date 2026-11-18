@@ -288,7 +288,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -344,7 +345,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -355,7 +357,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -386,7 +389,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -397,7 +401,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -751,7 +756,8 @@
         "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -808,7 +814,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -819,7 +826,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -850,7 +858,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -862,7 +871,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -1218,7 +1228,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -1276,7 +1287,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -1287,7 +1299,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -1318,7 +1331,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -1329,7 +1343,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -1705,7 +1720,10 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
@@ -1774,7 +1792,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_POSITIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -1785,7 +1805,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_POSITIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
@@ -1823,7 +1845,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -1834,7 +1857,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2171,7 +2195,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2183,7 +2208,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2194,7 +2220,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2205,7 +2232,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2216,7 +2244,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2227,7 +2256,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2238,7 +2268,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2249,7 +2280,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2260,7 +2292,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2271,7 +2304,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2283,7 +2317,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2293,7 +2328,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_NEGATIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
@@ -2309,7 +2346,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2321,7 +2359,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2332,7 +2371,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2343,7 +2383,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2354,7 +2395,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2366,7 +2408,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2377,7 +2420,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2388,7 +2432,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2400,7 +2445,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2412,7 +2458,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2423,7 +2470,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2433,7 +2481,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
@@ -2450,7 +2500,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2461,7 +2512,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2472,7 +2524,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2483,7 +2536,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2494,7 +2548,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2505,7 +2560,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2516,7 +2572,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2527,7 +2584,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2538,7 +2596,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2549,7 +2608,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2561,7 +2621,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2572,7 +2633,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2583,7 +2645,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2594,7 +2657,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2605,7 +2669,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2616,7 +2681,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2627,7 +2693,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2638,7 +2705,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2649,7 +2717,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2660,7 +2729,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2671,7 +2741,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2682,7 +2753,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2693,7 +2765,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2704,7 +2777,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2715,7 +2789,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2726,7 +2801,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2737,7 +2813,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2748,7 +2825,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2759,7 +2837,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2770,7 +2849,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2782,7 +2862,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2793,7 +2874,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2804,7 +2886,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2816,7 +2899,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2827,7 +2911,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2838,7 +2923,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2849,7 +2935,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2860,7 +2947,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2872,7 +2960,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2883,7 +2972,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2894,7 +2984,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2904,7 +2995,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_NEGATIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": null
     },
     {
@@ -2916,7 +3009,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2928,7 +3022,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2939,7 +3034,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2950,7 +3046,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2961,7 +3058,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2973,7 +3071,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2985,7 +3084,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -2996,7 +3096,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3008,7 +3109,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3020,7 +3122,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3031,7 +3134,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3041,7 +3145,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": null
     },
     {
@@ -3053,7 +3159,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3065,7 +3172,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3076,7 +3184,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3087,7 +3196,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3098,7 +3208,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3109,7 +3220,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3120,7 +3232,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3131,7 +3244,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3142,7 +3256,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3153,7 +3268,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3164,7 +3280,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3175,7 +3292,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3186,7 +3304,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3197,7 +3316,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3208,7 +3328,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3219,7 +3340,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3230,7 +3352,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3241,7 +3364,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3252,7 +3376,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3263,7 +3388,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3274,7 +3400,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3285,7 +3412,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3296,7 +3424,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3307,7 +3436,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3318,7 +3448,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3329,7 +3460,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3340,7 +3472,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3351,7 +3484,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3362,7 +3496,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3373,7 +3508,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3384,7 +3520,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3395,7 +3532,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3406,7 +3544,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3417,7 +3556,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3471,7 +3611,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3525,7 +3666,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3568,7 +3710,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3579,7 +3722,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -3611,7 +3755,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_NEGATIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE"
+      ],
       "vtl": null
     },
     {
@@ -3622,7 +3768,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_NEGATIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_POSITIVE",
@@ -3661,7 +3809,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4063,7 +4212,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4117,7 +4267,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4159,7 +4310,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -4170,7 +4323,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
@@ -4208,7 +4363,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4219,7 +4375,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4253,7 +4410,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4305,7 +4463,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4316,7 +4475,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4327,7 +4487,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4338,7 +4499,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4349,7 +4511,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4360,7 +4523,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4371,7 +4535,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4382,7 +4547,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4393,7 +4559,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4404,7 +4571,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4415,7 +4583,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4426,7 +4595,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4437,7 +4607,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4448,7 +4619,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4459,7 +4631,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4470,7 +4643,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4481,7 +4655,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4492,7 +4667,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4503,7 +4679,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4514,7 +4691,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4525,7 +4703,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4536,7 +4715,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4547,7 +4727,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4558,7 +4739,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4569,7 +4751,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4580,7 +4763,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4591,7 +4775,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4602,7 +4787,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4613,7 +4799,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4624,7 +4811,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4635,7 +4823,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4646,7 +4835,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4658,7 +4848,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4669,7 +4860,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4680,7 +4872,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4691,7 +4884,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4702,7 +4896,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4714,7 +4909,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4725,7 +4921,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4736,7 +4933,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4746,7 +4944,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_POSITIVE",
+      "vehicular_flows": [
+        "Z_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "Z_NEGATIVE",
@@ -4763,7 +4963,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4775,7 +4976,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4786,7 +4988,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4797,7 +5000,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4809,7 +5013,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4821,7 +5026,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4832,7 +5038,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4843,7 +5050,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4855,7 +5063,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4866,7 +5075,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4877,7 +5087,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4888,7 +5099,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4899,7 +5111,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4910,7 +5123,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4922,7 +5136,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4933,7 +5148,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4944,7 +5160,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4955,7 +5172,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4967,7 +5185,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4978,7 +5197,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -4989,7 +5209,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5001,7 +5222,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5013,7 +5235,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5024,7 +5247,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5035,7 +5259,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5046,7 +5271,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5057,7 +5283,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5068,7 +5295,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5079,7 +5307,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5090,7 +5319,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5101,7 +5331,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5112,7 +5343,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5124,7 +5356,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5135,7 +5368,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5146,7 +5380,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5157,7 +5392,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5168,7 +5404,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5179,7 +5416,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5189,8 +5427,10 @@
       "cell_type": "ROAD",
       "borders": [],
       "flow": [
-        "Z_POSITIVE"
-      ]
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5201,7 +5441,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5212,7 +5453,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5224,7 +5466,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5235,7 +5478,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5246,7 +5490,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5257,7 +5502,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5269,7 +5515,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5281,7 +5528,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5292,7 +5540,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5303,7 +5552,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5314,7 +5564,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5325,7 +5576,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5336,7 +5588,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5347,7 +5600,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5357,7 +5611,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_POSITIVE",
+      "vehicular_flows": [
+        "Z_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -5369,7 +5625,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5381,7 +5638,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5392,7 +5650,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5404,7 +5663,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5415,7 +5675,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5427,7 +5688,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5438,7 +5700,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5449,7 +5712,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5460,7 +5724,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5471,7 +5736,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5482,7 +5748,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5494,7 +5761,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5505,7 +5773,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5528,7 +5797,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5604,7 +5874,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5616,7 +5887,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5782,7 +6054,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5858,7 +6131,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5869,7 +6143,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5880,7 +6155,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5891,7 +6167,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -5966,7 +6243,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6012,7 +6290,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6107,7 +6386,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6173,7 +6453,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6185,7 +6466,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6323,7 +6605,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6391,7 +6674,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6402,7 +6686,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6413,7 +6698,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6425,7 +6711,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6491,7 +6778,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6533,7 +6821,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6615,7 +6904,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6679,7 +6969,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6691,7 +6982,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6829,7 +7121,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6893,7 +7186,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6904,7 +7198,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6915,7 +7210,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6926,7 +7222,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -6991,7 +7288,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7031,7 +7329,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7111,7 +7410,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7175,7 +7475,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7187,7 +7488,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7340,7 +7642,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7413,7 +7716,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7424,7 +7728,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7435,7 +7740,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7446,7 +7752,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7520,7 +7827,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7564,7 +7872,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7644,7 +7953,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7708,7 +8018,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7721,7 +8032,8 @@
         "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7733,7 +8045,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7745,7 +8058,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7757,7 +8071,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7769,7 +8084,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7781,7 +8097,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7793,7 +8110,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7806,7 +8124,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7818,7 +8137,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7891,7 +8211,8 @@
         "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7903,7 +8224,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7915,7 +8237,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7927,7 +8250,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7939,7 +8263,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7951,7 +8276,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7963,7 +8289,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7975,7 +8302,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7986,7 +8314,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -7997,7 +8326,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8009,7 +8339,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8021,7 +8352,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8033,7 +8365,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8045,7 +8378,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8057,7 +8391,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8069,7 +8404,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8081,7 +8417,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8095,7 +8432,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8108,7 +8446,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8120,7 +8459,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8132,7 +8472,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8144,7 +8485,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8224,7 +8566,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8288,7 +8631,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8300,7 +8644,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8384,7 +8729,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8457,7 +8803,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8530,7 +8877,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8541,7 +8889,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8552,7 +8901,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8563,7 +8913,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8639,7 +8990,8 @@
         "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8758,7 +9110,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8823,7 +9176,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8835,7 +9189,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8907,7 +9262,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -8982,7 +9338,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9046,7 +9403,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9057,7 +9415,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9068,7 +9427,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9080,7 +9440,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9146,7 +9507,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9259,7 +9621,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9326,7 +9689,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9338,7 +9702,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9412,7 +9777,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9485,7 +9851,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9551,7 +9918,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9562,7 +9930,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9573,7 +9942,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9584,7 +9954,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9649,7 +10020,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9761,7 +10133,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9833,7 +10206,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9845,7 +10219,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -9931,7 +10306,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10015,7 +10391,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10089,7 +10466,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10100,7 +10478,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10111,7 +10490,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10122,7 +10502,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10196,7 +10577,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10319,7 +10701,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10331,7 +10714,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10343,7 +10727,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10356,7 +10741,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10368,7 +10754,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10400,7 +10787,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10413,7 +10801,8 @@
         "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10425,7 +10814,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10437,7 +10827,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10449,7 +10840,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10462,7 +10854,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10474,7 +10867,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10486,7 +10880,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10498,7 +10893,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10512,7 +10908,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10524,7 +10921,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10536,7 +10934,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10549,7 +10948,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10561,7 +10961,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10573,7 +10974,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10586,7 +10988,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10598,7 +11001,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10611,7 +11015,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10623,7 +11028,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10635,7 +11041,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10647,7 +11054,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10659,7 +11067,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10671,7 +11080,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10683,7 +11093,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10695,7 +11106,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10706,7 +11118,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10717,7 +11130,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10729,7 +11143,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10741,7 +11156,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10753,7 +11169,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10765,7 +11182,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10777,7 +11195,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10789,7 +11208,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10801,7 +11221,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10815,7 +11236,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10827,7 +11249,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10839,7 +11262,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10851,7 +11275,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10864,7 +11289,8 @@
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10876,7 +11302,8 @@
       "flow": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10888,7 +11315,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10982,7 +11410,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -10994,7 +11423,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11026,7 +11456,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11038,7 +11469,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11122,7 +11554,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11188,7 +11621,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11281,7 +11715,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11292,7 +11727,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11303,7 +11739,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11314,7 +11751,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11389,7 +11827,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11455,7 +11894,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11546,7 +11986,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11558,7 +11999,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11590,7 +12032,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11602,7 +12045,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11674,7 +12118,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11732,7 +12177,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11811,7 +12257,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11822,7 +12269,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11833,7 +12281,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11845,7 +12294,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11912,7 +12362,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -11970,7 +12421,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12059,7 +12511,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12071,7 +12524,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12103,7 +12557,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12115,7 +12570,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12187,7 +12643,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12243,7 +12700,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12322,7 +12780,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12333,7 +12792,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12344,7 +12804,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12355,7 +12816,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12423,7 +12885,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12479,7 +12942,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12567,7 +13031,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12579,7 +13044,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12611,7 +13077,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12623,7 +13090,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12695,7 +13163,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12751,7 +13220,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12831,7 +13301,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12842,7 +13313,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12853,7 +13325,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12864,7 +13337,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12929,7 +13403,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -12985,7 +13460,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13075,7 +13551,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13087,7 +13564,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13119,7 +13597,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13131,7 +13610,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13205,7 +13685,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13263,7 +13744,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13347,7 +13829,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13358,7 +13841,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13369,7 +13853,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13380,7 +13865,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13446,7 +13932,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13502,7 +13989,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13599,7 +14087,10 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
@@ -13614,7 +14105,10 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -13647,7 +14141,10 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
@@ -13662,7 +14159,10 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -13749,7 +14249,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13815,7 +14316,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13907,10 +14409,11 @@
         25,
         32
       ],
-      "cell_type": "CROSSWALK",
+      "cell_type": "ROAD",
       "borders": [],
-      "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "flow": [
+        "X_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_NEGATIVE",
@@ -13922,10 +14425,11 @@
         25,
         33
       ],
-      "cell_type": "CROSSWALK",
+      "cell_type": "ROAD",
       "borders": [],
-      "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "flow": [
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -13937,7 +14441,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -13948,7 +14453,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14024,7 +14530,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14088,7 +14595,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14152,7 +14660,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14163,7 +14672,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14175,7 +14685,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14186,7 +14697,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14198,7 +14710,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14210,7 +14723,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14221,7 +14735,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14232,7 +14747,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14244,7 +14760,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14256,7 +14773,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14266,7 +14784,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_NEGATIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
@@ -14282,7 +14802,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14293,7 +14814,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14305,7 +14827,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14316,7 +14839,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14327,7 +14851,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14338,7 +14863,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14350,7 +14876,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14361,7 +14888,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14372,7 +14900,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14384,7 +14913,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14395,7 +14925,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14406,7 +14937,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14418,7 +14950,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14429,7 +14962,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14440,7 +14974,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14451,7 +14986,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14462,7 +14998,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14473,7 +15010,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14485,7 +15023,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14496,7 +15035,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14507,7 +15047,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14518,7 +15059,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14529,7 +15071,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14541,7 +15084,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14553,7 +15097,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14563,7 +15108,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "Z_POSITIVE",
@@ -14580,7 +15127,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14591,7 +15139,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14602,7 +15151,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14613,7 +15163,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14624,7 +15175,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14636,7 +15188,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14647,7 +15200,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14658,7 +15212,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14669,7 +15224,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14680,7 +15236,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14691,7 +15248,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14703,7 +15261,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14714,7 +15273,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14726,7 +15286,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14737,7 +15298,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14748,7 +15310,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14759,7 +15322,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14770,7 +15334,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14781,7 +15346,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14792,7 +15358,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14803,7 +15370,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14814,7 +15382,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14825,7 +15394,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14836,7 +15406,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14847,7 +15418,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14858,7 +15430,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14869,7 +15442,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14879,7 +15453,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_NEGATIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": null
     },
     {
@@ -14891,7 +15467,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14902,7 +15479,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14913,7 +15491,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14924,7 +15503,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14935,7 +15515,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14946,7 +15527,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14957,7 +15539,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14968,7 +15551,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14979,7 +15563,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -14990,7 +15575,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15001,7 +15587,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15012,7 +15599,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15023,7 +15611,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15034,7 +15623,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15045,7 +15635,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15056,7 +15647,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15067,7 +15659,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15078,7 +15671,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15089,7 +15683,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15100,7 +15695,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15111,7 +15707,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15122,7 +15719,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15133,7 +15731,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15144,7 +15743,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15155,7 +15755,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15165,7 +15766,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -15177,7 +15780,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15188,7 +15792,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15199,7 +15804,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15210,7 +15816,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15221,7 +15828,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15232,7 +15840,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15243,7 +15852,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15254,7 +15864,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15265,7 +15876,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15276,7 +15888,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15287,7 +15900,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15298,7 +15912,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15309,7 +15924,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15320,7 +15936,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15331,7 +15948,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15342,7 +15960,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15353,7 +15972,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15364,7 +15984,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15375,7 +15996,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15386,7 +16008,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15397,7 +16020,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15408,7 +16032,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15419,7 +16044,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15431,7 +16057,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15443,7 +16070,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15455,7 +16083,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15467,7 +16096,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15477,7 +16107,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_NEGATIVE",
-      "vehicular_flow": "Z_NEGATIVE",
+      "vehicular_flows": [
+        "Z_NEGATIVE"
+      ],
       "vtl": null
     },
     {
@@ -15489,7 +16121,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15500,7 +16133,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15511,7 +16145,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15522,7 +16157,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15533,7 +16169,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15544,7 +16181,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15555,7 +16193,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15566,7 +16205,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15577,7 +16217,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15588,7 +16229,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15599,7 +16241,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15610,7 +16253,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15621,7 +16265,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15632,7 +16277,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15644,7 +16290,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15656,7 +16303,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15667,7 +16315,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15678,7 +16327,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15689,7 +16339,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15700,7 +16351,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15711,7 +16363,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15722,7 +16375,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15733,7 +16387,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15744,7 +16399,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15755,7 +16411,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15765,7 +16422,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_NEGATIVE",
-      "vehicular_flow": "X_POSITIVE",
+      "vehicular_flows": [
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -15777,7 +16436,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15789,7 +16449,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15801,7 +16462,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15812,7 +16474,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15823,7 +16486,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15834,7 +16498,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15845,7 +16510,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15856,7 +16522,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15867,7 +16534,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15878,7 +16546,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15889,7 +16558,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15900,7 +16570,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15911,7 +16582,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15923,7 +16595,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15935,7 +16608,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15946,7 +16620,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -15957,7 +16632,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16036,7 +16712,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16048,7 +16725,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16060,7 +16738,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16072,7 +16751,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16251,7 +16931,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16263,7 +16944,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16398,7 +17080,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16410,7 +17093,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16534,7 +17218,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16546,7 +17231,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16580,7 +17266,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16591,7 +17278,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16602,7 +17290,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16613,7 +17302,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16624,7 +17314,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16634,7 +17325,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_POSITIVE",
+      "vehicular_flows": [
+        "Z_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "Z_NEGATIVE",
@@ -16651,7 +17344,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16663,7 +17357,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16675,7 +17370,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16687,7 +17383,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16698,7 +17395,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16709,7 +17407,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16720,7 +17419,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16731,7 +17431,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16742,7 +17443,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16753,7 +17455,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16764,7 +17467,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16775,7 +17479,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16786,7 +17491,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16797,7 +17503,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16808,7 +17515,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16819,7 +17527,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16830,7 +17539,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16841,7 +17551,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16852,7 +17563,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16864,7 +17576,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16876,7 +17589,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16887,7 +17601,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16898,7 +17613,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16909,7 +17625,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16920,7 +17637,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16931,7 +17649,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16942,7 +17661,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16953,7 +17673,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16964,7 +17685,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16975,7 +17697,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16986,7 +17709,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -16997,7 +17721,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17009,7 +17734,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17021,7 +17747,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17032,7 +17759,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17043,7 +17771,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17054,7 +17783,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17065,7 +17795,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17076,7 +17807,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17087,7 +17819,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17098,7 +17831,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17109,7 +17843,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17120,7 +17855,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17131,7 +17867,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17143,7 +17880,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17155,7 +17893,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17166,7 +17905,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17177,7 +17917,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17188,7 +17929,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17199,7 +17941,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17210,7 +17953,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17221,7 +17965,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17232,7 +17977,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17242,7 +17988,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_POSITIVE",
+      "vehicular_flows": [
+        "Z_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -17254,7 +18002,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17265,7 +18014,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17276,7 +18026,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17287,7 +18038,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17298,7 +18050,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17309,7 +18062,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17320,7 +18074,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17331,7 +18086,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17342,7 +18098,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17353,7 +18110,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17364,7 +18122,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17375,7 +18134,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17386,7 +18146,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17397,7 +18158,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17408,7 +18170,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17419,7 +18182,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17430,7 +18194,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17441,7 +18206,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17452,7 +18218,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17463,7 +18230,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17474,7 +18242,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17485,7 +18254,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17496,7 +18266,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17507,7 +18278,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17518,7 +18290,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17529,7 +18302,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17540,7 +18314,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17551,7 +18326,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17562,7 +18338,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17573,7 +18350,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17584,7 +18362,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17595,7 +18374,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17606,7 +18386,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17617,7 +18398,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17628,7 +18410,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17639,7 +18422,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17650,7 +18434,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17661,7 +18446,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17672,7 +18458,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17683,7 +18470,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17694,7 +18482,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17705,7 +18494,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17716,7 +18506,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17727,7 +18518,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17738,7 +18530,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17749,7 +18542,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17760,7 +18554,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17771,7 +18566,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17782,7 +18578,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17793,7 +18590,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17804,7 +18602,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17815,7 +18614,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17826,7 +18626,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17836,7 +18637,9 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "X_POSITIVE",
-      "vehicular_flow": "Z_POSITIVE",
+      "vehicular_flows": [
+        "Z_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -17848,7 +18651,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17859,7 +18663,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17871,7 +18676,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17883,7 +18689,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17894,7 +18701,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17905,7 +18713,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17916,7 +18725,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17927,7 +18737,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17939,7 +18750,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17950,7 +18762,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17961,7 +18774,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17972,7 +18786,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17983,7 +18798,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -17994,7 +18810,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18005,7 +18822,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18016,7 +18834,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18027,7 +18846,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18038,7 +18858,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18049,7 +18870,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18060,7 +18882,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18071,7 +18894,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18082,7 +18906,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18093,7 +18918,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18104,7 +18930,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18115,7 +18942,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18127,7 +18955,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18138,7 +18967,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18148,8 +18978,10 @@
       "cell_type": "ROAD",
       "borders": [],
       "flow": [
-        "Z_POSITIVE"
-      ]
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18159,8 +18991,10 @@
       "cell_type": "ROAD",
       "borders": [],
       "flow": [
-        "Z_POSITIVE"
-      ]
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18171,7 +19005,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18182,7 +19017,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18193,7 +19029,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18204,7 +19041,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18215,7 +19053,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18226,7 +19065,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18238,7 +19078,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18250,7 +19091,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18261,7 +19103,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18272,7 +19115,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18284,7 +19128,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18295,7 +19140,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18306,7 +19152,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18317,7 +19164,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18328,7 +19176,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18339,7 +19188,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18350,7 +19200,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18361,7 +19212,8 @@
       "borders": [],
       "flow": [
         "Z_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18373,7 +19225,8 @@
       "flow": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18464,7 +19317,10 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_POSITIVE",
-      "vehicular_flow": "X_NEGATIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "vtl": null
     },
     {
@@ -18475,7 +19331,10 @@
       "cell_type": "CROSSWALK",
       "borders": [],
       "pedestrian_flow": "Z_POSITIVE",
-      "vehicular_flow": "X_NEGATIVE",
+      "vehicular_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
       "vtl": {
         "enabled": true,
         "direction": "X_POSITIVE",
@@ -18727,7 +19586,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18738,7 +19598,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18749,7 +19610,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18760,7 +19622,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18814,7 +19677,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -18826,7 +19690,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19018,7 +19883,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19030,7 +19896,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19233,7 +20100,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19244,7 +20112,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19255,7 +20124,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19266,7 +20136,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19314,7 +20185,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19326,7 +20198,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19499,7 +20372,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19511,7 +20385,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19711,7 +20586,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19722,7 +20598,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19733,7 +20610,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19744,7 +20622,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19793,7 +20672,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19805,7 +20685,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19976,7 +20857,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -19988,7 +20870,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20190,7 +21073,8 @@
       "flow": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20201,7 +21085,8 @@
       "borders": [],
       "flow": [
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20212,7 +21097,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20223,7 +21109,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20274,7 +21161,8 @@
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20286,7 +21174,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20453,9 +21342,10 @@
       "cell_type": "ROAD",
       "borders": [],
       "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
-      ]
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20465,9 +21355,10 @@
       "cell_type": "ROAD",
       "borders": [],
       "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
-      ]
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20666,8 +21557,10 @@
       "cell_type": "ROAD",
       "borders": [],
       "flow": [
+        "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20677,8 +21570,10 @@
       "cell_type": "ROAD",
       "borders": [],
       "flow": [
+        "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20689,7 +21584,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20700,7 +21596,8 @@
       "borders": [],
       "flow": [
         "X_NEGATIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20749,7 +21646,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
@@ -20761,7 +21659,8 @@
       "flow": [
         "X_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "vtl": null
     },
     {
       "coordinate": [
