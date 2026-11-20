@@ -1,3 +1,5 @@
+"""Vehicle agent definition for the PR-City Mesa multi-agent simulation."""
+
 from __future__ import annotations
 from typing import TYPE_CHECKING
 
@@ -7,7 +9,16 @@ if TYPE_CHECKING:
     from model.model import PRCityModel
     from model.map.cells import Side
 
+
 class Vehicle(CellAgent):
+    """Mobile vehicular agent that navigates road and crosswalk cells in PR-City.
+
+    Attributes:
+        direction (Side): Current heading direction of the vehicle on the XZ grid.
+        pos (Coordinate): Current logical grid coordinate of the vehicle.
+        cell (Cell): Discrete grid cell currently occupied by the vehicle.
+    """
+
     __capacity: int
     direction: Side
 
@@ -18,6 +29,15 @@ class Vehicle(CellAgent):
         direction: Side,
         capacity: int = 4,
     ) -> None:
+        """Initialises a Vehicle agent placed on a specific grid cell.
+
+        Args:
+            model (PRCityModel): The Mesa model instance managing this agent.
+            cell (Cell): Initial grid cell where the vehicle spawns.
+            direction (Side): Initial facing direction of the vehicle.
+            capacity (int, optional): Maximum passenger capacity of the vehicle.
+                Defaults to 4.
+        """
         super().__init__(model)
         self.pos = cell.coordinate
         self.__capacity = capacity
@@ -26,4 +46,5 @@ class Vehicle(CellAgent):
 
     @property
     def capacity(self) -> int:
+        """int: Maximum passenger capacity of the vehicle."""
         return self.__capacity

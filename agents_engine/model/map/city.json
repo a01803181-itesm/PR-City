@@ -2,7 +2,7 @@
   "version": "1.0",
   "width": 38,
   "height": 54,
-  "torus": true,
+  "torus": false,
   "cells": [
     {
       "coordinate": [

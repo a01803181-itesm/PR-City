@@ -1,3 +1,5 @@
+"""Core Mesa simulation model orchestrating the PR-City grid and its agents."""
+
 from typing import Dict, List, Optional, Tuple
 
 from mesa import Model
@@ -9,20 +11,54 @@ from model.map.factory import PRCityFactory
 from model.map.cells import Road, Side, Crosswalk
 from utils.logger import logger
 
+
 class PRCityModel(Model):
+    """Mesa simulation model for the PR-City urban mobility environment.
+
+    Builds the city's ``OrthogonalMooreGrid`` via ``PRCityFactory`` and spawns
+    initial ``Vehicle`` and ``VTL`` (Vehicular Traffic Light) agents onto their
+    corresponding cells.
+    """
+
     __city_grid: OrthogonalMooreGrid
 
     def __init__(self, n_vehicles: int):
+        """Initialises the PR-City model, city grid, vehicles, and traffic lights.
+
+        Args:
+            n_vehicles (int): Number of vehicles to spawn at valid boundary road cells.
+        """
         super().__init__(rng=None)
 
         self.__city_grid = PRCityFactory.build_city(rng=self.random, force_reload=True)
         spawn_cells, spawn_directions, capacities = self._spawn_vehicles(n_vehicles)
-        Vehicle.create_agents(model=self, n=n_vehicles, cell=spawn_cells, direction=spawn_directions, capacity=capacities)
+        Vehicle.create_agents(
+            model=self,
+            n=n_vehicles,
+            cell=spawn_cells,
+            direction=spawn_directions,
+            capacity=capacities,
+        )
         print()
         vtl_cells, vtl_directions, vtl_light_colours = self._collect_vtl_data()
-        VTL.create_agents(model=self, n=len(vtl_cells), cell=vtl_cells, direction=vtl_directions, light=vtl_light_colours)
+        VTL.create_agents(
+            model=self,
+            n=len(vtl_cells),
+            cell=vtl_cells,
+            direction=vtl_directions,
+            light=vtl_light_colours,
+        )
 
     def _collect_vtl_data(self) -> Tuple[List[Cell], List[Side], List[TrafficLightColour]]:
+        """Collects cell references and signal metadata for all VTL-equipped cells.
+
+        Scans the city grid for ``Road`` and ``Crosswalk`` cells that define a
+        ``vtl_spec`` and prepares parallel lists for batch agent creation.
+
+        Returns:
+            Tuple[List[Cell], List[Side], List[TrafficLightColour]]: Parallel lists of
+            target cells, facing directions, and initial light colours for each VTL.
+        """
         cells: List[Cell] = []
         vtl_directions: List[Side] = []
         vtl_light_colours: List[TrafficLightColour] = []
@@ -32,34 +68,69 @@ class PRCityModel(Model):
                 cells.append(cell)
                 vtl_directions.append(cell.vtl_spec.direction)
                 vtl_light_colours.append(cell.vtl_spec.initial_light)
-                logger.info(f"VTL {len(cells)} | Coords{cell.coordinate}. Direction: {cell.vtl_spec.direction}. Light Colour: {cell.vtl_spec.initial_light}")
+                logger.info(
+                    f"VTL {len(cells)} | Coords{cell.coordinate}. "
+                    f"Direction: {cell.vtl_spec.direction}. "
+                    f"Light Colour: {cell.vtl_spec.initial_light}"
+                )
         return cells, vtl_directions, vtl_light_colours
 
     def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Cell], List[Side], List[int]]:
+        """Selects distinct boundary entry road cells and initial states for vehicles.
+
+        Args:
+            n_vehicles (int): Number of vehicles to place on valid grid-edge road cells.
+
+        Returns:
+            Tuple[List[Cell], List[Side], List[int]]: Parallel lists of spawn cells,
+            initial heading directions, and passenger capacities.
+        """
         spawn_cells: List[Cell] = []
         spawn_directions: List[Side] = []
         capacities: List[int] = [4 for _ in range(n_vehicles)]
 
         options: Dict[Road, Side] = {}
         for cell in self.__city_grid._celllist:
-            side: Optional[Side] = self._validate_corner_road(cell, self.__city_grid.width, self.__city_grid.height)
-            if side: options[cell] = side
+            side: Optional[Side] = self._validate_corner_road(
+                cell, self.__city_grid.width, self.__city_grid.height
+            )
+            if side:
+                options[cell] = side
         for i in range(n_vehicles):
             spawn_cell, side = self.random.choice(list(options.items()))
             spawn_cells.append(spawn_cell)
             spawn_directions.append(side)
             del options[spawn_cell]
-            logger.info(f"Vehicle {i + 1} | Coords{spawn_cell.coordinate}, Direction: {spawn_directions[i]}, Capacity: {capacities[i]}")
+            logger.info(
+                f"Vehicle {i + 1} | Coords{spawn_cell.coordinate}, "
+                f"Direction: {spawn_directions[i]}, Capacity: {capacities[i]}"
+            )
         return spawn_cells, spawn_directions, capacities
 
-    def _validate_corner_road(self, cell: Cell, grid_width: int, grid_height: int) -> Optional[Side]:
+    def _validate_corner_road(
+        self, cell: Cell, grid_width: int, grid_height: int
+    ) -> Optional[Side]:
+        """Checks whether a cell is an inbound boundary road suitable for vehicle spawning.
+
+        A ``Road`` cell is considered a valid entry point if it lies on one of the four
+        outer edges of the grid and its allowed ``flow`` includes the inward direction.
+
+        Args:
+            cell (Cell): Candidate grid cell to evaluate.
+            grid_width (int): Total width (X dimension) of the grid.
+            grid_height (int): Total height (Z dimension) of the grid.
+
+        Returns:
+            Optional[Side]: The inward heading ``Side`` if the cell is a valid boundary
+            entry road, or ``None`` otherwise.
+        """
         if isinstance(cell, Road):
             if cell.coordinate[0] == 0 and Side.X_POSITIVE in cell.flow:
                 return Side.X_POSITIVE
             if cell.coordinate[0] == grid_width - 1 and Side.X_NEGATIVE in cell.flow:
                 return Side.X_NEGATIVE
-            if cell.coordinate[1] == 0 and Side.Z_NEGATIVE in cell.flow:
-                return Side.Z_NEGATIVE
-            if cell.coordinate[1] == grid_height - 1 and Side.Z_POSITIVE in cell.flow:
+            if cell.coordinate[1] == 0 and Side.Z_POSITIVE in cell.flow:
                 return Side.Z_POSITIVE
+            if cell.coordinate[1] == grid_height - 1 and Side.Z_NEGATIVE in cell.flow:
+                return Side.Z_NEGATIVE
         return None

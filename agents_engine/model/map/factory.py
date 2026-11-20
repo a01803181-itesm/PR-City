@@ -1,14 +1,20 @@
+"""Singleton factory for constructing the PR-City Mesa ``OrthogonalMooreGrid``.
+
+Reads a JSON map configuration (``city.json``) exported by the interactive
+``draw-editor`` and instantiates every coordinate with its specialized
+``PRCityCell`` subclass, borders, directional flows, and traffic light specs.
+"""
+
 from __future__ import annotations
 
 import json
 from pathlib import Path
 from random import Random
-from typing import Any, Dict, Optional, Set, TYPE_CHECKING
+from typing import Any, Dict, Optional, Set
 
 from mesa.discrete_space import OrthogonalMooreGrid
 from mesa.discrete_space.cell import Coordinate
 
-from agents.traffic_light import VTL, PTL
 from model.map.cells import (
     Building,
     CellType,
@@ -20,50 +26,93 @@ from model.map.cells import (
     Road,
     Side,
     TrafficLightColour,
-    TrafficLightSpec
+    TrafficLightSpec,
 )
 from utils.logger import SUCCESS, logger
-
-if TYPE_CHECKING:
-    from mesa.model import Model
 
 MAP_WIDTH: int = 38
 MAP_HEIGHT: int = 54
 DEFAULT_CITY_JSON_PATH: Path = Path(__file__).resolve().parent / "city.json"
 
+
 class PRCityFactory:
+    """Singleton factory that builds and caches the PR-City ``OrthogonalMooreGrid``."""
+
     __instance: Optional[PRCityFactory] = None
     __grid: Optional[OrthogonalMooreGrid] = None
 
     def __new__(cls) -> PRCityFactory:
+        """Ensures only a single ``PRCityFactory`` instance exists."""
         if cls.__instance is None:
             cls.__instance = super().__new__(cls)
         return cls.__instance
 
     @staticmethod
     def _parse_side(value: str) -> Side:
+        """Converts a string side name into a ``Side`` enum member.
+
+        Args:
+            value (str): Side identifier (e.g., ``"X_POSITIVE"``, ``"Z_NEGATIVE"``).
+
+        Returns:
+            Side: Corresponding ``Side`` enum value.
+
+        Raises:
+            ValueError: If ``value`` is not a valid ``Side`` member name.
+        """
         try:
             return Side[value]
         except KeyError as exc:
-            raise ValueError(f"Invalid Side value '{value}'. Expected one of {[s.name for s in Side]}.") from exc
+            raise ValueError(
+                f"Invalid Side value '{value}'. Expected one of {[s.name for s in Side]}."
+            ) from exc
 
     @staticmethod
     def _parse_borders(raw_borders: list[str] | None) -> Set[Side]:
+        """Parses a list of border side names into a ``Set[Side]``.
+
+        Args:
+            raw_borders (list[str] | None): List of side strings or ``None``.
+
+        Returns:
+            Set[Side]: Set of parsed ``Side`` borders.
+        """
         if not raw_borders:
             return set()
         return {PRCityFactory._parse_side(b) for b in raw_borders}
 
     @staticmethod
     def _parse_colour(value: str) -> TrafficLightColour:
+        """Converts a string colour name into a ``TrafficLightColour`` enum member.
+
+        Args:
+            value (str): Colour identifier (``"GREEN"``, ``"YELLOW"``, or ``"RED"``).
+
+        Returns:
+            TrafficLightColour: Corresponding signal colour enum value.
+
+        Raises:
+            ValueError: If ``value`` is not a valid ``TrafficLightColour`` member name.
+        """
         try:
             return TrafficLightColour[value]
         except KeyError as exc:
             raise ValueError(
-                f"Invalid TrafficLightColour '{value}'. Expected one of {[c.name for c in TrafficLightColour]}."
+                f"Invalid TrafficLightColour '{value}'. "
+                f"Expected one of {[c.name for c in TrafficLightColour]}."
             ) from exc
 
     @classmethod
     def _parse_light_spec(cls, light_data: Any, default_dir: str) -> Optional[TrafficLightSpec]:
+        """Parses a JSON traffic light dictionary into a ``TrafficLightSpec``.
+
+        Args:
+            light_data (Any): Raw ``vtl`` or ``ptl`` JSON field from a cell entry.
+            default_dir (str): Fallback ``Side`` name if ``direction`` is omitted.
+
+        Returns:
+            Optional[TrafficLightSpec]: Parsed specification if enabled, or ``None``.
+        """
         if not isinstance(light_data, dict) or not light_data.get("enabled", True):
             return None
         return TrafficLightSpec(
@@ -76,6 +125,19 @@ class PRCityFactory:
         cls,
         cell_data: Dict[str, Any],
     ) -> PRCityCell:
+        """Instantiates the appropriate ``PRCityCell`` subclass from a JSON cell record.
+
+        Args:
+            cell_data (Dict[str, Any]): Dictionary describing one cell's coordinate,
+                ``cell_type``, ``borders``, flows, and optional metadata.
+
+        Returns:
+            PRCityCell: Concrete cell instance (``Park``, ``Crosswalk``, ``Pavement``,
+            ``Road``, ``MedianStrip``, or ``Building``).
+
+        Raises:
+            ValueError: If the coordinate, ``cell_type``, or nested enum values are invalid.
+        """
         raw_coord = cell_data.get("coordinate")
         if not isinstance(raw_coord, list) or len(raw_coord) != 2:
             raise ValueError(f"Invalid cell coordinate: {raw_coord}")
@@ -86,7 +148,8 @@ class PRCityFactory:
             cell_type = CellType[raw_type]
         except KeyError as exc:
             raise ValueError(
-                f"Invalid cell_type '{raw_type}' at {coordinate}. Expected one of {[t.name for t in CellType]}."
+                f"Invalid cell_type '{raw_type}' at {coordinate}. "
+                f"Expected one of {[t.name for t in CellType]}."
             ) from exc
 
         borders: Set[Side] = cls._parse_borders(cell_data.get("borders"))
@@ -126,7 +189,7 @@ class PRCityFactory:
                 coordinate=coordinate,
                 borders=borders,
                 flow=flow,
-                ptl_spec=cls._parse_light_spec(cell_data.get("ptl"), default_dir="X_POSITIVE")
+                ptl_spec=cls._parse_light_spec(cell_data.get("ptl"), default_dir="X_POSITIVE"),
             )
 
         if cell_type == CellType.ROAD:
@@ -139,7 +202,7 @@ class PRCityFactory:
                 coordinate=coordinate,
                 borders=borders,
                 flow=flows,
-                vtl_spec=cls._parse_light_spec(cell_data.get("vtl"), default_dir="Z_POSITIVE")
+                vtl_spec=cls._parse_light_spec(cell_data.get("vtl"), default_dir="Z_POSITIVE"),
             )
 
         if cell_type == CellType.MEDIAN_STRIP:
@@ -163,6 +226,25 @@ class PRCityFactory:
         rng: Optional[Random] = Random(),
         force_reload: bool = False,
     ) -> OrthogonalMooreGrid:
+        """Builds or returns the cached ``OrthogonalMooreGrid`` configured from JSON.
+
+        Populates every grid coordinate with its corresponding ``PRCityCell``
+        subclass, refreshes ``grid._celllist``, and reconnects all 8-neighbor
+        Moore adjacency links via ``grid._connect_cells()``. If the JSON file is
+        missing or empty, falls back to a default ``38x54`` grid of empty ``Road`` cells.
+
+        Args:
+            json_path (Optional[Path | str], optional): Path to the city map JSON file.
+                Defaults to ``DEFAULT_CITY_JSON_PATH`` (``city.json``).
+            rng (Optional[Random], optional): Random number generator passed to the
+                Mesa grid for reproducibility. Defaults to ``Random()``.
+            force_reload (bool, optional): When ``True``, rebuilds the grid from disk
+                even if a cached grid already exists. Defaults to ``False``.
+
+        Returns:
+            OrthogonalMooreGrid: Fully connected Mesa Moore grid containing
+            specialized ``PRCityCell`` instances.
+        """
         instance = cls()
         if instance.__grid is not None and not force_reload:
             return instance.__grid
@@ -173,7 +255,7 @@ class PRCityFactory:
                 f"City configuration file '{target_path}' is missing or empty. "
                 f"Generating default {MAP_WIDTH}x{MAP_HEIGHT} Road grid."
             )
-            grid = OrthogonalMooreGrid((MAP_WIDTH, MAP_HEIGHT), torus=True, random=rng)
+            grid = OrthogonalMooreGrid((MAP_WIDTH, MAP_HEIGHT), torus=False, random=rng)
             for coord in list(grid._cells.keys()):
                 grid._cells[coord] = Road(coordinate=coord, borders=set(), flow=set())
             grid._celllist = list(grid._cells.values())
@@ -186,7 +268,7 @@ class PRCityFactory:
 
         width = int(data.get("width", MAP_WIDTH))
         height = int(data.get("height", MAP_HEIGHT))
-        torus = bool(data.get("torus", True))
+        torus = bool(data.get("torus", False))
 
         grid = OrthogonalMooreGrid((width, height), torus=torus, random=rng)
 
