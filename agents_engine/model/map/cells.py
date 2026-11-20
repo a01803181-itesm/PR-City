@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
 from enum import Enum
 from random import Random
-from typing import Set, Any, Optional, Tuple
+from typing import Set, Any, Optional, Tuple, TYPE_CHECKING
 from abc import ABC, abstractmethod
 
 from mesa.discrete_space import Cell
@@ -10,7 +11,9 @@ from mesa.discrete_space.cell import Coordinate
 
 from agents.pedestrian import Pedestrian
 from agents.vehicle import Vehicle
-from agents.traffic_light import VTL, PTL
+
+if TYPE_CHECKING:
+    from agents.traffic_light import VTL, PTL
 
 class Side(Enum):
     X_POSITIVE = 1
@@ -63,6 +66,16 @@ class PRCityCell(ABC, Cell):
     def add(self, agent: Any) -> None:
         ...
 
+class TrafficLightColour(Enum):
+    GREEN = 1
+    YELLOW = 2
+    RED = 3
+
+@dataclass
+class TrafficLightSpec:
+    direction: Side
+    initial_light: TrafficLightColour = TrafficLightColour.YELLOW
+
 class Park(PRCityCell):
     __index: int
     __capacity: int
@@ -109,7 +122,7 @@ class Crosswalk(PRCityCell):
     __vehicular_flows: Set[Side]
     __pedestrian: Optional[Pedestrian]
     __vehicle: Optional[Vehicle]
-    __vtl: Optional[VTL]
+    __vtl_spec: Optional[VTL]
 
     def __init__(
         self,
@@ -119,14 +132,14 @@ class Crosswalk(PRCityCell):
         vehicular_flows: Set[Side],
         pedestrian: Optional[Pedestrian] = None,
         vehicle: Optional[Vehicle] = None,
-        vtl: Optional[VTL] = None,
+        vtl_spec: Optional[TrafficLightSpec] = None,
     ) -> None:
         super().__init__(coordinate, borders, CellType.CROSSWALK)
         self.__pedestrian_flow = pedestrian_flow
         self.__vehicular_flows = set(vehicular_flows)
         self.__pedestrian = pedestrian
         self.__vehicle = vehicle
-        self.__vtl = vtl
+        self.__vtl_spec = vtl_spec
 
     @property
     def pedestrian_flow(self) -> Side:
@@ -137,8 +150,8 @@ class Crosswalk(PRCityCell):
         return self.__vehicular_flows
 
     @property
-    def vtl(self) -> Optional[VTL]:
-        return self.__vtl
+    def vtl_spec(self) -> Optional[VTL]:
+        return self.__vtl_spec
 
     def peek(self) -> Tuple[Optional[Pedestrian], Optional[Vehicle]]:
         return self.__pedestrian, self.__vehicle
@@ -159,7 +172,7 @@ class Crosswalk(PRCityCell):
 class Pavement(PRCityCell):
     __flow: Side
     __pedestrian: Optional[Pedestrian]
-    __ptl: Optional[PTL]
+    __ptl_spec: Optional[TrafficLightSpec]
 
     def __init__(
         self,
@@ -167,20 +180,20 @@ class Pavement(PRCityCell):
         borders: Set[Side],
         flow: Side,
         pedestrian: Optional[Pedestrian] = None,
-        ptl: Optional[PTL] = None,
+        ptl_spec: Optional[PTL] = None,
     ) -> None:
         super().__init__(coordinate, borders, CellType.PAVEMENT)
         self.__flow = flow
         self.__pedestrian = pedestrian
-        self.__ptl = ptl
+        self.__ptl_spec = ptl_spec
 
     @property
     def flow(self) -> Side:
         return self.__flow
 
     @property
-    def ptl(self) -> Optional[PTL]:
-        return self.__ptl
+    def ptl_spec(self) -> Optional[PTL]:
+        return self.__ptl_spec
 
     def peek(self) -> Optional[Pedestrian]:
         return self.__pedestrian
@@ -196,7 +209,7 @@ class Pavement(PRCityCell):
 class Road(PRCityCell):
     __flow: Set[Side]
     __vehicle: Optional[Vehicle]
-    __vtl: Optional[VTL]
+    __vtl_spec: Optional[TrafficLightSpec]
 
     def __init__(
         self,
@@ -204,20 +217,20 @@ class Road(PRCityCell):
         borders: Set[Side],
         flow: Set[Side],
         vehicle: Optional[Vehicle] = None,
-        vtl: Optional[VTL] = None,
+        vtl_spec: Optional[VTL] = None,
     ) -> None:
         super().__init__(coordinate, borders, CellType.ROAD)
         self.__flow = set(flow)
         self.__vehicle = vehicle
-        self.__vtl = vtl
+        self.__vtl_spec = vtl_spec
 
     @property
     def flow(self) -> Set[Side]:
         return self.__flow
 
     @property
-    def vtl(self) -> Optional[VTL]:
-        return self.__vtl
+    def vtl_spec(self) -> Optional[VTL]:
+        return self.__vtl_spec
 
     def peek(self) -> Optional[Vehicle]:
         return self.__vehicle

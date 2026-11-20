@@ -8,7 +8,7 @@ from typing import Any, Dict, Optional, Set, TYPE_CHECKING
 from mesa.discrete_space import OrthogonalMooreGrid
 from mesa.discrete_space.cell import Coordinate
 
-from agents.traffic_light import VTL, PTL, TrafficLightColour
+from agents.traffic_light import VTL, PTL
 from model.map.cells import (
     Building,
     CellType,
@@ -19,6 +19,8 @@ from model.map.cells import (
     PRCityCell,
     Road,
     Side,
+    TrafficLightColour,
+    TrafficLightSpec
 )
 from utils.logger import SUCCESS, logger
 
@@ -61,10 +63,18 @@ class PRCityFactory:
             ) from exc
 
     @classmethod
+    def _parse_light_spec(cls, light_data: Any, default_dir: str) -> Optional[TrafficLightSpec]:
+        if not isinstance(light_data, dict) or not light_data.get("enabled", True):
+            return None
+        return TrafficLightSpec(
+            direction=cls._parse_side(light_data.get("direction", default_dir)),
+            initial_light=cls._parse_colour(light_data.get("light", "YELLOW")),
+        )
+
+    @classmethod
     def _build_cell(
         cls,
         cell_data: Dict[str, Any],
-        model: Optional[Model] = None,
     ) -> PRCityCell:
         raw_coord = cell_data.get("coordinate")
         if not isinstance(raw_coord, list) or len(raw_coord) != 2:
@@ -100,44 +110,24 @@ class PRCityFactory:
                 raw_veh_flows = [raw_veh_flows]
             vehicular_flows: Set[Side] = {cls._parse_side(f) for f in raw_veh_flows if f}
 
-            vtl_obj: Optional[VTL] = None
-            vtl_data = cell_data.get("vtl")
-            if isinstance(vtl_data, dict) and vtl_data.get("enabled", True):
-                vtl_dir = cls._parse_side(vtl_data.get("direction", "Z_POSITIVE"))
-                vtl_light = cls._parse_colour(vtl_data.get("light", "GREEN"))
-                vtl_obj = VTL(direction=vtl_dir, light=vtl_light, model=model)
-
-            cell = Crosswalk(
+            return Crosswalk(
                 coordinate=coordinate,
                 borders=borders,
                 pedestrian_flow=pedestrian_flow,
                 vehicular_flows=vehicular_flows,
-                vtl=vtl_obj,
+                vtl_spec=cls._parse_light_spec(cell_data.get("vtl"), default_dir="Z_POSITIVE"),
             )
-            if vtl_obj is not None:
-                vtl_obj.cell = cell
-            return cell
 
         if cell_type == CellType.PAVEMENT:
             flow_str = cell_data.get("flow") or "Z_POSITIVE"
             flow = cls._parse_side(flow_str)
 
-            ptl_obj: Optional[PTL] = None
-            ptl_data = cell_data.get("ptl")
-            if isinstance(ptl_data, dict) and ptl_data.get("enabled", True):
-                ptl_dir = cls._parse_side(ptl_data.get("direction", "X_POSITIVE"))
-                ptl_light = cls._parse_colour(ptl_data.get("light", "GREEN"))
-                ptl_obj = PTL(direction=ptl_dir, light=ptl_light, model=model)
-
-            cell = Pavement(
+            return Pavement(
                 coordinate=coordinate,
                 borders=borders,
                 flow=flow,
-                ptl=ptl_obj,
+                ptl_spec=cls._parse_light_spec(cell_data.get("ptl"), default_dir="X_POSITIVE")
             )
-            if ptl_obj is not None:
-                ptl_obj.cell = cell
-            return cell
 
         if cell_type == CellType.ROAD:
             raw_flows = cell_data.get("flow", [])
@@ -145,22 +135,12 @@ class PRCityFactory:
                 raw_flows = [raw_flows]
             flows: Set[Side] = {cls._parse_side(f) for f in raw_flows if f}
 
-            vtl_obj = None
-            vtl_data = cell_data.get("vtl")
-            if isinstance(vtl_data, dict) and vtl_data.get("enabled", True):
-                vtl_dir = cls._parse_side(vtl_data.get("direction", "Z_POSITIVE"))
-                vtl_light = cls._parse_colour(vtl_data.get("light", "GREEN"))
-                vtl_obj = VTL(direction=vtl_dir, light=vtl_light, model=model)
-
-            cell = Road(
+            return Road(
                 coordinate=coordinate,
                 borders=borders,
                 flow=flows,
-                vtl=vtl_obj,
+                vtl_spec=cls._parse_light_spec(cell_data.get("vtl"), default_dir="Z_POSITIVE")
             )
-            if vtl_obj is not None:
-                vtl_obj.cell = cell
-            return cell
 
         if cell_type == CellType.MEDIAN_STRIP:
             return MedianStrip(
@@ -180,14 +160,13 @@ class PRCityFactory:
     def build_city(
         cls,
         json_path: Optional[Path | str] = None,
-        model: Optional[Model] = None,
+        rng: Optional[Random] = Random(),
         force_reload: bool = False,
     ) -> OrthogonalMooreGrid:
         instance = cls()
         if instance.__grid is not None and not force_reload:
             return instance.__grid
 
-        rng = model.random if model is not None and hasattr(model, "random") else Random()
         target_path = Path(json_path) if json_path is not None else DEFAULT_CITY_JSON_PATH
         if not target_path.exists() or target_path.stat().st_size == 0:
             logger.warning(
@@ -219,7 +198,7 @@ class PRCityFactory:
         raw_cells = data.get("cells", [])
         loaded_count = 0
         for cell_entry in raw_cells:
-            custom_cell = cls._build_cell(cell_entry, model=model)
+            custom_cell = cls._build_cell(cell_entry)
             x, z = custom_cell.coordinate
             if 0 <= x < width and 0 <= z < height:
                 grid._cells[(x, z)] = custom_cell
