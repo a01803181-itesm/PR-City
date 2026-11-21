@@ -1,6 +1,6 @@
 """Core Mesa simulation model orchestrating the PR-City grid and its agents."""
 
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Set
 
 from mesa import Model
 from mesa.discrete_space import OrthogonalMooreGrid, Cell
@@ -8,7 +8,7 @@ from mesa.discrete_space import OrthogonalMooreGrid, Cell
 from agents.vehicle import Vehicle
 from agents.traffic_light import VTL, TrafficLightColour
 from model.map.factory import PRCityFactory
-from model.map.cells import Road, Side, Crosswalk
+from model.map.cells import Road, Side, Crosswalk, Park
 from utils.logger import logger
 
 
@@ -22,7 +22,7 @@ class PRCityModel(Model):
 
     __city_grid: OrthogonalMooreGrid
 
-    def __init__(self, n_vehicles: int):
+    def __init__(self, *, n_vehicles: int = 3):
         """Initialises the PR-City model, city grid, vehicles, and traffic lights.
 
         Args:
@@ -31,12 +31,13 @@ class PRCityModel(Model):
         super().__init__(rng=None)
 
         self.__city_grid = PRCityFactory.build_city(rng=self.random, force_reload=True)
-        spawn_cells, spawn_directions, capacities = self._spawn_vehicles(n_vehicles)
+        spawn_cells, spawn_directions, capacities, destinations = self._spawn_vehicles(n_vehicles)
         Vehicle.create_agents(
             model=self,
             n=n_vehicles,
             cell=spawn_cells,
             direction=spawn_directions,
+            destination=destinations,
             capacity=capacities,
         )
         print()
@@ -48,6 +49,10 @@ class PRCityModel(Model):
             direction=vtl_directions,
             light=vtl_light_colours,
         )
+
+    @property
+    def grid(self) -> OrthogonalMooreGrid:
+        return self.__city_grid
 
     def _collect_vtl_data(self) -> Tuple[List[Cell], List[Side], List[TrafficLightColour]]:
         """Collects cell references and signal metadata for all VTL-equipped cells.
@@ -75,7 +80,7 @@ class PRCityModel(Model):
                 )
         return cells, vtl_directions, vtl_light_colours
 
-    def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Cell], List[Side], List[int]]:
+    def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Cell], List[Side], List[int], List[Park]]:
         """Selects distinct boundary entry road cells and initial states for vehicles.
 
         Args:
@@ -88,24 +93,37 @@ class PRCityModel(Model):
         spawn_cells: List[Cell] = []
         spawn_directions: List[Side] = []
         capacities: List[int] = [4 for _ in range(n_vehicles)]
+        park_options: Set[Park] = set()
+        park_destinations: List[Park] = []
 
         options: Dict[Road, Side] = {}
         for cell in self.__city_grid._celllist:
-            side: Optional[Side] = self._validate_corner_road(
-                cell, self.__city_grid.width, self.__city_grid.height
-            )
-            if side:
-                options[cell] = side
+            if isinstance(cell, Road):
+                side: Optional[Side] = self._validate_corner_road(
+                    cell, self.__city_grid.width, self.__city_grid.height
+                )
+                if side:
+                    options[cell] = side
+            elif isinstance(cell, Park):
+                park_options.add(cell)
         for i in range(n_vehicles):
             spawn_cell, side = self.random.choice(list(options.items()))
             spawn_cells.append(spawn_cell)
             spawn_directions.append(side)
             del options[spawn_cell]
+
+            park_destination = self.random.choice(list(park_options))
+            park_destination.expected += 1
+            park_destinations.append(park_destination)
+            if park_destination.expected == park_destination.capacity:
+                park_options.remove(park_destination)
+
             logger.info(
                 f"Vehicle {i + 1} | Coords{spawn_cell.coordinate}, "
-                f"Direction: {spawn_directions[i]}, Capacity: {capacities[i]}"
+                f"Direction: {spawn_directions[i]}, Capacity: {capacities[i]}, "
+                f"Destination: {park_destination}"
             )
-        return spawn_cells, spawn_directions, capacities
+        return spawn_cells, spawn_directions, capacities, park_destinations
 
     def _validate_corner_road(
         self, cell: Cell, grid_width: int, grid_height: int

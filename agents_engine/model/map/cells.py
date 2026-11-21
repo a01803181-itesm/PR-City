@@ -153,6 +153,7 @@ class Park(PRCityCell):
     __index: int
     __capacity: int
     __parked: Set[Vehicle]
+    expected: int
 
     def __init__(
         self,
@@ -160,6 +161,7 @@ class Park(PRCityCell):
         borders: Set[Side],
         index: int,
         capacity: int = 5,
+        expected: int = 0,
         parked: Optional[Set[Vehicle]] = None,
     ) -> None:
         """Initialises a Park cell.
@@ -176,6 +178,7 @@ class Park(PRCityCell):
         super().__init__(coordinate, borders, CellType.PARK, capacity=capacity)
         self.__index = index
         self.__parked = set(parked) if parked is not None else set()
+        self.expected = expected
 
     @property
     def index(self) -> int:

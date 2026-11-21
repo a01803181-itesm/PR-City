@@ -7,8 +7,7 @@ from mesa.discrete_space import CellAgent, Cell
 
 if TYPE_CHECKING:
     from model.model import PRCityModel
-    from model.map.cells import Side
-
+    from model.map.cells import Side, Park
 
 class Vehicle(CellAgent):
     """Mobile vehicular agent that navigates road and crosswalk cells in PR-City.
@@ -20,13 +19,16 @@ class Vehicle(CellAgent):
     """
 
     __capacity: int
+    __destination: Park
     direction: Side
+    expected: int
 
     def __init__(
         self,
         model: PRCityModel,
         cell: Cell,
         direction: Side,
+        destination: Park,
         capacity: int = 4,
     ) -> None:
         """Initialises a Vehicle agent placed on a specific grid cell.
@@ -41,6 +43,7 @@ class Vehicle(CellAgent):
         super().__init__(model)
         self.pos = cell.coordinate
         self.__capacity = capacity
+        self.__destination = destination
         self.cell = cell
         self.direction = direction
 
@@ -48,3 +51,7 @@ class Vehicle(CellAgent):
     def capacity(self) -> int:
         """int: Maximum passenger capacity of the vehicle."""
         return self.__capacity
+
+    @property
+    def destination(self) -> Park:
+        return self.__destination
