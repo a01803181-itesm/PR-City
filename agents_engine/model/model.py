@@ -23,7 +23,7 @@ class PRCityModel(Model):
     __city_grid: OrthogonalMooreGrid
     __intersections: List[List[VTL]]
 
-    def __init__(self, *, n_vehicles: int = 3, intersection_radius: int = 2):
+    def __init__(self, *, n_vehicles: int = 3, intersection_radius: int = 3):
         """Initialises the PR-City model, city grid, vehicles, and traffic lights.
 
         Args:
@@ -50,7 +50,7 @@ class PRCityModel(Model):
             direction=vtl_directions,
             light=vtl_light_colours,
         )
-        self.__intersections = self._group_vtls(list(vtls), intersection_radius)
+        self.__intersections = self.createVtlsGroups(list(vtls), intersection_radius)
 
     @property
     def grid(self) -> OrthogonalMooreGrid:
@@ -175,15 +175,18 @@ class PRCityModel(Model):
         """Agrupa semaforos cercanos para las intersecciones"""
         groups: List[List[VTL]] = []
         noVisited = set(vtls)
+        logger.info(f"{len(vtls) = }")
         
         while noVisited:
             group = [noVisited.pop()]
             for current in group:
-                for other in noVisited:
-                    if self.is_near(current, other, 3):##cambiar radio(Ajustar con base al mapa(Alexander))
+                for other in list(noVisited):
+                    if self.is_near(current, other, radius):##cambiar radio(Ajustar con base al mapa(Alexander))
                         noVisited.remove(other)
                         group.append(other)
             groups.append(group)
+        logger.info(f"{groups = }")
+        logger.info(f"{len(groups) = }")
         return groups
     
     def step(self) -> None:
