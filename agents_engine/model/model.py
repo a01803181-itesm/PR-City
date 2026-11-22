@@ -190,4 +190,19 @@ class PRCityModel(Model):
         return groups
     
     def step(self) -> None:
-        ...
+        """Lo que se hace (hasta ahora), es que se resetea el tiempo de llegada, despues los vehiculos registrados mandan su tiempo
+        despues por group se ponen de acuerdo de que va a a cambiar de color y luego cada vehiculo avanza"""
+        for group in self.__intersections:
+            for vtl in group:
+                vtl.resetETA()
+
+        for vehicule in list(self.agents_by_type[Vehicle]):
+            if not vehicule.arrived and vehicule.route:
+                vehicule.mandarETA()
+
+        for group in self.__intersections:
+            for vtl in group:
+                vtl.change_state(group)
+
+        for vehicule in list(self.agents_by_type[Vehicle]):
+            vehicule.avanzar()

@@ -125,7 +125,6 @@ class Vehicle(CellAgent):
             self.arrived = True
             return 
 
-        self.mandarETA()
         self.frenar()
 
 
