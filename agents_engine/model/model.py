@@ -21,8 +21,9 @@ class PRCityModel(Model):
     """
 
     __city_grid: OrthogonalMooreGrid
+    __intersections: List[List[VTL]]
 
-    def __init__(self, *, n_vehicles: int = 3):
+    def __init__(self, *, n_vehicles: int = 3, intersection_radius: int = 2):
         """Initialises the PR-City model, city grid, vehicles, and traffic lights.
 
         Args:
@@ -42,13 +43,14 @@ class PRCityModel(Model):
         )
         print()
         vtl_cells, vtl_directions, vtl_light_colours = self._collect_vtl_data()
-        VTL.create_agents(
+        vtls = VTL.create_agents(
             model=self,
             n=len(vtl_cells),
             cell=vtl_cells,
             direction=vtl_directions,
             light=vtl_light_colours,
         )
+        self.__intersections = self._group_vtls(list(vtls), intersection_radius)
 
     @property
     def grid(self) -> OrthogonalMooreGrid:
@@ -152,3 +154,37 @@ class PRCityModel(Model):
             if cell.coordinate[1] == grid_height - 1 and Side.Z_NEGATIVE in cell.flow:
                 return Side.Z_NEGATIVE
         return None
+    
+    
+    def is_near(self, a:VTL, b:VTL, radio: int) -> bool:
+        """Busca si dos semaforos si estan dentro de radio"""
+        coordsA = a.cell.coordinate
+        coordsB = b.cell.coordinate
+        
+        distance = []
+        
+        for coordsA, coordsB  in zip(coordsA, coordsB):
+            distance.append(abs(coordsA-coordsB))
+            
+        maxDistance = max(distance)
+        
+        return radio >= maxDistance
+        
+    
+    def createVtlsGroups(self, vtls: List[VTL], radius: int) -> List[List[VTL]]:
+        """Agrupa semaforos cercanos para las intersecciones"""
+        groups: List[List[VTL]] = []
+        noVisited = set(vtls)
+        
+        while noVisited:
+            group = [noVisited.pop()]
+            for current in group:
+                for other in noVisited:
+                    if self.is_near(current, other, 3):##cambiar radio(Ajustar con base al mapa(Alexander))
+                        noVisited.remove(other)
+                        group.append(other)
+            groups.append(group)
+        return groups
+    
+    def step(self) -> None:
+        ...

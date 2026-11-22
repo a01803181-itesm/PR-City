@@ -60,12 +60,53 @@ class TrafficLight(FixedAgent):
             colour (TrafficLightColour): New traffic light colour to display.
         """
         self.__light = colour
-
+        
+        
 
 class VTL(TrafficLight):
     """Vehicular Traffic Light (VTL) regulating vehicular flow on roads and crosswalks."""
+    def __init__(self, model, cell, direction, light = TrafficLightColour.YELLOW):
+        super().__init__(model, cell, direction, light)
+        self.ETA: float | None = None
+        self.quantityETA: int = 0
+        
+    def receiveETA(self, eta:float) -> None:
+        """Recibe el tiempo estimado de llegada."""
+        if self.ETA is None or eta < self.ETA:
+                self.ETA = eta
+        self.quantityETA += 1
+    
+    def checkOthers(self, others: list[VTL]) -> bool:
+        """Compara el ETA con los otros semaforos."""
+        if self.ETA is None:
+            return False
+        
+        for vtl in others:
+            if vtl is self or vtl.ETA is None:
+                continue
+            if self.ETA == vtl.ETA:
+                if self.quantityETA < vtl.quantityETA:
+                    return False
+            if self.ETA > vtl.ETA:
+                return False
+            
+        return True
+    
 
-    ...
+    def change_state(self, others: list[VTL]) -> None:
+        """Cambia el color de self a verde o rojo"""
+        if self.ETA is None:
+            self.change_light(TrafficLightColour.YELLOW)
+        elif self.checkOthers(others):
+            self.change_light(TrafficLightColour.GREEN)
+        else:
+            self.change_light(TrafficLightColour.RED)            
+    
+    def resetETA(self) -> None:
+        """Resetea el estado, cada paso se vuelve a llamar esta funcion."""
+        self.ETA = None
+        self.quantityETA = 0
+        
 
 
 class PTL(TrafficLight):
