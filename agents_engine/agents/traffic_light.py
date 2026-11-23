@@ -112,5 +112,28 @@ class VTL(TrafficLight):
 
 class PTL(TrafficLight):
     """Pedestrian Traffic Light (PTL) regulating pedestrian crossings on pavements."""
-
-    ...
+    def __init__(self, model, cell, direction, light = TrafficLightColour.RED):
+            super().__init__(model, cell, direction, light)
+            self.ETA: float | None = None
+            self.quantityETA: int = 0
+            
+    def receiveETA(self, eta:float) -> None:
+            """Recibe el tiempo estimado de llegada."""
+            if self.ETA is None or eta < self.ETA:
+                    self.ETA = eta
+            self.quantityETA += 1
+            
+    def checkVTL(self, others: list[VTL]) -> bool:
+        """Compara con los VTLs asociados"""
+        if self.ETA is None:
+            return False
+        
+        for vtl in others:
+            if vtl is self or vtl.ETA is None:
+                continue
+            if self.ETA == vtl.ETA:
+                if self.quantityETA < vtl.quantityETA:
+                    return False
+                if self.ETA > vtl.ETA:
+                    return False
+        return True
