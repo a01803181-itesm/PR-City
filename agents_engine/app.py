@@ -19,7 +19,7 @@ model_params: Dict[str, Any] = {
         "value": 1,
         "label": "N. of vehicles",
         "min": 1,
-        "max": 19,
+        "max": 2,
         "step": 1,
     },
 }

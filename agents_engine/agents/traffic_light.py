@@ -1,5 +1,6 @@
 """Traffic light agent definitions (VTL and PTL) for the PR-City simulation."""
 
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
