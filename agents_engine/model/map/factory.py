@@ -293,6 +293,8 @@ class PRCityFactory:
 
         grid._celllist = list(grid._cells.values())
         grid._connect_cells()
+        grid.__dict__.pop("all_cells", None)
+        grid._connect_cells()
 
         instance.__grid = grid
         logger.log(
