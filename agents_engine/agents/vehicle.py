@@ -54,8 +54,7 @@ class Vehicle(CellAgent):
         self.arrived = False
         self.current_light = None
         self.wait = False
-        self.route: list[Cell] = self.calcularRuta() 
-
+        self.route: list[Cell] = self.calcularRuta()
 
     @property
     def capacity(self) -> int:
@@ -99,7 +98,6 @@ class Vehicle(CellAgent):
 
         return []
 
-##Todavia no tiene direcciones :), esperamos que el grid ya lo tenga pero no lo pusimos aun 
     def _neighbors(self,cell: Cell) ->list[Cell]: 
         """Filtrar los tipos de celda"""
         result= []

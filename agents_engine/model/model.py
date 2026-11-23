@@ -32,7 +32,7 @@ class PRCityModel(Model):
         super().__init__(rng=None)
 
         self.__city_grid = PRCityFactory.build_city(rng=self.random, force_reload=True)
-        spawn_cells, spawn_directions, capacities, destinations = self._spawn_vehicles(n_vehicles)
+        spawn_cells, destinations, spawn_directions, capacities = self._spawn_vehicles(n_vehicles)
         Vehicle.create_agents(
             model=self,
             n=n_vehicles,
@@ -82,7 +82,37 @@ class PRCityModel(Model):
                 )
         return cells, vtl_directions, vtl_light_colours
 
-    def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Cell], List[Side], List[int], List[Park]]:
+    def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Park], List[Park], List[Side], List[int]]:
+        park_options: Set[Park] = set()
+        origin_parks: List[Park] = []
+        vehicles_directions: List[Side] = []
+        destination_parks: List[Park] = []
+        vehicles_capacities: List[int] = [4 for _ in range(n_vehicles)]
+
+        for cell in self.__city_grid._celllist:
+            if isinstance(cell, Park):
+                park_options.add(cell)
+
+        for _ in range(n_vehicles):
+            origin_park: Optional[Park] = None
+            destination_park: Optional[Park] = None
+            while origin_park == destination_park:
+                origin_park = self.random.choice(list(park_options))
+                destination_park = self.random.choice(list(park_options))
+            vehicle_direction: Side = list(self._park_exit(origin_park))[0]
+            origin_parks.append(origin_park)
+            vehicles_directions.append(vehicle_direction)
+            destination_parks.append(destination_park)
+
+        return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
+
+    @staticmethod
+    def _park_exit(park: Park) -> Set[Side]:
+        borders: Set[Side] = park.borders
+        all_possible_borders: Set[Side] = { Side.X_POSITIVE, Side.X_NEGATIVE, Side.Z_POSITIVE, Side.Z_NEGATIVE }
+        return all_possible_borders.difference(borders)
+
+    def _spawn_vehicles_from_edges(self, n_vehicles: int) -> Tuple[List[Cell], List[Side], List[int], List[Park]]:
         """Selects distinct boundary entry road cells and initial states for vehicles.
 
         Args:
