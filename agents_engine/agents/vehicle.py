@@ -55,6 +55,7 @@ class Vehicle(CellAgent):
         self.current_light = None
         self.wait = False
         self.route: list[Cell] = self.calcularRuta() 
+        print(f"Vehículo {self.unique_id}: Inicio {self.pos} → Destino {self.destination.coordinate}") #esto es para la entrega para ver de donde sale a donde tienen que llegar 
 
 
     @property
@@ -67,17 +68,22 @@ class Vehicle(CellAgent):
         return self.__destination
 
     def mandarETA (self) -> None:
+        """checa si hay semaforo en las celdas de adelante o en las vecinas y manda el eta"""
+        from agents.traffic_light import VTL
         self.current_light = None
 
         for pasos, cell in enumerate(self.route[:LIGHT_RANGE], start=1):
-            for agent in cell.agents:
-                if hasattr (agent, "receiveETA"):
-                    agent.receiveETA(pasos)
-                    self.current_light = agent
-                    return 
+            celdas = [cell] + list(cell.neighborhood)
+
+            for celda in celdas:
+                for agent in celda.agents:
+                    if isinstance(agent, VTL):
+                            agent.receiveETA(pasos)
+                            self.current_light = agent
+                            return
 
     def calcularRuta(self) -> list[Cell]:
-        """Calcular la ruta a partir de sus vecinos"""
+        """Calcular la ruta a partir de sus vecinos, usa un BFS"""
         start = self.cell 
         end = self.destination
 
@@ -99,18 +105,34 @@ class Vehicle(CellAgent):
 
         return []
 
-##Todavia no tiene direcciones :), esperamos que el grid ya lo tenga pero no lo pusimos aun 
+#ya tiene direccion  
     def _neighbors(self,cell: Cell) ->list[Cell]: 
-        """Filtrar los tipos de celda"""
+        """Ya checa en que direccion debe de ir y checa si las celdas son para que pueda manejar en """
+        from model.map.cells import Side, Road
         result= []
+
+        direcciones = {
+        (1, 0): Side.X_POSITIVE,
+        (-1, 0): Side.X_NEGATIVE,
+        (0, 1): Side.Z_POSITIVE,
+        (0, -1): Side.Z_NEGATIVE,
+        }
+
         for neighbor in cell.neighborhood:
             calle = neighbor.cell_type.name in DRIVABLE or neighbor is self.destination
+            
             if not calle:
                 continue
 
-            steps = (abs(neighbor.coordinate[0]- cell.coordinate[0]) +
-                     abs(neighbor.coordinate[1] - cell.coordinate[1]))
-            if steps != 1:
+            ladox = neighbor.coordinate[0] - cell.coordinate[0]
+            ladoz = neighbor.coordinate[1] - cell.coordinate[1]
+
+            steps = direcciones.get((ladox, ladoz))
+
+            if steps is None:
+                continue
+
+            if isinstance(cell, Road) and steps not in cell.flow:
                 continue
 
             result.append(neighbor)
@@ -118,6 +140,7 @@ class Vehicle(CellAgent):
         return result
 
     def avanzar(self)->None:
+        """checa si ya llego a su destino checa si se tiene que parar por si hay otro vehiculo ocupando la celda y sigue avanzando segun su ruta """
         if self.arrived:
             return
 
@@ -147,11 +170,19 @@ class Vehicle(CellAgent):
             self.destination.add(self)
                 
     def frenar (self):
-            """este es para frenar si el semaforo esta enfrente y no esta en verde """
+            """este es para frenar si el semaforo esta enfrente o a lado y no esta en verde """
             light =  self.current_light
 
-            self.wait = (light is not None 
-                        and light.cell is self.route[0]
-                        and light.light.name != "GREEN")
+            self.wait = False
 
-            
+            if light is None or not self.route:
+                return
+
+            next_step = self.route[0]
+
+            if light.light.name != "GREEN":
+                if light.cell is next_step or light.cell in next_step.neighborhood:
+                    self.wait = True
+
+
+     

@@ -19,7 +19,7 @@ model_params: Dict[str, Any] = {
         "value": 1,
         "label": "N. of vehicles",
         "min": 1,
-        "max": 19,
+        "max": 2,
         "step": 1,
     },
 }
@@ -48,6 +48,7 @@ def agentesEnMapa(agent):
         )
 
     return AgentPortrayalStyle(color="#444444", marker="o", size=30, zorder=3)
+
 colores = ListedColormap([
     "#F5F5F5",
     "#F9AC06",
@@ -71,7 +72,6 @@ def crearMapa(model):
         mapa.data[cell.coordinate] = cell_types[cell.cell_type.name]
 
     model.grid.add_property_layer(mapa)
-
 
 class PRCityVisualization(PRCityModel):
     def __init__(self, **kwargs):
