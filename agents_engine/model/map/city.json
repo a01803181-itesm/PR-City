@@ -1,8 +1,39 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "width": 38,
   "height": 54,
   "torus": false,
+  "traffic_light_groups": {
+    "vtl_groups": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14
+      ]
+    ],
+    "vtl_ptl_groups": []
+  },
   "cells": [
     {
       "coordinate": [
@@ -1783,6 +1814,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 6,
         "direction": "X_NEGATIVE",
         "light": "YELLOW"
       }
@@ -1858,7 +1890,12 @@
       "vehicular_flows": [
         "X_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 3,
+        "direction": "Z_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -1875,6 +1912,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 3,
         "direction": "X_NEGATIVE",
         "light": "YELLOW"
       }
@@ -2443,6 +2481,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 7,
         "direction": "Z_POSITIVE",
         "light": "YELLOW"
       }
@@ -2620,6 +2659,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 1,
         "direction": "Z_POSITIVE",
         "light": "YELLOW"
       }
@@ -3244,7 +3284,12 @@
       "vehicular_flows": [
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 7,
+        "direction": "Z_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -3417,7 +3462,12 @@
       "vehicular_flows": [
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 1,
+        "direction": "Z_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -4139,7 +4189,12 @@
       "vehicular_flows": [
         "X_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 2,
+        "direction": "X_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -4156,6 +4211,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 2,
         "direction": "X_POSITIVE",
         "light": "YELLOW"
       }
@@ -4707,7 +4763,12 @@
       "vehicular_flows": [
         "X_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 4,
+        "direction": "X_NEGATIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -4724,6 +4785,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 4,
         "direction": "X_NEGATIVE",
         "light": "YELLOW"
       }
@@ -5470,6 +5532,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 5,
         "direction": "Z_NEGATIVE",
         "light": "YELLOW"
       }
@@ -6262,7 +6325,12 @@
       "vehicular_flows": [
         "Z_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 5,
+        "direction": "Z_NEGATIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -15404,6 +15472,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 12,
         "direction": "X_NEGATIVE",
         "light": "YELLOW"
       }
@@ -15422,7 +15491,12 @@
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 12,
+        "direction": "X_NEGATIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -15462,6 +15536,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 11,
         "direction": "X_NEGATIVE",
         "light": "YELLOW"
       }
@@ -15480,7 +15555,12 @@
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 11,
+        "direction": "X_NEGATIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -15754,6 +15834,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 8,
         "direction": "X_NEGATIVE",
         "light": "YELLOW"
       }
@@ -15769,7 +15850,12 @@
         "X_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 8,
+        "direction": "X_NEGATIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -16076,7 +16162,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE",
-        "X_NEGATIVE"
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
       "vtl": null
     },
@@ -16089,7 +16176,8 @@
       "borders": [],
       "flow": [
         "Z_NEGATIVE",
-        "X_NEGATIVE"
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
       "vtl": null
     },
@@ -16166,6 +16254,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 10,
         "direction": "Z_POSITIVE",
         "light": "YELLOW"
       }
@@ -16548,6 +16637,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 9,
         "direction": "Z_POSITIVE",
         "light": "YELLOW"
       }
@@ -16954,7 +17044,12 @@
       "vehicular_flows": [
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 10,
+        "direction": "Z_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -17317,7 +17412,12 @@
       "vehicular_flows": [
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 9,
+        "direction": "Z_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -17714,7 +17814,12 @@
       "vehicular_flows": [
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 10,
+        "direction": "Z_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -18101,7 +18206,12 @@
       "vehicular_flows": [
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 9,
+        "direction": "Z_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -19062,6 +19172,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 13,
         "direction": "Z_NEGATIVE",
         "light": "YELLOW"
       }
@@ -19852,7 +19963,12 @@
       "vehicular_flows": [
         "Z_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 13,
+        "direction": "Z_NEGATIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -20614,7 +20730,12 @@
       "vehicular_flows": [
         "Z_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 13,
+        "direction": "Z_NEGATIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -21417,7 +21538,12 @@
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
-      "vtl": null
+      "vtl": {
+        "enabled": true,
+        "index": 14,
+        "direction": "X_POSITIVE",
+        "light": "YELLOW"
+      }
     },
     {
       "coordinate": [
@@ -21435,6 +21561,7 @@
       ],
       "vtl": {
         "enabled": true,
+        "index": 14,
         "direction": "X_POSITIVE",
         "light": "YELLOW"
       }
