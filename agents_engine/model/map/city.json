@@ -32,7 +32,112 @@
         14
       ]
     ],
-    "vtl_ptl_groups": []
+    "vtl_ptl_groups": [
+      {
+        "vtl_indices": [
+          1
+        ],
+        "ptl_indices": [
+          1
+        ]
+      },
+      {
+        "vtl_indices": [
+          2
+        ],
+        "ptl_indices": [
+          2
+        ]
+      },
+      {
+        "vtl_indices": [
+          4
+        ],
+        "ptl_indices": [
+          3
+        ]
+      },
+      {
+        "vtl_indices": [
+          5
+        ],
+        "ptl_indices": [
+          4
+        ]
+      },
+      {
+        "vtl_indices": [
+          3
+        ],
+        "ptl_indices": [
+          5
+        ]
+      },
+      {
+        "vtl_indices": [
+          7
+        ],
+        "ptl_indices": [
+          7
+        ]
+      },
+      {
+        "vtl_indices": [
+          6
+        ],
+        "ptl_indices": [
+          6
+        ]
+      },
+      {
+        "vtl_indices": [
+          9
+        ],
+        "ptl_indices": [
+          13
+        ]
+      },
+      {
+        "vtl_indices": [
+          10
+        ],
+        "ptl_indices": [
+          8
+        ]
+      },
+      {
+        "vtl_indices": [
+          11
+        ],
+        "ptl_indices": [
+          9
+        ]
+      },
+      {
+        "vtl_indices": [
+          12
+        ],
+        "ptl_indices": [
+          10
+        ]
+      },
+      {
+        "vtl_indices": [
+          13
+        ],
+        "ptl_indices": [
+          11
+        ]
+      },
+      {
+        "vtl_indices": [
+          14
+        ],
+        "ptl_indices": [
+          12
+        ]
+      }
+    ]
   },
   "cells": [
     {
@@ -1824,11 +1929,19 @@
         3,
         35
       ],
-      "cell_type": "BUILDING",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 6,
+        "direction": "Z_POSITIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -1871,11 +1984,19 @@
         3,
         39
       ],
-      "cell_type": "BUILDING",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 5,
+        "direction": "Z_NEGATIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -1985,11 +2106,19 @@
         3,
         47
       ],
-      "cell_type": "BUILDING",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 1,
+        "direction": "X_NEGATIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -4062,10 +4191,18 @@
         6,
         35
       ],
-      "cell_type": "MEDIAN_STRIP",
+      "cell_type": "PAVEMENT",
       "borders": [
         "X_NEGATIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 7,
+        "direction": "X_POSITIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -4221,11 +4358,19 @@
         6,
         47
       ],
-      "cell_type": "MEDIAN_STRIP",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 2,
+        "direction": "Z_POSITIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -4744,11 +4889,19 @@
         7,
         40
       ],
-      "cell_type": "MEDIAN_STRIP",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 4,
+        "direction": "X_NEGATIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -4795,11 +4948,19 @@
         7,
         43
       ],
-      "cell_type": "MEDIAN_STRIP",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 3,
+        "direction": "Z_POSITIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -15503,11 +15664,19 @@
         25,
         6
       ],
-      "cell_type": "BUILDING",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 10,
+        "direction": "Z_POSITIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -15567,11 +15736,19 @@
         25,
         10
       ],
-      "cell_type": "BUILDING",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 9,
+        "direction": "Z_POSITIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -15890,12 +16067,20 @@
         25,
         36
       ],
-      "cell_type": "BUILDING",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 13,
+        "direction": "X_NEGATIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -18522,12 +18707,20 @@
         29,
         5
       ],
-      "cell_type": "MEDIAN_STRIP",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_POSITIVE",
         "X_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 11,
+        "direction": "X_NEGATIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -18582,12 +18775,20 @@
         29,
         10
       ],
-      "cell_type": "MEDIAN_STRIP",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_NEGATIVE",
         "X_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 8,
+        "direction": "X_POSITIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
@@ -21518,11 +21719,19 @@
         33,
         7
       ],
-      "cell_type": "BUILDING",
+      "cell_type": "PAVEMENT",
       "borders": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ]
+      ],
+      "flow": [],
+      "has_footbridge_edge": false,
+      "ptl": {
+        "enabled": true,
+        "index": 12,
+        "direction": "Z_NEGATIVE",
+        "light": "GREEN"
+      }
     },
     {
       "coordinate": [
