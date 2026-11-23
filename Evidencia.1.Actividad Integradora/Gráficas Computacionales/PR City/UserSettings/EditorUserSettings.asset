@@ -24,22 +24,22 @@ EditorUserSettings:
       value: 5255565e50575d0b5e5e0d7148770a444215407e78797134787a4c60e4b9626f
       flags: 0
     RecentlyUsedSceneGuid-2:
-      value: 5604515557545a0d5e0a5c2144770f15104e192c757f77602e281b67b6e6303e
-      flags: 0
-    RecentlyUsedSceneGuid-3:
-      value: 5709000552020c0955085f7746770c1415154a2c752b2535742c4c6bb2b8366a
-      flags: 0
-    RecentlyUsedSceneGuid-4:
       value: 500452055704590e0c5b5c7043270e4410154e792d7c236278714860bab63060
       flags: 0
-    RecentlyUsedSceneGuid-5:
+    RecentlyUsedSceneGuid-3:
       value: 5b55020051575808555c582616255c44454e4c737b7a70312c2c1960e1b3303d
       flags: 0
-    RecentlyUsedSceneGuid-6:
+    RecentlyUsedSceneGuid-4:
       value: 5a03045751530b5e0f0f0f7a46260a44434f49282e7d75627d784560b2b63539
       flags: 0
-    RecentlyUsedSceneGuid-7:
+    RecentlyUsedSceneGuid-5:
       value: 0552005404075f5854595e2715755e444316487d787e75652e7a1e65bbb8673d
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 5604515557545a0d5e0a5c2144770f15104e192c757f77602e281b67b6e6303e
+      flags: 0
+    RecentlyUsedSceneGuid-7:
+      value: 5709000552020c0955085f7746770c1415154a2c752b2535742c4c6bb2b8366a
       flags: 0
     vcSharedLogLevel:
       value: 0d5e400f0650
