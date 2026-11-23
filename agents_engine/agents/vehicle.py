@@ -54,9 +54,7 @@ class Vehicle(CellAgent):
         self.arrived = False
         self.current_light = None
         self.wait = False
-        self.route: list[Cell] = self.calcularRuta() 
-        print(f"Vehículo {self.unique_id}: Inicio {self.pos} → Destino {self.destination.coordinate}") #esto es para la entrega para ver de donde sale a donde tienen que llegar 
-
+        self.route: list[Cell] = self.calcularRuta()
 
     @property
     def capacity(self) -> int:

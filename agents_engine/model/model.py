@@ -93,7 +93,7 @@ class PRCityModel(Model):
             if isinstance(cell, Park):
                 park_options.add(cell)
 
-        for _ in range(n_vehicles):
+        for i in range(n_vehicles):
             origin_park: Optional[Park] = None
             destination_park: Optional[Park] = None
             while origin_park == destination_park:
@@ -103,6 +103,8 @@ class PRCityModel(Model):
             origin_parks.append(origin_park)
             vehicles_directions.append(vehicle_direction)
             destination_parks.append(destination_park)
+
+            logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
         return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
 
@@ -211,7 +213,7 @@ class PRCityModel(Model):
             group = [noVisited.pop()]
             for current in group:
                 for other in list(noVisited):
-                    if self.is_near(current, other, radius):##cambiar radio(Ajustar con base al mapa(Alexander))
+                    if self.is_near(current, other, radius):
                         noVisited.remove(other)
                         group.append(other)
             groups.append(group)

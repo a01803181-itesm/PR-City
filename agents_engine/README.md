@@ -2,6 +2,9 @@
 
 Python multi-agent urban mobility simulation built on **Mesa 3.3** (`mesa.discrete_space.OrthogonalMooreGrid`).
 
+> [!note]
+> To see further detail of the simulation progress, revise the terminal logs when running the model either through SolaraViz or Python directly.
+
 ## Package Structure
 
 ```txt
