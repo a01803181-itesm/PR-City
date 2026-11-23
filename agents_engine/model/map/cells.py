@@ -49,6 +49,7 @@ class CellType(Enum):
     ROAD = 4
     MEDIAN_STRIP = 5
     BUILDING = 6
+    FOOTBRIDGE = 7
 
 
 class PRCityCell(ABC, Cell):
@@ -132,14 +133,34 @@ class TrafficLightSpec:
 
     Used by ``PRCityFactory`` to attach static JSON metadata to cells before
     ``PRCityModel`` instantiates the live ``VTL`` / ``PTL`` Mesa ``FixedAgent``s.
+    Multiple lane cells may share the same ``index`` when they represent one
+    physical multi-lane traffic light.
 
     Attributes:
         direction (Side): Cardinal direction the traffic light faces.
         initial_light (TrafficLightColour): Initial signal colour at simulation start.
+        index (int): Logical (non-unique) traffic light identifier within its type space.
     """
 
     direction: Side
     initial_light: TrafficLightColour = TrafficLightColour.YELLOW
+    index: int = 0
+
+
+@dataclass
+class VTLPTLGroup:
+    """Coordination group linking VTL indices with PTL indices.
+
+    Because VTL and PTL use separate index spaces, each group stores both sets
+    of shared indices explicitly.
+
+    Attributes:
+        vtl_indices (Set[int]): Shared VTL indices participating in this group.
+        ptl_indices (Set[int]): Shared PTL indices participating in this group.
+    """
+
+    vtl_indices: Set[int]
+    ptl_indices: Set[int]
 
 
 class Park(PRCityCell):
@@ -322,44 +343,54 @@ class Crosswalk(PRCityCell):
 
 #aqui estuvo Alex e Ibi
 class Pavement(PRCityCell):
-    """Sidewalk cell traversed by pedestrians, optionally hosting a ``PTL`` spec."""
+    """Sidewalk cell traversed by pedestrians, optionally hosting a ``PTL`` spec or footbridge edge."""
 
-    __flow: Side
+    __flow: Set[Side]
     __pedestrian: Optional[Pedestrian]
     __ptl_spec: Optional[TrafficLightSpec]
+    __has_footbridge_edge: bool
 
     def __init__(
         self,
         coordinate: Coordinate,
         borders: Set[Side],
-        flow: Side,
+        flow: Set[Side],
         pedestrian: Optional[Pedestrian] = None,
-        ptl_spec: Optional[PTL] = None,
+        ptl_spec: Optional[TrafficLightSpec] = None,
+        has_footbridge_edge: bool = False,
     ) -> None:
         """Initialises a Pavement cell.
 
         Args:
             coordinate (Coordinate): Logical ``(x, z)`` position on the grid.
             borders (Set[Side]): Set of bordered sides representing curbs or walls.
-            flow (Side): Primary pedestrian walking flow direction.
+            flow (Set[Side]): Allowed pedestrian walking flow direction(s).
             pedestrian (Optional[Pedestrian], optional): Initially occupying pedestrian.
             ptl_spec (Optional[TrafficLightSpec], optional): Optional pedestrian
                 traffic light blueprint for this pavement cell.
+            has_footbridge_edge (bool, optional): Whether a footbridge entry/exit edge
+                is located on this pavement cell. Defaults to ``False``.
         """
         super().__init__(coordinate, borders, CellType.PAVEMENT)
-        self.__flow = flow
+        self.__flow = set(flow)
         self.__pedestrian = pedestrian
         self.__ptl_spec = ptl_spec
+        self.__has_footbridge_edge = bool(has_footbridge_edge)
 
     @property
-    def flow(self) -> Side:
-        """Side: Primary pedestrian flow direction on this pavement cell."""
+    def flow(self) -> Set[Side]:
+        """Set[Side]: Allowed pedestrian flow directions on this pavement cell."""
         return self.__flow
 
     @property
-    def ptl_spec(self) -> Optional[PTL]:
+    def ptl_spec(self) -> Optional[TrafficLightSpec]:
         """Optional[TrafficLightSpec]: PTL specification attached to this cell, if any."""
         return self.__ptl_spec
+
+    @property
+    def has_footbridge_edge(self) -> bool:
+        """bool: Whether this pavement cell hosts a footbridge entry/exit edge."""
+        return self.__has_footbridge_edge
 
     def peek(self) -> Optional[Pedestrian]:
         """Returns the pedestrian currently occupying this pavement cell.
@@ -386,6 +417,89 @@ class Pavement(PRCityCell):
         p: Optional[Pedestrian] = self.__pedestrian
         self.__pedestrian = None
         return p
+
+
+class Footbridge(PRCityCell):
+    """Elevated pedestrian bridge cell spanning over a drivable road.
+
+    Allows pedestrians to cross above traffic without requiring traffic lights or
+    crosswalks while vehicles continue flowing underneath. Supports multiple
+    pedestrian flows and multiple vehicular flows simultaneously.
+    """
+
+    __pedestrian_flows: Set[Side]
+    __vehicular_flows: Set[Side]
+    __pedestrian: Optional[Pedestrian]
+    __vehicle: Optional[Vehicle]
+
+    def __init__(
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+        pedestrian_flows: Set[Side],
+        vehicular_flows: Set[Side],
+        pedestrian: Optional[Pedestrian] = None,
+        vehicle: Optional[Vehicle] = None,
+    ) -> None:
+        """Initialises a Footbridge cell.
+
+        Args:
+            coordinate (Coordinate): Logical ``(x, z)`` position on the grid.
+            borders (Set[Side]): Set of bordered sides of the footbridge cell.
+            pedestrian_flows (Set[Side]): Allowed pedestrian flow directions on the bridge.
+            vehicular_flows (Set[Side]): Allowed vehicular flow directions underneath.
+            pedestrian (Optional[Pedestrian], optional): Initially occupying pedestrian.
+            vehicle (Optional[Vehicle], optional): Initially occupying vehicle.
+        """
+        super().__init__(coordinate, borders, CellType.FOOTBRIDGE)
+        self.__pedestrian_flows = set(pedestrian_flows)
+        self.__vehicular_flows = set(vehicular_flows)
+        self.__pedestrian = pedestrian
+        self.__vehicle = vehicle
+
+    @property
+    def pedestrian_flows(self) -> Set[Side]:
+        """Set[Side]: Allowed pedestrian travel directions along the footbridge."""
+        return self.__pedestrian_flows
+
+    @property
+    def vehicular_flows(self) -> Set[Side]:
+        """Set[Side]: Allowed vehicular travel directions beneath the footbridge."""
+        return self.__vehicular_flows
+
+    def peek(self) -> Tuple[Optional[Pedestrian], Optional[Vehicle]]:
+        """Returns the current pedestrian and vehicle occupants of this footbridge cell.
+
+        Returns:
+            Tuple[Optional[Pedestrian], Optional[Vehicle]]: Pair of ``(pedestrian, vehicle)``.
+        """
+        return self.__pedestrian, self.__vehicle
+
+    def add(self, agent: Pedestrian | Vehicle) -> None:
+        """Places a pedestrian (on top) or vehicle (underneath) on this footbridge cell.
+
+        Args:
+            agent (Pedestrian | Vehicle): Agent entering the footbridge cell.
+        """
+        if isinstance(agent, Pedestrian):
+            self.__pedestrian = agent
+        if isinstance(agent, Vehicle):
+            self.__vehicle = agent
+
+    def remove(self, agent: Pedestrian | Vehicle) -> Pedestrian | Vehicle:
+        """Clears the specified pedestrian or vehicle from this footbridge cell.
+
+        Args:
+            agent (Pedestrian | Vehicle): Agent leaving the footbridge cell.
+
+        Returns:
+            Pedestrian | Vehicle: The removed agent instance.
+        """
+        if isinstance(agent, Pedestrian):
+            self.__pedestrian = None
+        if isinstance(agent, Vehicle):
+            self.__vehicle = None
+        return agent
 
 class Road(PRCityCell):
     """Vehicular road cell supporting one-way, two-way, or intersection flows and optional VTL."""

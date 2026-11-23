@@ -98,6 +98,10 @@
             <span class="tool-key">I</span>
             <span>Eyedropper</span>
           </button>
+          <button class="tool-btn" data-tool="move" title="Drag & Move (Shortcut: M) - Drag selected cells to relocate them (Hold Alt to copy)">
+            <span class="tool-key">M</span>
+            <span>Move</span>
+          </button>
         </div>
 
         <div class="sub-options">
@@ -130,7 +134,7 @@
             <span class="swatch swatch-pavement"></span>
             <div class="palette-info">
               <strong>PAVEMENT</strong>
-              <small>Sidewalk + optional PTL</small>
+              <small>Set[Side] flow + PTL + FB edge</small>
             </div>
             <kbd>2</kbd>
           </button>
@@ -165,6 +169,14 @@
               <small>Camell&oacute;n (divider island)</small>
             </div>
             <kbd>6</kbd>
+          </button>
+          <button class="palette-btn" data-type="FOOTBRIDGE">
+            <span class="swatch swatch-footbridge"></span>
+            <div class="palette-info">
+              <strong>FOOTBRIDGE</strong>
+              <small>Elevated bridge (Set[Side] Ped &amp; Veh)</small>
+            </div>
+            <kbd>7</kbd>
           </button>
         </div>
       </section>
@@ -215,9 +227,9 @@
           </div>
         </div>
 
-        <!-- Crosswalk Secondary Flow (Vehicular Flows Set[Side]) -->
+        <!-- Crosswalk / Footbridge Secondary Flow (Vehicular Flows Set[Side]) -->
         <div id="brush-flow-secondary-group" class="hidden">
-          <div class="sub-title">Crosswalk Vehicular Flows (Set[Side]):</div>
+          <div class="sub-title" id="brush-veh-flow-label">Vehicular Flows (Set[Side]):</div>
           <div class="compass-widget" id="brush-veh-flow-compass">
             <button class="compass-btn compass-up" data-side="Z_POSITIVE">&uarr;<span>Z+</span></button>
             <button class="compass-btn compass-left" data-side="X_NEGATIVE">&larr;<span>X-</span></button>
@@ -225,6 +237,14 @@
             <button class="compass-btn compass-right" data-side="X_POSITIVE">&rarr;<span>X+</span></button>
             <button class="compass-btn compass-down active" data-side="Z_NEGATIVE">&darr;<span>Z-</span></button>
           </div>
+        </div>
+
+        <!-- Brush Pavement Extra Options -->
+        <div id="brush-pavement-group" class="hidden">
+          <label class="checkbox-block" title="Mark painted pavement cells as hosting a footbridge entry/exit edge">
+            <input type="checkbox" id="brush-pavement-fb-edge" />
+            <span>Has Footbridge Edge</span>
+          </label>
         </div>
 
         <!-- Brush Park Options -->
@@ -283,6 +303,7 @@
             <option value="PARK">PARK</option>
             <option value="BUILDING">BUILDING</option>
             <option value="MEDIAN_STRIP">MEDIAN_STRIP</option>
+            <option value="FOOTBRIDGE">FOOTBRIDGE</option>
           </select>
         </div>
 
@@ -318,6 +339,10 @@
             </label>
             <div id="insp-road-vtl-fields" class="tl-fields hidden">
               <div class="field-row">
+                <label>VTL Index (#)</label>
+                <input type="number" id="insp-road-vtl-index" value="1" min="0" max="999" title="Non-unique ID shared across multi-lane VTLs" />
+              </div>
+              <div class="field-row">
                 <label>Initial Light</label>
                 <select id="insp-road-vtl-light">
                   <option value="GREEN">GREEN</option>
@@ -341,13 +366,20 @@
         <!-- Contextual: PAVEMENT -->
         <div id="insp-section-pavement" class="context-section hidden">
           <div class="field-group">
-            <label class="field-label">Pedestrian Flow (Side)</label>
-            <select id="insp-pavement-flow" class="full-select">
-              <option value="Z_POSITIVE">&uarr; Z_POSITIVE (Top)</option>
-              <option value="Z_NEGATIVE">&darr; Z_NEGATIVE (Bottom)</option>
-              <option value="X_POSITIVE">&rarr; X_POSITIVE (Right)</option>
-              <option value="X_NEGATIVE">&larr; X_NEGATIVE (Left)</option>
-            </select>
+            <label class="field-label">Pedestrian Flows (Set[Side])</label>
+            <div class="side-toggles" id="insp-pavement-flows">
+              <label class="side-check"><input type="checkbox" value="Z_POSITIVE" /> &uarr; Z_POSITIVE</label>
+              <label class="side-check"><input type="checkbox" value="Z_NEGATIVE" /> &darr; Z_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_NEGATIVE" /> &larr; X_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_POSITIVE" /> &rarr; X_POSITIVE</label>
+            </div>
+          </div>
+
+          <div class="tl-card">
+            <label class="checkbox-block" title="Toggle whether a footbridge entry/exit edge is located on this pavement cell">
+              <input type="checkbox" id="insp-pavement-fb-edge" />
+              <strong>Has Footbridge Edge</strong>
+            </label>
           </div>
 
           <div class="tl-card">
@@ -356,6 +388,10 @@
               <strong>Pedestrian Traffic Light (PTL)</strong>
             </label>
             <div id="insp-ptl-fields" class="tl-fields hidden">
+              <div class="field-row">
+                <label>PTL Index (#)</label>
+                <input type="number" id="insp-ptl-index" value="1" min="0" max="999" title="Non-unique PTL ID (separate index space from VTL)" />
+              </div>
               <div class="field-row">
                 <label>Initial Light</label>
                 <select id="insp-ptl-light">
@@ -405,6 +441,10 @@
             </label>
             <div id="insp-vtl-fields" class="tl-fields hidden">
               <div class="field-row">
+                <label>VTL Index (#)</label>
+                <input type="number" id="insp-vtl-index" value="1" min="0" max="999" title="Non-unique ID shared across multi-lane VTLs" />
+              </div>
+              <div class="field-row">
                 <label>Initial Light</label>
                 <select id="insp-vtl-light">
                   <option value="GREEN">GREEN</option>
@@ -425,6 +465,28 @@
           </div>
         </div>
 
+        <!-- Contextual: FOOTBRIDGE -->
+        <div id="insp-section-footbridge" class="context-section hidden">
+          <div class="field-group">
+            <label class="field-label">Pedestrian Flows (Set[Side])</label>
+            <div class="side-toggles" id="insp-fb-ped-flows">
+              <label class="side-check"><input type="checkbox" value="Z_POSITIVE" /> &uarr; Z_POSITIVE</label>
+              <label class="side-check"><input type="checkbox" value="Z_NEGATIVE" /> &darr; Z_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_NEGATIVE" /> &larr; X_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_POSITIVE" /> &rarr; X_POSITIVE</label>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Vehicular Flows (Set[Side])</label>
+            <div class="side-toggles" id="insp-fb-veh-flows">
+              <label class="side-check"><input type="checkbox" value="Z_POSITIVE" /> &uarr; Z_POSITIVE</label>
+              <label class="side-check"><input type="checkbox" value="Z_NEGATIVE" /> &darr; Z_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_NEGATIVE" /> &larr; X_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_POSITIVE" /> &rarr; X_POSITIVE</label>
+            </div>
+          </div>
+        </div>
+
         <!-- Contextual: PARK -->
         <div id="insp-section-park" class="context-section hidden">
           <div class="field-row">
@@ -439,6 +501,19 @@
             <input type="number" id="insp-park-capacity" value="5" min="1" max="100" />
           </div>
         </div>
+      </section>
+
+      <!-- Traffic Light Coordination Groups -->
+      <section class="panel">
+        <div class="panel-header-row">
+          <h2 class="panel-title">Traffic Light Groups</h2>
+          <button id="btn-add-tl-group" class="btn-chip">+ New Group</button>
+        </div>
+        <div class="tl-group-tabs" id="tl-group-tabs">
+          <button class="tl-tab active" data-tab="vtl">VTL-Groups</button>
+          <button class="tl-tab" data-tab="vtl_ptl">VTL-PTL-Groups</button>
+        </div>
+        <div id="tl-groups-list" class="tl-groups-list"></div>
       </section>
 
       <!-- Batch / Smart Helpers -->

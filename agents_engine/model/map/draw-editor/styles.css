@@ -20,6 +20,7 @@
   --cell-park: #f7df1e;
   --cell-building: #00a8f3;
   --cell-median: #111218;
+  --cell-footbridge: #2ac3de;
 }
 
 * {
@@ -424,6 +425,119 @@ body {
 .swatch-park { background: var(--cell-park); }
 .swatch-building { background: var(--cell-building); }
 .swatch-median { background: var(--cell-median); }
+.swatch-footbridge {
+  background: repeating-linear-gradient(
+    -45deg,
+    #2ac3de,
+    #2ac3de 3px,
+    #1f2335 3px,
+    #1f2335 6px
+  );
+}
+
+/* Traffic Light Groups Manager */
+.tl-group-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.tl-tab {
+  padding: 5px 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tl-tab.active {
+  background: var(--accent-strong);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tl-groups-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.tl-group-card {
+  background: var(--bg-base);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 7px 8px;
+  font-size: 11.5px;
+}
+
+.tl-group-card.highlighted {
+  border-color: #2ac3de;
+  box-shadow: 0 0 6px rgba(42, 195, 222, 0.4);
+}
+
+.tl-group-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.tl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 6px;
+}
+
+.index-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(122, 162, 247, 0.2);
+  border: 1px solid var(--accent);
+  color: #c0caf5;
+}
+
+.index-chip.ptl {
+  background: rgba(224, 175, 104, 0.2);
+  border-color: var(--warning);
+}
+
+.index-chip button {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.tl-group-add-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.tl-group-add-row input[type="number"] {
+  width: 52px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 3px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+}
 
 /* Interactive 4-Edge Border Widget */
 .border-widget {

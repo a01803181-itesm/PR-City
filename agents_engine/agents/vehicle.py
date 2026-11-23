@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from model.model import PRCityModel
     from model.map.cells import Side, Park
 
-DRIVABLE = ("ROAD", "CROSSWALK")
+DRIVABLE = ("ROAD", "CROSSWALK", "FOOTBRIDGE")
 
 LIGHT_RANGE = 5 #Deteccion de semaforo
 

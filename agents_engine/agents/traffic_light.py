@@ -23,6 +23,7 @@ class TrafficLight(FixedAgent):
 
     __direction: Side
     __light: TrafficLightColour
+    __index: int
 
     def __init__(
         self,
@@ -30,6 +31,7 @@ class TrafficLight(FixedAgent):
         cell: Cell,
         direction: Side,
         light: TrafficLightColour = TrafficLightColour.YELLOW,
+        index: int = 0,
     ) -> None:
         """Initialises a TrafficLight agent on a fixed cell.
 
@@ -39,11 +41,19 @@ class TrafficLight(FixedAgent):
             direction (Side): The direction the traffic light faces.
             light (TrafficLightColour, optional): Initial signal colour.
                 Defaults to TrafficLightColour.YELLOW.
+            index (int, optional): Logical (non-unique) traffic light index shared
+                across lanes of the same physical signal. Defaults to 0.
         """
         super().__init__(model)
         self.cell = cell
         self.__direction = direction
         self.__light = light
+        self.__index = index
+
+    @property
+    def index(self) -> int:
+        """int: Logical (non-unique) index identifying this traffic light."""
+        return self.__index
 
     @property
     def direction(self) -> Side:
@@ -67,8 +77,8 @@ class TrafficLight(FixedAgent):
 
 class VTL(TrafficLight):
     """Vehicular Traffic Light (VTL) regulating vehicular flow on roads and crosswalks."""
-    def __init__(self, model, cell, direction, light = TrafficLightColour.YELLOW):
-        super().__init__(model, cell, direction, light)
+    def __init__(self, model, cell, direction, light = TrafficLightColour.YELLOW, index: int = 0):
+        super().__init__(model, cell, direction, light, index=index)
         self.ETA: float | None = None
         self.quantityETA: int = 0
         self.ptl: PTL | None = None

@@ -42,13 +42,14 @@ class PRCityModel(Model):
             capacity=capacities,
         )
         print()
-        vtl_cells, vtl_directions, vtl_light_colours = self._collect_vtl_data()
+        vtl_cells, vtl_directions, vtl_light_colours, vtl_indices = self._collect_vtl_data()
         vtls = VTL.create_agents(
             model=self,
             n=len(vtl_cells),
             cell=vtl_cells,
             direction=vtl_directions,
             light=vtl_light_colours,
+            index=vtl_indices,
         )
         self.__intersections = self.createVtlsGroups(list(vtls), intersection_radius)
 
@@ -56,31 +57,36 @@ class PRCityModel(Model):
     def grid(self) -> OrthogonalMooreGrid:
         return self.__city_grid
 
-    def _collect_vtl_data(self) -> Tuple[List[Cell], List[Side], List[TrafficLightColour]]:
+    def _collect_vtl_data(
+        self,
+    ) -> Tuple[List[Cell], List[Side], List[TrafficLightColour], List[int]]:
         """Collects cell references and signal metadata for all VTL-equipped cells.
 
         Scans the city grid for ``Road`` and ``Crosswalk`` cells that define a
         ``vtl_spec`` and prepares parallel lists for batch agent creation.
 
         Returns:
-            Tuple[List[Cell], List[Side], List[TrafficLightColour]]: Parallel lists of
-            target cells, facing directions, and initial light colours for each VTL.
+            Tuple[List[Cell], List[Side], List[TrafficLightColour], List[int]]: Parallel
+            lists of target cells, facing directions, initial light colours, and shared
+            logical indices for each VTL.
         """
         cells: List[Cell] = []
         vtl_directions: List[Side] = []
         vtl_light_colours: List[TrafficLightColour] = []
+        vtl_indices: List[int] = []
 
         for cell in self.__city_grid._celllist:
             if isinstance(cell, (Crosswalk, Road)) and cell.vtl_spec:
                 cells.append(cell)
                 vtl_directions.append(cell.vtl_spec.direction)
                 vtl_light_colours.append(cell.vtl_spec.initial_light)
+                vtl_indices.append(cell.vtl_spec.index)
                 logger.info(
-                    f"VTL {len(cells)} | Coords{cell.coordinate}. "
+                    f"VTL {len(cells)} (idx={cell.vtl_spec.index}) | Coords{cell.coordinate}. "
                     f"Direction: {cell.vtl_spec.direction}. "
                     f"Light Colour: {cell.vtl_spec.initial_light}"
                 )
-        return cells, vtl_directions, vtl_light_colours
+        return cells, vtl_directions, vtl_light_colours, vtl_indices
 
     def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Park], List[Park], List[Side], List[int]]:
         park_options: Set[Park] = set()

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from random import Random
-from typing import Any, Dict, Optional, Set
+from typing import Any, Dict, List, Optional, Set
 
 from mesa.discrete_space import OrthogonalMooreGrid
 from mesa.discrete_space.cell import Coordinate
@@ -19,6 +19,7 @@ from model.map.cells import (
     Building,
     CellType,
     Crosswalk,
+    Footbridge,
     MedianStrip,
     Park,
     Pavement,
@@ -27,6 +28,7 @@ from model.map.cells import (
     Side,
     TrafficLightColour,
     TrafficLightSpec,
+    VTLPTLGroup,
 )
 from utils.logger import SUCCESS, logger
 
@@ -40,12 +42,39 @@ class PRCityFactory:
 
     __instance: Optional[PRCityFactory] = None
     __grid: Optional[OrthogonalMooreGrid] = None
+    __vtl_groups: List[Set[int]] = []
+    __vtl_ptl_groups: List[VTLPTLGroup] = []
 
     def __new__(cls) -> PRCityFactory:
         """Ensures only a single ``PRCityFactory`` instance exists."""
         if cls.__instance is None:
             cls.__instance = super().__new__(cls)
         return cls.__instance
+
+    @classmethod
+    def get_vtl_groups(cls) -> List[Set[int]]:
+        """Returns the parsed VTL-only coordination groups from the loaded city map.
+
+        Returns:
+            List[Set[int]]: List of sets, where each set holds the shared VTL indices
+            that coordinate to prevent vehicular collisions.
+        """
+        instance = cls()
+        return [set(group) for group in instance.__vtl_groups]
+
+    @classmethod
+    def get_vtl_ptl_groups(cls) -> List[VTLPTLGroup]:
+        """Returns the parsed mixed VTL-PTL coordination groups from the loaded city map.
+
+        Returns:
+            List[VTLPTLGroup]: List of ``VTLPTLGroup`` objects pairing sets of VTL
+            indices with sets of PTL indices.
+        """
+        instance = cls()
+        return [
+            VTLPTLGroup(vtl_indices=set(g.vtl_indices), ptl_indices=set(g.ptl_indices))
+            for g in instance.__vtl_ptl_groups
+        ]
 
     @staticmethod
     def _parse_side(value: str) -> Side:
@@ -118,7 +147,56 @@ class PRCityFactory:
         return TrafficLightSpec(
             direction=cls._parse_side(light_data.get("direction", default_dir)),
             initial_light=cls._parse_colour(light_data.get("light", "YELLOW")),
+            index=int(light_data.get("index", 0)),
         )
+
+    @classmethod
+    def _parse_flow_set(cls, raw_flows: Any) -> Set[Side]:
+        """Normalises a single Side string or list of Side strings into a ``Set[Side]``."""
+        if not raw_flows:
+            return set()
+        if isinstance(raw_flows, str):
+            raw_flows = [raw_flows]
+        return {cls._parse_side(f) for f in raw_flows if f}
+
+    @classmethod
+    def _parse_traffic_light_groups(
+        cls, raw_groups: Any
+    ) -> tuple[List[Set[int]], List[VTLPTLGroup]]:
+        """Parses top-level ``traffic_light_groups`` from ``city.json``.
+
+        Args:
+            raw_groups (Any): Dictionary containing ``vtl_groups`` and ``vtl_ptl_groups``.
+
+        Returns:
+            tuple[List[Set[int]], List[VTLPTLGroup]]: Parsed VTL groups and VTL-PTL groups.
+        """
+        vtl_groups: List[Set[int]] = []
+        vtl_ptl_groups: List[VTLPTLGroup] = []
+
+        if not isinstance(raw_groups, dict):
+            return vtl_groups, vtl_ptl_groups
+
+        for raw_vtl_group in raw_groups.get("vtl_groups", []):
+            if isinstance(raw_vtl_group, dict):
+                indices = raw_vtl_group.get("indices", [])
+            elif isinstance(raw_vtl_group, list):
+                indices = raw_vtl_group
+            else:
+                continue
+            parsed = {int(i) for i in indices}
+            if parsed:
+                vtl_groups.append(parsed)
+
+        for raw_mix in raw_groups.get("vtl_ptl_groups", []):
+            if not isinstance(raw_mix, dict):
+                continue
+            v_indices = {int(i) for i in raw_mix.get("vtl_indices", [])}
+            p_indices = {int(i) for i in raw_mix.get("ptl_indices", [])}
+            if v_indices or p_indices:
+                vtl_ptl_groups.append(VTLPTLGroup(vtl_indices=v_indices, ptl_indices=p_indices))
+
+        return vtl_groups, vtl_ptl_groups
 
     @classmethod
     def _build_cell(
@@ -182,21 +260,31 @@ class PRCityFactory:
             )
 
         if cell_type == CellType.PAVEMENT:
-            flow_str = cell_data.get("flow") or "Z_POSITIVE"
-            flow = cls._parse_side(flow_str)
+            raw_flows = cell_data.get("flow", cell_data.get("flows", []))
+            flows = cls._parse_flow_set(raw_flows)
+            has_footbridge_edge = bool(cell_data.get("has_footbridge_edge", False))
 
             return Pavement(
                 coordinate=coordinate,
                 borders=borders,
-                flow=flow,
+                flow=flows,
                 ptl_spec=cls._parse_light_spec(cell_data.get("ptl"), default_dir="X_POSITIVE"),
+                has_footbridge_edge=has_footbridge_edge,
+            )
+
+        if cell_type == CellType.FOOTBRIDGE:
+            ped_flows = cls._parse_flow_set(cell_data.get("pedestrian_flows", []))
+            veh_flows = cls._parse_flow_set(cell_data.get("vehicular_flows", []))
+
+            return Footbridge(
+                coordinate=coordinate,
+                borders=borders,
+                pedestrian_flows=ped_flows,
+                vehicular_flows=veh_flows,
             )
 
         if cell_type == CellType.ROAD:
-            raw_flows = cell_data.get("flow", [])
-            if isinstance(raw_flows, str):
-                raw_flows = [raw_flows]
-            flows: Set[Side] = {cls._parse_side(f) for f in raw_flows if f}
+            flows = cls._parse_flow_set(cell_data.get("flow", []))
 
             return Road(
                 coordinate=coordinate,
@@ -296,9 +384,16 @@ class PRCityFactory:
         grid.__dict__.pop("all_cells", None)
         grid._connect_cells()
 
+        vtl_groups, vtl_ptl_groups = cls._parse_traffic_light_groups(
+            data.get("traffic_light_groups")
+        )
+        instance.__vtl_groups = vtl_groups
+        instance.__vtl_ptl_groups = vtl_ptl_groups
         instance.__grid = grid
         logger.log(
             SUCCESS,
-            f"PRCityFactory built {width}x{height} OrthogonalMooreGrid (torus={torus}) with {loaded_count} configured cells.",
+            f"PRCityFactory built {width}x{height} OrthogonalMooreGrid (torus={torus}) "
+            f"with {loaded_count} configured cells, {len(vtl_groups)} VTL-group(s), "
+            f"and {len(vtl_ptl_groups)} VTL-PTL-group(s).",
         )
         return instance.__grid
