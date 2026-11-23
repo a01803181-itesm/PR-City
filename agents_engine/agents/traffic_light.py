@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+
 from typing import TYPE_CHECKING
 
 from mesa.discrete_space import Cell, FixedAgent
@@ -70,6 +71,7 @@ class VTL(TrafficLight):
         super().__init__(model, cell, direction, light)
         self.ETA: float | None = None
         self.quantityETA: int = 0
+        self.ptl: PTL | None = None
         
     def receiveETA(self, eta:float) -> None:
         """Recibe el tiempo estimado de llegada."""
@@ -98,10 +100,12 @@ class VTL(TrafficLight):
         """Cambia el color de self a verde o rojo"""
         if self.ETA is None:
             self.change_light(TrafficLightColour.YELLOW)
+        elif self.ptl is not None and self.ptl.light == TrafficLightColour.GREEN:
+            self.change_light(TrafficLightColour.RED)
         elif self.checkOthers(others):
             self.change_light(TrafficLightColour.GREEN)
         else:
-            self.change_light(TrafficLightColour.RED)            
+            self.change_light(TrafficLightColour.RED)          
     
     def resetETA(self) -> None:
         """Resetea el estado, cada paso se vuelve a llamar esta funcion."""
@@ -112,28 +116,39 @@ class VTL(TrafficLight):
 
 class PTL(TrafficLight):
     """Pedestrian Traffic Light (PTL) regulating pedestrian crossings on pavements."""
-    def __init__(self, model, cell, direction, light = TrafficLightColour.RED):
-            super().__init__(model, cell, direction, light)
-            self.ETA: float | None = None
-            self.quantityETA: int = 0
+    def __init__(self, model, cell, direction, vtl: VTL, light = TrafficLightColour.RED):
+        super().__init__(model, cell, direction, light)
+        #Para que tanto vtl como ptl se conozcan
+        self.vtl = vtl
+        vtl.ptl = self
+        self.ETA: float | None = None
+        self.quantityETA: int = 0
             
-    def receiveETA(self, eta:float) -> None:
-            """Recibe el tiempo estimado de llegada."""
-            if self.ETA is None or eta < self.ETA:
-                    self.ETA = eta
-            self.quantityETA += 1
-            
-    def checkVTL(self, others: list[VTL]) -> bool:
-        """Compara con los VTLs asociados"""
+    def receiveETA(self, eta: float) -> None:
+        """Recibe el eta de los peatones"""
+        if self.ETA is None or eta < self.ETA:
+            self.ETA = eta
+        self.quantityETA += 1
+
+    def checkVTL(self) -> bool:
+        """Compara con su semaforo vehicular para saber si se puede poner en verde"""
         if self.ETA is None:
-            return False
-        
-        for vtl in others:
-            if vtl is self or vtl.ETA is None:
-                continue
-            if self.ETA == vtl.ETA:
-                if self.quantityETA < vtl.quantityETA:
-                    return False
-                if self.ETA > vtl.ETA:
-                    return False
-        return True
+            return False                      
+        if self.vtl.ETA is None:
+            return True                      
+        if self.ETA == self.vtl.ETA:
+            return self.quantityETA > self.vtl.quantityETA   
+        return self.ETA < self.vtl.ETA   
+    
+    def change_state(self)-> None:
+        if self.checkVTL():
+            self.change_light(TrafficLightColour.GREEN)
+        else: 
+            self.change_light(TrafficLightColour.RED)
+    
+    
+    def resetETA(self) -> None:
+        """Resetea el estado, cada paso se vuelve a llamar esta funcion."""
+        self.ETA = None
+        self.quantityETA = 0    
+    
