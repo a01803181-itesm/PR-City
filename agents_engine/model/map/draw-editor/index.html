@@ -142,7 +142,7 @@
             <span class="swatch swatch-crosswalk"></span>
             <div class="palette-info">
               <strong>CROSSWALK</strong>
-              <small>Ped flow + Set[Side] Veh flows + VTL</small>
+              <small>Set[Side] Ped &amp; Veh flows + VTL</small>
             </div>
             <kbd>3</kbd>
           </button>
@@ -416,13 +416,13 @@
         <!-- Contextual: CROSSWALK -->
         <div id="insp-section-crosswalk" class="context-section hidden">
           <div class="field-group">
-            <label class="field-label">Pedestrian Flow (Side)</label>
-            <select id="insp-cw-ped-flow" class="full-select">
-              <option value="X_POSITIVE">&rarr; X_POSITIVE (Right)</option>
-              <option value="X_NEGATIVE">&larr; X_NEGATIVE (Left)</option>
-              <option value="Z_POSITIVE">&uarr; Z_POSITIVE (Top)</option>
-              <option value="Z_NEGATIVE">&darr; Z_NEGATIVE (Bottom)</option>
-            </select>
+            <label class="field-label">Pedestrian Flows (Set[Side])</label>
+            <div class="side-toggles" id="insp-cw-ped-flows">
+              <label class="side-check"><input type="checkbox" value="Z_POSITIVE" /> &uarr; Z_POSITIVE</label>
+              <label class="side-check"><input type="checkbox" value="Z_NEGATIVE" /> &darr; Z_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_NEGATIVE" /> &larr; X_NEGATIVE</label>
+              <label class="side-check"><input type="checkbox" value="X_POSITIVE" /> &rarr; X_POSITIVE</label>
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label">Vehicular Flows (Set[Side])</label>

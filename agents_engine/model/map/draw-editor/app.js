@@ -62,7 +62,7 @@ const state = {
   brushRoadFlows: new Set(["Z_NEGATIVE"]),
   brushPavementFlows: new Set(["Z_POSITIVE", "Z_NEGATIVE"]),
   brushPavementFbEdge: false,
-  brushSingleFlow: "Z_POSITIVE",
+  brushCwPedFlows: new Set(["X_POSITIVE", "X_NEGATIVE"]),
   brushCwVehFlows: new Set(["Z_NEGATIVE"]),
   brushFbPedFlows: new Set(["X_POSITIVE", "X_NEGATIVE"]),
   brushFbVehFlows: new Set(["Z_POSITIVE", "Z_NEGATIVE"]),
@@ -132,7 +132,7 @@ function createDefaultCell(x, z, type = "ROAD") {
     base.has_footbridge_edge = false;
     base.ptl = null;
   } else if (type === "CROSSWALK") {
-    base.pedestrian_flow = "X_POSITIVE";
+    base.pedestrian_flows = ["X_POSITIVE", "X_NEGATIVE"];
     base.vehicular_flows = ["Z_NEGATIVE"];
     base.vtl = null;
   } else if (type === "FOOTBRIDGE") {
@@ -677,8 +677,11 @@ function drawCellDetails(ctx, cell, px, py, cs) {
     for (const vSide of vehFlows) {
       drawFlowArrow(ctx, cx, cy, cs * 0.34, vSide, "#7dcfff", 1.5);
     }
-    if (cell.pedestrian_flow) {
-      drawFlowArrow(ctx, cx, cy, cs * 0.24, cell.pedestrian_flow, "#ffffff", 1.4);
+    const pedFlows = normalizeFlowArray(
+      cell.pedestrian_flows !== undefined ? cell.pedestrian_flows : cell.pedestrian_flow
+    );
+    for (const pSide of pedFlows) {
+      drawFlowArrow(ctx, cx, cy, cs * 0.24, pSide, "#ffffff", 1.4);
     }
     if (cell.vtl && cell.vtl.enabled !== false) {
       drawTrafficLightBadge(ctx, px, py, cs, cell.vtl, "V");
@@ -826,11 +829,11 @@ function applyBrushToCell(x, z) {
         delete cell.index;
         delete cell.capacity;
       } else if (newType === "CROSSWALK") {
-        cell.pedestrian_flow = state.brushSingleFlow;
+        cell.pedestrian_flows = Array.from(state.brushCwPedFlows);
         cell.vehicular_flows = Array.from(state.brushCwVehFlows);
         cell.vtl = cell.vtl || null;
+        delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
-        delete cell.pedestrian_flows;
         delete cell.has_footbridge_edge;
         delete cell.flow;
         delete cell.ptl;
@@ -893,8 +896,9 @@ function applyBrushToCell(x, z) {
     } else if (cell.cell_type === "PAVEMENT") {
       cell.flow = Array.from(state.brushPavementFlows);
     } else if (cell.cell_type === "CROSSWALK") {
-      cell.pedestrian_flow = state.brushSingleFlow;
+      cell.pedestrian_flows = Array.from(state.brushCwPedFlows);
       cell.vehicular_flows = Array.from(state.brushCwVehFlows);
+      delete cell.pedestrian_flow;
     } else if (cell.cell_type === "FOOTBRIDGE") {
       cell.pedestrian_flows = Array.from(state.brushFbPedFlows);
       cell.vehicular_flows = Array.from(state.brushFbVehFlows);
@@ -923,7 +927,9 @@ function pickCellToBrush(x, z) {
     state.brushPavementFbEdge = Boolean(cell.has_footbridge_edge);
     document.getElementById("brush-pavement-fb-edge").checked = state.brushPavementFbEdge;
   } else if (cell.cell_type === "CROSSWALK") {
-    state.brushSingleFlow = cell.pedestrian_flow || "X_POSITIVE";
+    state.brushCwPedFlows = new Set(
+      normalizeFlowArray(cell.pedestrian_flows !== undefined ? cell.pedestrian_flows : cell.pedestrian_flow)
+    );
     state.brushCwVehFlows = new Set(
       normalizeFlowArray(cell.vehicular_flows !== undefined ? cell.vehicular_flows : cell.vehicular_flow)
     );
@@ -1181,12 +1187,14 @@ function applyDirectedFlowToCell(x, z, side) {
     const set = new Set(normalizeFlowArray(cell.flow));
     set.add(side);
     cell.flow = Array.from(set);
-  } else if (cell.cell_type === "CROSSWALK") {
-    cell.pedestrian_flow = side;
-  } else if (cell.cell_type === "FOOTBRIDGE") {
-    const set = new Set(normalizeFlowArray(cell.pedestrian_flows));
+  } else if (cell.cell_type === "CROSSWALK" || cell.cell_type === "FOOTBRIDGE") {
+    const existing = normalizeFlowArray(
+      cell.pedestrian_flows !== undefined ? cell.pedestrian_flows : cell.pedestrian_flow
+    );
+    const set = new Set(existing);
     set.add(side);
     cell.pedestrian_flows = Array.from(set);
+    delete cell.pedestrian_flow;
   }
 }
 
@@ -1260,11 +1268,12 @@ function initLeftSidebar() {
       } else if (state.brushType === "PAVEMENT") {
         if (state.brushPavementFlows.has(side)) state.brushPavementFlows.delete(side);
         else state.brushPavementFlows.add(side);
+      } else if (state.brushType === "CROSSWALK") {
+        if (state.brushCwPedFlows.has(side)) state.brushCwPedFlows.delete(side);
+        else state.brushCwPedFlows.add(side);
       } else if (state.brushType === "FOOTBRIDGE") {
         if (state.brushFbPedFlows.has(side)) state.brushFbPedFlows.delete(side);
         else state.brushFbPedFlows.add(side);
-      } else {
-        state.brushSingleFlow = side;
       }
       syncBrushWidgets();
     });
@@ -1281,6 +1290,7 @@ function initLeftSidebar() {
       };
       if (state.brushType === "ROAD") state.brushRoadFlows = makeSet();
       else if (state.brushType === "PAVEMENT") state.brushPavementFlows = makeSet();
+      else if (state.brushType === "CROSSWALK") state.brushCwPedFlows = makeSet();
       else if (state.brushType === "FOOTBRIDGE") state.brushFbPedFlows = makeSet();
       syncBrushWidgets();
     });
@@ -1362,8 +1372,8 @@ function syncBrushWidgets() {
     primaryGroup.classList.remove("hidden");
     secondaryGroup.classList.remove("hidden");
     parkGroup.classList.add("hidden");
-    shortcuts.classList.add("hidden");
-    flowLabel.textContent = "Crosswalk Pedestrian Flow (Side):";
+    shortcuts.classList.remove("hidden");
+    flowLabel.textContent = "Crosswalk Pedestrian Flows (Set[Side]):";
     vehFlowLabel.textContent = "Crosswalk Vehicular Flows (Set[Side]):";
   } else if (state.brushType === "FOOTBRIDGE") {
     primaryGroup.classList.remove("hidden");
@@ -1388,8 +1398,8 @@ function syncBrushWidgets() {
     let isActive = false;
     if (state.brushType === "ROAD") isActive = state.brushRoadFlows.has(side);
     else if (state.brushType === "PAVEMENT") isActive = state.brushPavementFlows.has(side);
+    else if (state.brushType === "CROSSWALK") isActive = state.brushCwPedFlows.has(side);
     else if (state.brushType === "FOOTBRIDGE") isActive = state.brushFbPedFlows.has(side);
-    else isActive = state.brushSingleFlow === side;
     btn.classList.toggle("active", isActive);
   });
 
@@ -1433,15 +1443,18 @@ function initRightInspector() {
         delete cell.index;
         delete cell.capacity;
       } else if (newType === "CROSSWALK") {
-        cell.pedestrian_flow = cell.pedestrian_flow || "X_POSITIVE";
+        const existingPed = normalizeFlowArray(
+          cell.pedestrian_flows !== undefined ? cell.pedestrian_flows : cell.pedestrian_flow
+        );
+        cell.pedestrian_flows = existingPed.length ? existingPed : ["X_POSITIVE", "X_NEGATIVE"];
         cell.vehicular_flows = Array.isArray(cell.vehicular_flows)
           ? cell.vehicular_flows
           : cell.vehicular_flow
           ? [cell.vehicular_flow]
           : ["Z_NEGATIVE"];
         cell.vtl = cell.vtl || null;
+        delete cell.pedestrian_flow;
         delete cell.vehicular_flow;
-        delete cell.pedestrian_flows;
         delete cell.has_footbridge_edge;
         delete cell.flow;
         delete cell.ptl;
@@ -1620,15 +1633,23 @@ function initRightInspector() {
   document.getElementById("insp-ptl-direction").addEventListener("change", updatePTLFromInspector);
 
   // Crosswalk flows & VTL
-  document.getElementById("insp-cw-ped-flow").addEventListener("change", (e) => {
-    pushHistory();
-    for (const key of state.selectedCoords) {
-      const cell = state.cells[key];
-      if (cell && cell.cell_type === "CROSSWALK") cell.pedestrian_flow = e.target.value;
-    }
-    syncInspector();
-    saveToLocalStorage();
-    render();
+  document.querySelectorAll("#insp-cw-ped-flows input[type='checkbox']").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      pushHistory();
+      const checkedSides = Array.from(
+        document.querySelectorAll("#insp-cw-ped-flows input[type='checkbox']:checked")
+      ).map((el) => el.value);
+      for (const key of state.selectedCoords) {
+        const cell = state.cells[key];
+        if (cell && cell.cell_type === "CROSSWALK") {
+          cell.pedestrian_flows = [...checkedSides];
+          delete cell.pedestrian_flow;
+        }
+      }
+      syncInspector();
+      saveToLocalStorage();
+      render();
+    });
   });
 
   document.querySelectorAll("#insp-cw-veh-flows input[type='checkbox']").forEach((chk) => {
@@ -1824,7 +1845,13 @@ function syncInspector() {
       document.getElementById("insp-ptl-direction").value = cell.ptl.direction || "X_POSITIVE";
     }
   } else if (cell.cell_type === "CROSSWALK") {
-    document.getElementById("insp-cw-ped-flow").value = cell.pedestrian_flow || "X_POSITIVE";
+    const pFlows = normalizeFlowArray(
+      cell.pedestrian_flows !== undefined ? cell.pedestrian_flows : cell.pedestrian_flow
+    );
+    const pfSet = new Set(pFlows);
+    document.querySelectorAll("#insp-cw-ped-flows input[type='checkbox']").forEach((chk) => {
+      chk.checked = pfSet.has(chk.value);
+    });
     const vFlows = normalizeFlowArray(
       cell.vehicular_flows !== undefined ? cell.vehicular_flows : cell.vehicular_flow
     );
@@ -2275,7 +2302,10 @@ function formatCellForExport(cell) {
           }
         : null;
   } else if (cell.cell_type === "CROSSWALK") {
-    out.pedestrian_flow = cell.pedestrian_flow || "X_POSITIVE";
+    const pFlows = normalizeFlowArray(
+      cell.pedestrian_flows !== undefined ? cell.pedestrian_flows : cell.pedestrian_flow
+    );
+    out.pedestrian_flows = Array.from(new Set(pFlows));
     const vFlows = normalizeFlowArray(
       cell.vehicular_flows !== undefined ? cell.vehicular_flows : cell.vehicular_flow
     );
@@ -2387,7 +2417,8 @@ function importCityData(data, recordHistory = true) {
               }
             : null;
       } else if (cell.cell_type === "CROSSWALK") {
-        cell.pedestrian_flow = raw.pedestrian_flow || "X_POSITIVE";
+        const rawPF = raw.pedestrian_flows !== undefined ? raw.pedestrian_flows : raw.pedestrian_flow;
+        cell.pedestrian_flows = normalizeFlowArray(rawPF);
         const rawVF = raw.vehicular_flows !== undefined ? raw.vehicular_flows : raw.vehicular_flow;
         cell.vehicular_flows = normalizeFlowArray(rawVF);
         cell.vtl =

@@ -253,21 +253,21 @@ class Park(PRCityCell):
 class Crosswalk(PRCityCell):
     """Pedestrian crossing cell shared by pedestrians and vehicles.
 
-    Supports a single pedestrian crossing direction, one or more vehicular flow
+    Supports multiple pedestrian crossing directions, one or more vehicular flow
     directions (for intersections), and an optional ``VTL`` specification.
     """
 
-    __pedestrian_flow: Side
+    __pedestrian_flows: Set[Side]
     __vehicular_flows: Set[Side]
     __pedestrian: Optional[Pedestrian]
     __vehicle: Optional[Vehicle]
-    __vtl_spec: Optional[VTL]
+    __vtl_spec: Optional[TrafficLightSpec]
 
     def __init__(
         self,
         coordinate: Coordinate,
         borders: Set[Side],
-        pedestrian_flow: Side,
+        pedestrian_flows: Set[Side],
         vehicular_flows: Set[Side],
         pedestrian: Optional[Pedestrian] = None,
         vehicle: Optional[Vehicle] = None,
@@ -278,7 +278,7 @@ class Crosswalk(PRCityCell):
         Args:
             coordinate (Coordinate): Logical ``(x, z)`` position on the grid.
             borders (Set[Side]): Set of bordered sides of the crosswalk.
-            pedestrian_flow (Side): Allowed pedestrian crossing direction.
+            pedestrian_flows (Set[Side]): Allowed pedestrian crossing direction(s).
             vehicular_flows (Set[Side]): Allowed vehicular travel direction(s).
             pedestrian (Optional[Pedestrian], optional): Initially occupying pedestrian.
             vehicle (Optional[Vehicle], optional): Initially occupying vehicle.
@@ -286,16 +286,16 @@ class Crosswalk(PRCityCell):
                 traffic light blueprint for this crosswalk.
         """
         super().__init__(coordinate, borders, CellType.CROSSWALK)
-        self.__pedestrian_flow = pedestrian_flow
+        self.__pedestrian_flows = set(pedestrian_flows)
         self.__vehicular_flows = set(vehicular_flows)
         self.__pedestrian = pedestrian
         self.__vehicle = vehicle
         self.__vtl_spec = vtl_spec
 
     @property
-    def pedestrian_flow(self) -> Side:
-        """Side: Allowed pedestrian crossing direction."""
-        return self.__pedestrian_flow
+    def pedestrian_flows(self) -> Set[Side]:
+        """Set[Side]: Allowed pedestrian crossing directions."""
+        return self.__pedestrian_flows
 
     @property
     def vehicular_flows(self) -> Set[Side]:
@@ -303,7 +303,7 @@ class Crosswalk(PRCityCell):
         return self.__vehicular_flows
 
     @property
-    def vtl_spec(self) -> Optional[VTL]:
+    def vtl_spec(self) -> Optional[TrafficLightSpec]:
         """Optional[TrafficLightSpec]: VTL specification attached to this cell, if any."""
         return self.__vtl_spec
 

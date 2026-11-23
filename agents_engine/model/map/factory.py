@@ -243,18 +243,16 @@ class PRCityFactory:
             )
 
         if cell_type == CellType.CROSSWALK:
-            ped_flow_str = cell_data.get("pedestrian_flow") or "X_POSITIVE"
-            pedestrian_flow = cls._parse_side(ped_flow_str)
+            raw_ped_flows = cell_data.get("pedestrian_flows", cell_data.get("pedestrian_flow", []))
+            pedestrian_flows: Set[Side] = cls._parse_flow_set(raw_ped_flows)
 
             raw_veh_flows = cell_data.get("vehicular_flows", cell_data.get("vehicular_flow", []))
-            if isinstance(raw_veh_flows, str):
-                raw_veh_flows = [raw_veh_flows]
-            vehicular_flows: Set[Side] = {cls._parse_side(f) for f in raw_veh_flows if f}
+            vehicular_flows: Set[Side] = cls._parse_flow_set(raw_veh_flows)
 
             return Crosswalk(
                 coordinate=coordinate,
                 borders=borders,
-                pedestrian_flow=pedestrian_flow,
+                pedestrian_flows=pedestrian_flows,
                 vehicular_flows=vehicular_flows,
                 vtl_spec=cls._parse_light_spec(cell_data.get("vtl"), default_dir="Z_POSITIVE"),
             )
