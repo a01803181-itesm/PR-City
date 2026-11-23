@@ -55,6 +55,7 @@ class Vehicle(CellAgent):
         self.current_light = None
         self.wait = False
         self.route: list[Cell] = self.calcularRuta() 
+        print(f"Vehículo {self.unique_id}: Inicio {self.pos} → Destino {self.destination.coordinate}") #esto es para la entrega para ver de donde sale a donde tienen que llegar 
 
 
     @property
@@ -68,6 +69,7 @@ class Vehicle(CellAgent):
 
     def mandarETA (self) -> None:
         """checa si hay semaforo en las celdas de adelante o en las vecinas y manda el eta"""
+        from agents.traffic_light import VTL
         self.current_light = None
 
         for pasos, cell in enumerate(self.route[:LIGHT_RANGE], start=1):
