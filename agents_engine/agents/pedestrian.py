@@ -80,7 +80,7 @@ class Pedestrian(CellAgent):
 
         return []
 
-    def _neighbors(self,cell: Cell) ->list[Cell]: 
+    def _neighbors(self,cell: Cell) -> list[Cell]: 
         from model.map.cells import Side, Road
         result= []
 
@@ -110,10 +110,36 @@ class Pedestrian(CellAgent):
 
         return result
 
-    def avanzar(self)->None:
-        """checa si ya llego a su destino checa si se tiene que parar por si hay otro vehiculo ocupando la celda y sigue avanzando segun su ruta """
-        ...
-                
+    def avanzar(self) -> None:
+        if self.arrived:
+            return
+
+        if not self.route:
+            self.arrived = True
+            return 
+
+        self.mandarETA()
+        self.frenar()
+
+        if self.wait: 
+            return
+
+        next_step = self.route[0]
+
+        if next_step is not self.destination:
+            if any(isinstance(a, Vehicle) for a in next_step.agents
+                   # or hay 10 o mas pedestrians y ninguno esta de espaldas
+                   ):
+                return
+
+        self.cell = next_step
+        self.pos = next_step.coordinate 
+        self.route.pop(0)
+
+        if not self.route:
+            self.arrived =True
+            self.destination.add(self)
+        
     def frenar (self):
-            """este es para frenar si el semaforo esta enfrente o a lado y no esta en verde """
-            ...
+        """este es para frenar si el semaforo esta enfrente o a lado y no esta en verde """
+        ...

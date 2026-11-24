@@ -346,18 +346,20 @@ class Pavement(PRCityCell):
     """Sidewalk cell traversed by pedestrians, optionally hosting a ``PTL`` spec or footbridge edge."""
 
     __flow: Set[Side]
-    __pedestrian: Optional[Pedestrian]
+    __pedestrians: Set[Pedestrian]
     __ptl_spec: Optional[TrafficLightSpec]
     __has_footbridge_edge: bool
+    __capacity: int
 
     def __init__(
         self,
         coordinate: Coordinate,
         borders: Set[Side],
         flow: Set[Side],
-        pedestrian: Optional[Pedestrian] = None,
+        pedestrians: Set[Pedestrian] = {},
         ptl_spec: Optional[TrafficLightSpec] = None,
         has_footbridge_edge: bool = False,
+        capacity: int = 10
     ) -> None:
         """Initialises a Pavement cell.
 
@@ -373,7 +375,7 @@ class Pavement(PRCityCell):
         """
         super().__init__(coordinate, borders, CellType.PAVEMENT)
         self.__flow = set(flow)
-        self.__pedestrian = pedestrian
+        self.__pedestrians = pedestrians
         self.__ptl_spec = ptl_spec
         self.__has_footbridge_edge = bool(has_footbridge_edge)
 
@@ -392,30 +394,30 @@ class Pavement(PRCityCell):
         """bool: Whether this pavement cell hosts a footbridge entry/exit edge."""
         return self.__has_footbridge_edge
 
-    def peek(self) -> Optional[Pedestrian]:
+    def peek(self) -> Set[Pedestrian]:
         """Returns the pedestrian currently occupying this pavement cell.
 
         Returns:
             Optional[Pedestrian]: Current pedestrian occupant, or ``None``.
         """
-        return self.__pedestrian
+        return self.__pedestrians
 
-    def add(self, pedestrian: Pedestrian) -> None:
+    def add(self, newPedestrian: Pedestrian) -> None:
         """Places a pedestrian onto this pavement cell.
 
         Args:
             pedestrian (Pedestrian): Pedestrian entering the cell.
         """
-        self.__pedestrian = pedestrian
+        self.__pedestrians.add(newPedestrian)
 
-    def remove(self) -> Optional[Pedestrian]:
+    def remove(self, pedestrian: Pedestrian) -> Set[Pedestrian]:
         """Removes and returns the pedestrian currently occupying this cell.
 
         Returns:
             Optional[Pedestrian]: The removed pedestrian, or ``None`` if empty.
         """
-        p: Optional[Pedestrian] = self.__pedestrian
-        self.__pedestrian = None
+        p: Set[Pedestrian] = self.__pedestrians.remove(pedestrian.unique_id)
+        # self.__pedestrians.remove(pedestrian)
         return p
 
 
