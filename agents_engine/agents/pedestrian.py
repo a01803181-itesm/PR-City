@@ -10,44 +10,115 @@ if TYPE_CHECKING:
     from model.model import PRCityModel
     from model.map.cells import Side, Park
 
-DRIVABLE = ("PAVEMENT", "CROSSWALK", "FOOTBRIDGE")
+WALKABLE = ("PAVEMENT", "CROSSWALK", "FOOTBRIDGE")
 
-LIGHT_RANGE = 5 #Deteccion de semaforo
+LIGHT_RANGE = 5  # Route cells ahead that are scanned for a pedestrian light
+
 
 class Pedestrian(CellAgent):
-    """Mobile pedestrian agent that traverses pavement and crosswalk cells in PR-City.
-    
+    """Mobile pedestrian agent that follows a BFS route over walkable cells in PR-City.
+
+    Every tick the pedestrian applies its rules in priority order:
+
+    1. Stand still if the next cell is guarded by a pedestrian light that is not
+       green, if the next cell already holds its maximum number of pedestrians,
+       or if the destination has already been reached.
+    2. (Not used: the pedestrian follows a route, so it never turns at random.)
+    3. Otherwise, walk one step along the route.
+
     Attributes:
-        direction: It indicates where the pedestrian is heading at.
+        direction (Side): Current heading of the pedestrian on the XZ grid.
+        pos (Coordinate): Current logical grid coordinate of the pedestrian.
+        cell (Cell): Discrete grid cell currently occupied by the pedestrian.
+        route (list[Cell]): Remaining cells to walk through, next step first.
+        arrived (bool): Whether the pedestrian has reached its destination.
+        wait (bool): Whether the pedestrian is standing still this tick.
+        current_light (PTL | None): Pedestrian traffic light being watched, if any.
     """
 
     direction: Side
-    destination: Park
+    __destination: Park
 
     def __init__(
-            self,
-            model: PRCityModel,
-            cell: Cell,
-            direction: Side,
-            destination: Park
-        ) -> None:
-            
-            super().__init__(model)
-            self.pos = cell.coordinate
-            self.cell = cell
-            self.direction = direction
-            self.destination = destination
-            self.arrived = False
-            self.current_light = None
-            self.wait = False
-            self.route: list[Cell] = self.calcularRuta()
-    
+        self,
+        model: PRCityModel,
+        cell: Cell,
+        direction: Side,
+        destination: Park,
+    ) -> None:
+        """Initialises a Pedestrian agent and computes its route.
+
+        Args:
+            model (PRCityModel): The Mesa model instance managing this agent.
+            cell (Cell): Initial grid cell where the pedestrian spawns.
+            direction (Side): Initial facing direction of the pedestrian.
+            destination (Park): Park the pedestrian is walking to.
+        """
+        super().__init__(model)
+        self.pos = cell.coordinate
+        self.cell = cell
+        self.direction = direction
+        self.__destination = destination
+        self.current_light = None
+        self.wait = False
+        self.route: list[Cell] = self.calcularRuta()
+        self.arrived = not self.route
+
     @property
     def destination(self) -> Park:
-        return self.destination
+        """Park: Destination the pedestrian is walking to."""
+        return self.__destination
+
+    def step(self) -> None:
+        """Applies the pedestrian rules in priority order (rule 1, then rule 3)."""
+        if self.arrived:
+            self.stand()
+            return
+
+        self.turn(self._side_between(self.cell, self.route[0]))
+        self.mandarETA()
+
+        if self._light_blocks() or self._crowd_blocks():
+            self.stand()
+        else:
+            self.walk()
+
+    def turn(self, side: Side) -> None:
+        """Turns the pedestrian to face the given side.
+
+        Args:
+            side (Side): New heading of the pedestrian.
+        """
+        self.direction = side
+
+    def walk(self) -> None:
+        """Moves the pedestrian one cell along its route.
+
+        If the next cell already holds its maximum number of pedestrians, the
+        pedestrian stands still instead.
+        """
+        if self._crowd_blocks():
+            self.stand()
+            return
+
+        self.wait = False
+
+        next_step = self.route[0]
+        self.cell = next_step
+        self.pos = next_step.coordinate
+        self.route.pop(0)
+
+        if not self.route:
+            self.arrived = True
+            self.destination.add(self)
+
+    def stand(self) -> None:
+        """Keeps the pedestrian still in its current cell for this tick."""
+        self.wait = True
 
     def mandarETA(self) -> None:
-        from agents.traffic_light import VTL
+        """Looks ahead for a pedestrian light and sends it this pedestrian's ETA."""
+        from agents.traffic_light import PTL
         self.current_light = None
 
         for pasos, cell in enumerate(self.route[:LIGHT_RANGE], start=1):
@@ -55,13 +126,43 @@ class Pedestrian(CellAgent):
 
             for celda in celdas:
                 for agent in celda.agents:
-                    if isinstance(agent, VTL):
+                    if isinstance(agent, PTL):
                         agent.receiveETA(pasos)
                         self.current_light = agent
                         return
 
+    def _light_blocks(self) -> bool:
+        """Rule 1a: checks if a light that is not green guards the next step.
+
+        Returns:
+            bool: True if the pedestrian must wait for the light.
+        """
+        light = self.current_light
+        if light is None:
+            return False
+
+        next_step = self.route[0]
+        guards_next_step = light.cell is next_step or light.cell in next_step.neighborhood
+        return light.light.name != "GREEN" and guards_next_step
+
+    def _crowd_blocks(self) -> bool:
+        """Rule 1b: checks if the next cell already holds its maximum of pedestrians.
+
+        Cells without a pedestrian limit (such as a Park) never block.
+
+        Returns:
+            bool: True if the pedestrian must wait because the next cell is full.
+        """
+        return getattr(self.route[0], "is_crowded", False)
+
     def calcularRuta(self) -> list[Cell]:
-        start = self.cell 
+        """Computes the shortest route to the destination using BFS.
+
+        Returns:
+            list[Cell]: Cells to walk through (excluding the current one),
+                or an empty list if already there or no route exists.
+        """
+        start = self.cell
         end = self.destination
 
         visited = {start}
@@ -70,7 +171,7 @@ class Pedestrian(CellAgent):
         while queue:
             current, path = queue.popleft()
 
-            if current == end: 
+            if current == end:
                 return path
 
             for neighbor in self._neighbors(current):
@@ -80,66 +181,56 @@ class Pedestrian(CellAgent):
 
         return []
 
-    def _neighbors(self,cell: Cell) -> list[Cell]: 
-        from model.map.cells import Side, Road
-        result= []
+    def _neighbors(self, cell: Cell) -> list[Cell]:
+        """Returns the cells a pedestrian can step to from the given cell.
 
-        direcciones = {
-        (1, 0): Side.X_POSITIVE,  # Derecha
-        (-1, 0): Side.X_NEGATIVE, # Izquierda
-        (0, 1): Side.Z_POSITIVE,  # Arriba
-        (0, -1): Side.Z_NEGATIVE, # Abajo
-        }
+        Only orthogonal neighbors that are walkable (or the destination) and
+        that the cell's pedestrian flow allows are returned. Cells without a
+        ``pedestrian_flows`` attribute (such as a Park) allow every direction.
+
+        Args:
+            cell (Cell): Cell the pedestrian would leave.
+
+        Returns:
+            list[Cell]: Reachable neighboring cells.
+        """
+        flows = getattr(cell, "pedestrian_flows", None)
+        result = []
 
         for neighbor in cell.neighborhood:
-            transitable = neighbor.cell_type.name in DRIVABLE or neighbor is self.destination
-            
-            if transitable:
-                ladox = neighbor.coordinate[0] - cell.coordinate[0]
-                ladoz = neighbor.coordinate[1] - cell.coordinate[1]
+            walkable = neighbor.cell_type.name in WALKABLE or neighbor is self.destination
+            if not walkable:
+                continue
 
-                steps = direcciones.get((ladox, ladoz))
+            side = self._side_between(cell, neighbor)
+            if side is None:  # Diagonal neighbor
+                continue
 
-                if steps is None:
-                    continue
+            if flows is not None and side not in flows:
+                continue
 
-                if isinstance(cell, Road) and steps not in cell.flow:
-                    continue
-
-                result.append(neighbor)
+            result.append(neighbor)
 
         return result
 
-    def avanzar(self) -> None:
-        if self.arrived:
-            return
+    def _side_between(self, origin: Cell, target: Cell) -> Side | None:
+        """Gives the side of ``origin`` where an adjacent ``target`` cell lies.
 
-        if not self.route:
-            self.arrived = True
-            return 
+        Args:
+            origin (Cell): Cell the movement starts from.
+            target (Cell): Adjacent cell the movement ends at.
 
-        self.mandarETA()
-        self.frenar()
+        Returns:
+            Side | None: The side, or None if the cells are not orthogonal neighbors.
+        """
+        from model.map.cells import Side
 
-        if self.wait: 
-            return
-
-        next_step = self.route[0]
-
-        if next_step is not self.destination:
-            if any(isinstance(a, Vehicle) for a in next_step.agents
-                   # or hay 10 o mas pedestrians y ninguno esta de espaldas
-                   ):
-                return
-
-        self.cell = next_step
-        self.pos = next_step.coordinate 
-        self.route.pop(0)
-
-        if not self.route:
-            self.arrived =True
-            self.destination.add(self)
-        
-    def frenar (self):
-        """este es para frenar si el semaforo esta enfrente o a lado y no esta en verde """
-        ...
+        sides = {
+            (1, 0): Side.X_POSITIVE,
+            (-1, 0): Side.X_NEGATIVE,
+            (0, 1): Side.Z_POSITIVE,
+            (0, -1): Side.Z_NEGATIVE,
+        }
+        dx = target.coordinate[0] - origin.coordinate[0]
+        dz = target.coordinate[1] - origin.coordinate[1]
+        return sides.get((dx, dz))
