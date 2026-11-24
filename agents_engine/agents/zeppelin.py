@@ -4,11 +4,12 @@ from typing import TYPE_CHECKING, List, Set
 
 from mesa.discrete_space import FixedAgent, Cell
 
-from model.map.cells import CellType
 from utils.logger import logger
 
 if TYPE_CHECKING:
     from model.model import PRCityModel
+
+DRIVABLE = ("ROAD", "CROSSWALK", "FOOTBRIDGE")
 
 class Zeppelin(FixedAgent):
     def __init__(self, model: PRCityModel) -> None:
@@ -23,10 +24,10 @@ class Zeppelin(FixedAgent):
         while queue:
             current, path = queue.popleft()
 
-            if current == destination: 
+            if current == destination:
                 return path
 
-            for neighbour in self._neighbours(current):
+            for neighbour in self._neighbours(current, destination):
                 if neighbour in visited:
                     continue
 
@@ -35,11 +36,12 @@ class Zeppelin(FixedAgent):
 
         return []
 
-    def _neighbours(self, cell: Cell) ->list[Cell]: 
+    @staticmethod
+    def _neighbours(cell: Cell, destination: Cell) -> List[Cell]: 
             """Ya checa en que direccion debe de ir y checa si las celdas son para que pueda manejar en """
             from model.map.cells import Side, Road
-            result= []
-    
+            result = []
+
             directions = {
                 (1, 0): Side.X_POSITIVE,
                 (-1, 0): Side.X_NEGATIVE,
@@ -48,9 +50,9 @@ class Zeppelin(FixedAgent):
             }
     
             for neighbour in cell.neighborhood:
-                calle = neighbour.cell_type.name in (CellType.ROAD, CellType.CROSSWALK or CellType.FOOTBRIDGE) or neighbour is self.destination
+                drivable = neighbour.cell_type.name in DRIVABLE or neighbour is destination
                 
-                if not calle:
+                if not drivable:
                     continue
     
                 ladox = neighbour.coordinate[0] - cell.coordinate[0]
@@ -65,5 +67,5 @@ class Zeppelin(FixedAgent):
                     continue
     
                 result.append(neighbour)
-    
+
             return result

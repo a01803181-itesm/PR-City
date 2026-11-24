@@ -1,16 +1,15 @@
 """Vehicle agent definition for the PR-City Mesa multi-agent simulation."""
 
 from __future__ import annotations
-from typing import TYPE_CHECKING
-from collections import deque
+from typing import TYPE_CHECKING, List
 
 from mesa.discrete_space import CellAgent, Cell
+
+from agents.zeppelin import Zeppelin
 
 if TYPE_CHECKING:
     from model.model import PRCityModel
     from model.map.cells import Side, Park
-
-DRIVABLE = ("ROAD", "CROSSWALK", "FOOTBRIDGE")
 
 LIGHT_RANGE = 5 #Deteccion de semaforo
 
@@ -54,7 +53,7 @@ class Vehicle(CellAgent):
         self.arrived = False
         self.current_light = None
         self.wait = False
-        self.route: list[Cell] = self.calcularRuta()
+        self.route: list[Cell] = self.ask_for_directions()
 
     @property
     def capacity(self) -> int:
@@ -64,6 +63,10 @@ class Vehicle(CellAgent):
     @property
     def destination(self) -> Park:
         return self.__destination
+
+    def ask_for_directions(self) -> List[Cell]:
+        zeppelin: Zeppelin = self.model.agents.select(lambda a: isinstance(a, Zeppelin))[0]
+        return zeppelin.calculate_path(self.cell, self.destination)
 
     def mandarETA (self) -> None:
         """checa si hay semaforo en las celdas de adelante o en las vecinas y manda el eta"""
@@ -79,63 +82,6 @@ class Vehicle(CellAgent):
                             agent.receiveETA(pasos)
                             self.current_light = agent
                             return
-
-    def calcularRuta(self) -> list[Cell]:
-        """Calcular la ruta a partir de sus vecinos, usa un BFS"""
-        start = self.cell 
-        end = self.destination
-
-        visited = {start}
-        queue = deque([(start, [])])
-
-        while queue:
-            current, path = queue.popleft()
-
-            if current == end: 
-                return path
-
-            for neighbor in self._neighbors(current):
-                if neighbor in visited:
-                    continue
-
-                visited.add(neighbor)
-                queue.append((neighbor, path + [neighbor]))
-
-        return []
-
-#ya tiene direccion  
-    def _neighbors(self,cell: Cell) ->list[Cell]: 
-        """Ya checa en que direccion debe de ir y checa si las celdas son para que pueda manejar en """
-        from model.map.cells import Side, Road
-        result= []
-
-        direcciones = {
-        (1, 0): Side.X_POSITIVE,
-        (-1, 0): Side.X_NEGATIVE,
-        (0, 1): Side.Z_POSITIVE,
-        (0, -1): Side.Z_NEGATIVE,
-        }
-
-        for neighbor in cell.neighborhood:
-            calle = neighbor.cell_type.name in DRIVABLE or neighbor is self.destination
-            
-            if not calle:
-                continue
-
-            ladox = neighbor.coordinate[0] - cell.coordinate[0]
-            ladoz = neighbor.coordinate[1] - cell.coordinate[1]
-
-            steps = direcciones.get((ladox, ladoz))
-
-            if steps is None:
-                continue
-
-            if isinstance(cell, Road) and steps not in cell.flow:
-                continue
-
-            result.append(neighbor)
-
-        return result
 
     def avanzar(self)->None:
         """checa si ya llego a su destino checa si se tiene que parar por si hay otro vehiculo ocupando la celda y sigue avanzando segun su ruta """
@@ -159,7 +105,7 @@ class Vehicle(CellAgent):
             if any(isinstance(a, Vehicle) for a in next_step.agents):
                 return
 
-        self.cell =next_step
+        self.cell = next_step
         self.pos = next_step.coordinate 
         self.route.pop(0)
 
@@ -168,19 +114,16 @@ class Vehicle(CellAgent):
             self.destination.add(self)
                 
     def frenar (self):
-            """este es para frenar si el semaforo esta enfrente o a lado y no esta en verde """
-            light =  self.current_light
+        """este es para frenar si el semaforo esta enfrente o a lado y no esta en verde """
+        light =  self.current_light
 
-            self.wait = False
+        self.wait = False
 
-            if light is None or not self.route:
-                return
+        if light is None or not self.route:
+            return
 
-            next_step = self.route[0]
+        next_step = self.route[0]
 
-            if light.light.name != "GREEN":
-                if light.cell is next_step or light.cell in next_step.neighborhood:
-                    self.wait = True
-
-
-     
+        if light.light.name != "GREEN":
+            if light.cell is next_step or light.cell in next_step.neighborhood:
+                self.wait = True
