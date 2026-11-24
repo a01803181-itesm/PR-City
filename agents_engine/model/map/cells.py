@@ -250,18 +250,148 @@ class Park(PRCityCell):
         return vehicle
 
 
+class Pavement(PRCityCell):
+    """Sidewalk cell traversed by pedestrians, optionally hosting a ``PTL`` spec or footbridge edge.
+
+    Holds at most ``max_pedestrians`` pedestrians at once. Occupants are tracked by
+    Mesa (``self.agents``), so ``pedestrians`` and ``peek`` always match what is
+    really standing on the cell.
+    """
+
+    __flow: Set[Side]
+    __ptl_spec: Optional[TrafficLightSpec]
+    __has_footbridge_edge: bool
+    __max_pedestrians: int
+
+    def __init__(
+        self,
+        coordinate: Coordinate,
+        borders: Set[Side],
+        flow: Set[Side],
+        pedestrians: Optional[Set[Pedestrian]] = None,
+        ptl_spec: Optional[TrafficLightSpec] = None,
+        has_footbridge_edge: bool = False,
+        max_pedestrians: int = 10,
+    ) -> None:
+        """Initialises a Pavement cell.
+
+        Args:
+            coordinate (Coordinate): Logical ``(x, z)`` position on the grid.
+            borders (Set[Side]): Set of bordered sides representing curbs or walls.
+            flow (Set[Side]): Allowed pedestrian walking flow direction(s).
+            pedestrians (Optional[Set[Pedestrian]], optional): Pedestrians initially
+                placed on the cell.
+            ptl_spec (Optional[TrafficLightSpec], optional): Optional pedestrian
+                traffic light blueprint for this pavement cell.
+            has_footbridge_edge (bool, optional): Whether a footbridge entry/exit edge
+                is located on this pavement cell. Defaults to ``False``.
+            max_pedestrians (int, optional): Maximum number of pedestrians the cell
+                can hold at once. Defaults to ``10``.
+        """
+        super().__init__(coordinate, borders, CellType.PAVEMENT)
+        self.__flow = set(flow)
+        self.__ptl_spec = ptl_spec
+        self.__has_footbridge_edge = bool(has_footbridge_edge)
+        self.__max_pedestrians = max_pedestrians
+
+        for pedestrian in pedestrians or ():
+            self.add(pedestrian)
+
+    @property
+    def flow(self) -> Set[Side]:
+        """Set[Side]: Allowed pedestrian flow directions on this pavement cell."""
+        return self.__flow
+
+    @property
+    def pedestrian_flows(self) -> Set[Side]:
+        """Set[Side]: Same as ``flow``; shared name with Crosswalk and Footbridge."""
+        return self.__flow
+
+    @property
+    def ptl_spec(self) -> Optional[TrafficLightSpec]:
+        """Optional[TrafficLightSpec]: PTL specification attached to this cell, if any."""
+        return self.__ptl_spec
+
+    @property
+    def has_footbridge_edge(self) -> bool:
+        """bool: Whether this pavement cell hosts a footbridge entry/exit edge."""
+        return self.__has_footbridge_edge
+
+    @property
+    def max_pedestrians(self) -> int:
+        """int: Maximum number of pedestrians this cell can hold at once."""
+        return self.__max_pedestrians
+
+    @property
+    def pedestrians(self) -> Set[Pedestrian]:
+        """Set[Pedestrian]: Pedestrians currently standing on this cell."""
+        return {a for a in self.agents if isinstance(a, Pedestrian)}
+
+    @property
+    def is_crowded(self) -> bool:
+        """bool: Whether the cell already holds ``max_pedestrians`` pedestrians."""
+        return len(self.pedestrians) >= self.__max_pedestrians
+
+    def add_agent(self, agent: CellAgent) -> None:
+        """Mesa hook that runs whenever an agent enters this cell; enforces the pedestrian limit.
+
+        Args:
+            agent (CellAgent): Agent entering the cell.
+
+        Raises:
+            ValueError: If ``agent`` is a pedestrian and the cell already holds
+                ``max_pedestrians`` pedestrians. The agent then stays where it was.
+        """
+        if isinstance(agent, Pedestrian) and self.is_crowded:
+            raise ValueError(f"Pavement {self.coordinate} already holds {self.__max_pedestrians} pedestrians")
+        super().add_agent(agent)
+
+    def peek(self) -> Set[Pedestrian]:
+        """Returns the pedestrians currently occupying this pavement cell.
+
+        Returns:
+            Set[Pedestrian]: Current pedestrian occupants (empty if none).
+        """
+        return self.pedestrians
+
+    def add(self, newPedestrian: Pedestrian) -> None:
+        """Places a pedestrian onto this pavement cell.
+
+        Args:
+            newPedestrian (Pedestrian): Pedestrian entering the cell.
+
+        Raises:
+            ValueError: If the cell is already crowded (raised by ``add_agent``).
+        """
+        newPedestrian.cell = self
+
+    def remove(self, pedestrian: Pedestrian) -> Pedestrian:
+        """Takes the given pedestrian off this cell and returns it.
+
+        Args:
+            pedestrian (Pedestrian): Pedestrian leaving the cell.
+
+        Returns:
+            Pedestrian: The removed pedestrian.
+        """
+        if pedestrian.cell is self:
+            pedestrian.cell = None
+        return pedestrian
+
+
 class Crosswalk(PRCityCell):
     """Pedestrian crossing cell shared by pedestrians and vehicles.
 
-    Supports multiple pedestrian crossing directions, one or more vehicular flow
-    directions (for intersections), and an optional ``VTL`` specification.
+    Holds at most ``max_pedestrians`` pedestrians at once and also lets vehicles
+    drive through. Supports multiple pedestrian crossing directions, one or more
+    vehicular flow directions (for intersections), and an optional ``VTL``
+    specification. Occupants are tracked by Mesa (``self.agents``).
     """
 
     __pedestrian_flows: Set[Side]
     __vehicular_flows: Set[Side]
-    __pedestrian: Optional[Pedestrian]
-    __vehicle: Optional[Vehicle]
     __vtl_spec: Optional[TrafficLightSpec]
+    __max_pedestrians: int
 
     def __init__(
         self,
@@ -269,9 +399,10 @@ class Crosswalk(PRCityCell):
         borders: Set[Side],
         pedestrian_flows: Set[Side],
         vehicular_flows: Set[Side],
-        pedestrian: Optional[Pedestrian] = None,
+        pedestrians: Optional[Set[Pedestrian]] = None,
         vehicle: Optional[Vehicle] = None,
         vtl_spec: Optional[TrafficLightSpec] = None,
+        max_pedestrians: int = 10,
     ) -> None:
         """Initialises a Crosswalk cell.
 
@@ -280,17 +411,24 @@ class Crosswalk(PRCityCell):
             borders (Set[Side]): Set of bordered sides of the crosswalk.
             pedestrian_flows (Set[Side]): Allowed pedestrian crossing direction(s).
             vehicular_flows (Set[Side]): Allowed vehicular travel direction(s).
-            pedestrian (Optional[Pedestrian], optional): Initially occupying pedestrian.
-            vehicle (Optional[Vehicle], optional): Initially occupying vehicle.
+            pedestrians (Optional[Set[Pedestrian]], optional): Pedestrians initially
+                placed on the cell.
+            vehicle (Optional[Vehicle], optional): Vehicle initially placed on the cell.
             vtl_spec (Optional[TrafficLightSpec], optional): Optional vehicular
                 traffic light blueprint for this crosswalk.
+            max_pedestrians (int, optional): Maximum number of pedestrians the cell
+                can hold at once. Defaults to ``10``.
         """
         super().__init__(coordinate, borders, CellType.CROSSWALK)
         self.__pedestrian_flows = set(pedestrian_flows)
         self.__vehicular_flows = set(vehicular_flows)
-        self.__pedestrian = pedestrian
-        self.__vehicle = vehicle
         self.__vtl_spec = vtl_spec
+        self.__max_pedestrians = max_pedestrians
+
+        for pedestrian in pedestrians or ():
+            self.add(pedestrian)
+        if vehicle is not None:
+            self.add(vehicle)
 
     @property
     def pedestrian_flows(self) -> Set[Side]:
@@ -307,27 +445,59 @@ class Crosswalk(PRCityCell):
         """Optional[TrafficLightSpec]: VTL specification attached to this cell, if any."""
         return self.__vtl_spec
 
-    def peek(self) -> Tuple[Optional[Pedestrian], Optional[Vehicle]]:
+    @property
+    def max_pedestrians(self) -> int:
+        """int: Maximum number of pedestrians this cell can hold at once."""
+        return self.__max_pedestrians
+
+    @property
+    def pedestrians(self) -> Set[Pedestrian]:
+        """Set[Pedestrian]: Pedestrians currently crossing on this cell."""
+        return {a for a in self.agents if isinstance(a, Pedestrian)}
+
+    @property
+    def is_crowded(self) -> bool:
+        """bool: Whether the cell already holds ``max_pedestrians`` pedestrians."""
+        return len(self.pedestrians) >= self.__max_pedestrians
+
+    def add_agent(self, agent: CellAgent) -> None:
+        """Mesa hook that runs whenever an agent enters this cell; enforces the pedestrian limit.
+
+        Args:
+            agent (CellAgent): Agent entering the cell.
+
+        Raises:
+            ValueError: If ``agent`` is a pedestrian and the cell already holds
+                ``max_pedestrians`` pedestrians. The agent then stays where it was.
+        """
+        if isinstance(agent, Pedestrian) and self.is_crowded:
+            raise ValueError(f"Crosswalk {self.coordinate} already holds {self.__max_pedestrians} pedestrians")
+        super().add_agent(agent)
+
+    def peek(self) -> Tuple[Set[Pedestrian], Optional[Vehicle]]:
         """Returns the current pedestrian and vehicle occupants of this crosswalk.
 
         Returns:
-            Tuple[Optional[Pedestrian], Optional[Vehicle]]: Pair of ``(pedestrian, vehicle)``.
+            Tuple[Set[Pedestrian], Optional[Vehicle]]: Pair of ``(pedestrians, vehicle)``,
+                where ``vehicle`` is ``None`` if no vehicle is on the cell.
         """
-        return self.__pedestrian, self.__vehicle
+        vehicle = next((a for a in self.agents if isinstance(a, Vehicle)), None)
+        return self.pedestrians, vehicle
 
     def add(self, agent: Pedestrian | Vehicle) -> None:
         """Places a pedestrian or vehicle onto this crosswalk cell.
 
         Args:
             agent (Pedestrian | Vehicle): Agent entering the crosswalk.
+
+        Raises:
+            ValueError: If ``agent`` is a pedestrian and the cell is already crowded
+                (raised by ``add_agent``).
         """
-        if isinstance(agent, Pedestrian):
-            self.__pedestrian = agent
-        if isinstance(agent, Vehicle):
-            self.__vehicle = agent
+        agent.cell = self
 
     def remove(self, agent: Pedestrian | Vehicle) -> Pedestrian | Vehicle:
-        """Clears the specified pedestrian or vehicle from this crosswalk cell.
+        """Takes the given pedestrian or vehicle off this crosswalk cell.
 
         Args:
             agent (Pedestrian | Vehicle): Agent leaving the crosswalk.
@@ -335,113 +505,28 @@ class Crosswalk(PRCityCell):
         Returns:
             Pedestrian | Vehicle: The removed agent instance.
         """
-        if isinstance(agent, Pedestrian):
-            self.__pedestrian = None
-        if isinstance(agent, Vehicle):
-            self.__vehicle = None
+        if agent.cell is self:
+            agent.cell = None
         return agent
-
-#aqui estuvo Alex e Ibi
-class Pavement(PRCityCell):
-    """Sidewalk cell traversed by pedestrians, optionally hosting a ``PTL`` spec or footbridge edge."""
-
-    __flow: Set[Side]
-    __pedestrians: Set[Pedestrian]
-    __ptl_spec: Optional[TrafficLightSpec]
-    __has_footbridge_edge: bool
-    __capacity: int
-
-    def __init__(
-        self,
-        coordinate: Coordinate,
-        borders: Set[Side],
-        flow: Set[Side],
-        pedestrians: Set[Pedestrian] = {},
-        ptl_spec: Optional[TrafficLightSpec] = None,
-        has_footbridge_edge: bool = False,
-        capacity: int = 10
-    ) -> None:
-        """Initialises a Pavement cell.
-
-        Args:
-            coordinate (Coordinate): Logical ``(x, z)`` position on the grid.
-            borders (Set[Side]): Set of bordered sides representing curbs or walls.
-            flow (Set[Side]): Allowed pedestrian walking flow direction(s).
-            pedestrian (Optional[Pedestrian], optional): Initially occupying pedestrian.
-            ptl_spec (Optional[TrafficLightSpec], optional): Optional pedestrian
-                traffic light blueprint for this pavement cell.
-            has_footbridge_edge (bool, optional): Whether a footbridge entry/exit edge
-                is located on this pavement cell. Defaults to ``False``.
-        """
-        super().__init__(coordinate, borders, CellType.PAVEMENT)
-        self.__flow = set(flow)
-        self.__pedestrians = pedestrians
-        self.__ptl_spec = ptl_spec
-        self.__has_footbridge_edge = bool(has_footbridge_edge)
-
-    @property
-    def flow(self) -> Set[Side]:
-        """Set[Side]: Allowed pedestrian flow directions on this pavement cell."""
-        return self.__flow
-
-    @property
-    def ptl_spec(self) -> Optional[TrafficLightSpec]:
-        """Optional[TrafficLightSpec]: PTL specification attached to this cell, if any."""
-        return self.__ptl_spec
-
-    @property
-    def has_footbridge_edge(self) -> bool:
-        """bool: Whether this pavement cell hosts a footbridge entry/exit edge."""
-        return self.__has_footbridge_edge
-
-    def peek(self) -> Set[Pedestrian]:
-        """Returns the pedestrian currently occupying this pavement cell.
-
-        Returns:
-            Optional[Pedestrian]: Current pedestrian occupant, or ``None``.
-        """
-        return self.__pedestrians
-
-    def add(self, newPedestrian: Pedestrian) -> None:
-        """Places a pedestrian onto this pavement cell.
-
-        Args:
-            pedestrian (Pedestrian): Pedestrian entering the cell.
-        """
-        self.__pedestrians.add(newPedestrian)
-
-    def remove(self, pedestrian: Pedestrian) -> Set[Pedestrian]:
-        """Removes and returns the pedestrian currently occupying this cell.
-
-        Returns:
-            Optional[Pedestrian]: The removed pedestrian, or ``None`` if empty.
-        """
-        p: Set[Pedestrian] = self.__pedestrians.remove(pedestrian.unique_id)
-        # self.__pedestrians.remove(pedestrian)
-        return p
 
 
 class Footbridge(PRCityCell):
-    """Elevated pedestrian bridge cell spanning over a drivable road.
+    """Elevated pedestrian bridge cell reserved for pedestrians.
 
-    Allows pedestrians to cross above traffic without requiring traffic lights or
-    crosswalks while vehicles continue flowing underneath. Supports multiple
-    pedestrian flows and multiple vehicular flows simultaneously.
+    Holds at most ``max_pedestrians`` pedestrians at once and does not allow
+    vehicles. Occupants are tracked by Mesa (``self.agents``).
     """
 
     __pedestrian_flows: Set[Side]
-    __vehicular_flows: Set[Side]
-    __pedestrian: Optional[Pedestrian]
-    __vehicle: Optional[Vehicle]
+    __max_pedestrians: int
 
     def __init__(
         self,
         coordinate: Coordinate,
         borders: Set[Side],
         pedestrian_flows: Set[Side],
-        vehicular_flows: Set[Side],
-        pedestrian: Optional[Pedestrian] = None,
-        vehicle: Optional[Vehicle] = None,
+        pedestrians: Optional[Set[Pedestrian]] = None,
+        max_pedestrians: int = 10,
     ) -> None:
         """Initialises a Footbridge cell.
 
@@ -449,15 +534,17 @@ class Footbridge(PRCityCell):
             coordinate (Coordinate): Logical ``(x, z)`` position on the grid.
             borders (Set[Side]): Set of bordered sides of the footbridge cell.
             pedestrian_flows (Set[Side]): Allowed pedestrian flow directions on the bridge.
-            vehicular_flows (Set[Side]): Allowed vehicular flow directions underneath.
-            pedestrian (Optional[Pedestrian], optional): Initially occupying pedestrian.
-            vehicle (Optional[Vehicle], optional): Initially occupying vehicle.
+            pedestrians (Optional[Set[Pedestrian]], optional): Pedestrians initially
+                placed on the cell.
+            max_pedestrians (int, optional): Maximum number of pedestrians the cell
+                can hold at once. Defaults to ``10``.
         """
         super().__init__(coordinate, borders, CellType.FOOTBRIDGE)
         self.__pedestrian_flows = set(pedestrian_flows)
-        self.__vehicular_flows = set(vehicular_flows)
-        self.__pedestrian = pedestrian
-        self.__vehicle = vehicle
+        self.__max_pedestrians = max_pedestrians
+
+        for pedestrian in pedestrians or ():
+            self.add(pedestrian)
 
     @property
     def pedestrian_flows(self) -> Set[Side]:
@@ -465,42 +552,68 @@ class Footbridge(PRCityCell):
         return self.__pedestrian_flows
 
     @property
-    def vehicular_flows(self) -> Set[Side]:
-        """Set[Side]: Allowed vehicular travel directions beneath the footbridge."""
-        return self.__vehicular_flows
+    def max_pedestrians(self) -> int:
+        """int: Maximum number of pedestrians this cell can hold at once."""
+        return self.__max_pedestrians
 
-    def peek(self) -> Tuple[Optional[Pedestrian], Optional[Vehicle]]:
-        """Returns the current pedestrian and vehicle occupants of this footbridge cell.
+    @property
+    def pedestrians(self) -> Set[Pedestrian]:
+        """Set[Pedestrian]: Pedestrians currently on the footbridge cell."""
+        return {a for a in self.agents if isinstance(a, Pedestrian)}
 
-        Returns:
-            Tuple[Optional[Pedestrian], Optional[Vehicle]]: Pair of ``(pedestrian, vehicle)``.
-        """
-        return self.__pedestrian, self.__vehicle
+    @property
+    def is_crowded(self) -> bool:
+        """bool: Whether the cell already holds ``max_pedestrians`` pedestrians."""
+        return len(self.pedestrians) >= self.__max_pedestrians
 
-    def add(self, agent: Pedestrian | Vehicle) -> None:
-        """Places a pedestrian (on top) or vehicle (underneath) on this footbridge cell.
-
-        Args:
-            agent (Pedestrian | Vehicle): Agent entering the footbridge cell.
-        """
-        if isinstance(agent, Pedestrian):
-            self.__pedestrian = agent
-        if isinstance(agent, Vehicle):
-            self.__vehicle = agent
-
-    def remove(self, agent: Pedestrian | Vehicle) -> Pedestrian | Vehicle:
-        """Clears the specified pedestrian or vehicle from this footbridge cell.
+    def add_agent(self, agent: CellAgent) -> None:
+        """Mesa hook that runs whenever an agent enters this cell; enforces the pedestrian limit.
 
         Args:
-            agent (Pedestrian | Vehicle): Agent leaving the footbridge cell.
+            agent (CellAgent): Agent entering the cell.
+
+        Raises:
+            TypeError: If ``agent`` is a vehicle.
+            ValueError: If ``agent`` is a pedestrian and the cell already holds
+                ``max_pedestrians`` pedestrians. The agent then stays where it was.
+        """
+        if isinstance(agent, Vehicle):
+            raise TypeError("Vehicles cannot enter a footbridge cell")
+        if isinstance(agent, Pedestrian) and self.is_crowded:
+            raise ValueError(f"Footbridge {self.coordinate} already holds {self.__max_pedestrians} pedestrians")
+        super().add_agent(agent)
+
+    def peek(self) -> Set[Pedestrian]:
+        """Returns the pedestrians currently on this footbridge cell.
 
         Returns:
-            Pedestrian | Vehicle: The removed agent instance.
+            Set[Pedestrian]: Current pedestrian occupants (empty if none).
         """
-        if isinstance(agent, Pedestrian):
-            self.__pedestrian = None
-        if isinstance(agent, Vehicle):
-            self.__vehicle = None
+        return self.pedestrians
+
+    def add(self, agent: Pedestrian) -> None:
+        """Places a pedestrian onto this footbridge cell.
+
+        Args:
+            agent (Pedestrian): Pedestrian entering the footbridge cell.
+
+        Raises:
+            TypeError: If ``agent`` is a vehicle (raised by ``add_agent``).
+            ValueError: If the cell is already crowded (raised by ``add_agent``).
+        """
+        agent.cell = self
+
+    def remove(self, agent: Pedestrian) -> Pedestrian:
+        """Takes the given pedestrian off this footbridge cell.
+
+        Args:
+            agent (Pedestrian): Pedestrian leaving the footbridge cell.
+
+        Returns:
+            Pedestrian: The removed pedestrian.
+        """
+        if agent.cell is self:
+            agent.cell = None
         return agent
 
 class Road(PRCityCell):
