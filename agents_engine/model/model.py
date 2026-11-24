@@ -24,7 +24,7 @@ class PRCityModel(Model):
     __city_grid: OrthogonalMooreGrid
     __intersections: List[List[VTL]]
 
-    def __init__(self, *, n_vehicles: int = 3, intersection_radius: int = 3):
+    def __init__(self, *, n_vehicles: int = 19):
         """Initialises the PR-City model, city grid, vehicles, and traffic lights.
 
         Args:
@@ -55,7 +55,21 @@ class PRCityModel(Model):
             light=vtl_light_colours,
             index=vtl_indices,
         )
-        self.__intersections = self.createVtlsGroups(list(vtls), intersection_radius)
+        self.__intersections = self._build_vtl_groups(list(vtls))
+        
+    def _build_vtl_groups(self, vtls: List[VTL]) -> List[List[VTL]]:
+        """Convierte los grupos de índices del city.json en grupos de agentes VTL."""
+        porIndice: Dict[int, List[VTL]] = {}
+        for vtl in vtls:
+            porIndice.setdefault(vtl.index, []).append(vtl)
+
+        grupos: List[List[VTL]] = []
+        for grupoIndex in PRCityFactory.get_vtl_groups():
+            grupo = [v for i in grupoIndex for v in porIndice.get(i, [])]
+            if grupo:
+                grupos.append(grupo)
+
+        return grupos
 
     @property
     def grid(self) -> OrthogonalMooreGrid:
@@ -213,23 +227,23 @@ class PRCityModel(Model):
         return radio >= maxDistance
         
     
-    def createVtlsGroups(self, vtls: List[VTL], radius: int) -> List[List[VTL]]:
-        """Agrupa semaforos cercanos para las intersecciones"""
-        groups: List[List[VTL]] = []
-        noVisited = set(vtls)
-        logger.info(f"{len(vtls) = }")
+    # def createVtlsGroups(self, vtls: List[VTL], radius: int) -> List[List[VTL]]:
+    #     """Agrupa semaforos cercanos para las intersecciones"""
+    #     groups: List[List[VTL]] = []
+    #     noVisited = set(vtls)
+    #     logger.info(f"{len(vtls) = }")
         
-        while noVisited:
-            group = [noVisited.pop()]
-            for current in group:
-                for other in list(noVisited):
-                    if self.is_near(current, other, radius):
-                        noVisited.remove(other)
-                        group.append(other)
-            groups.append(group)
-        logger.info(f"{groups = }")
-        logger.info(f"{len(groups) = }")
-        return groups
+    #     while noVisited:
+    #         group = [noVisited.pop()]
+    #         for current in group:
+    #             for other in list(noVisited):
+    #                 if self.is_near(current, other, radius):
+    #                     noVisited.remove(other)
+    #                     group.append(other)
+    #         groups.append(group)
+    #     logger.info(f"{groups = }")
+    #     logger.info(f"{len(groups) = }")
+    #     return groups
     
     def step(self) -> None:
         """Lo que se hace (hasta ahora), es que se resetea el tiempo de llegada, despues los vehiculos registrados mandan su tiempo
