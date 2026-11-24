@@ -7,6 +7,7 @@ from mesa.discrete_space import OrthogonalMooreGrid, Cell
 
 from agents.vehicle import Vehicle
 from agents.traffic_light import VTL, TrafficLightColour
+from agents.zeppelin import Zeppelin
 from model.map.factory import PRCityFactory
 from model.map.cells import Road, Side, Crosswalk, Park
 from utils.logger import logger
@@ -32,6 +33,9 @@ class PRCityModel(Model):
         super().__init__(rng=None)
 
         self.__city_grid = PRCityFactory.build_city(rng=self.random, force_reload=True)
+        
+        Zeppelin.create_agents(model=self, n=1)
+
         spawn_cells, destinations, spawn_directions, capacities = self._spawn_vehicles(n_vehicles)
         Vehicle.create_agents(
             model=self,
