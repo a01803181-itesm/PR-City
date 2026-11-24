@@ -181,6 +181,3 @@ class Vehicle(CellAgent):
             if light.light.name != "GREEN":
                 if light.cell is next_step or light.cell in next_step.neighborhood:
                     self.wait = True
-
-
-     
