@@ -1681,11 +1681,12 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -1693,30 +1694,36 @@
         2,
         44
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "vtl": null
+      ]
     },
     {
       "coordinate": [
         2,
         45
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "Z_POSITIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ],
-      "vtl": null
+      ]
     },
     {
       "coordinate": [
@@ -1730,10 +1737,11 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -2886,9 +2894,10 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -3716,15 +3725,18 @@
         5,
         14
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "Z_NEGATIVE",
         "X_POSITIVE"
-      ],
-      "vtl": null
+      ]
     },
     {
       "coordinate": [
@@ -4530,15 +4542,18 @@
         6,
         14
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_POSITIVE"
       ],
-      "flow": [
-        "Z_NEGATIVE",
+      "pedestrian_flows": [
+        "X_POSITIVE",
         "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
@@ -5118,12 +5133,16 @@
         6,
         49
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -5447,9 +5466,10 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -5735,6 +5755,7 @@
         "X_POSITIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
@@ -5746,12 +5767,16 @@
         7,
         32
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -5769,6 +5794,7 @@
       ],
       "flow": [
         "Z_POSITIVE",
+        "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
@@ -5819,6 +5845,7 @@
         "X_POSITIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
@@ -5830,12 +5857,16 @@
         7,
         37
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -5853,6 +5884,7 @@
       ],
       "flow": [
         "Z_POSITIVE",
+        "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
@@ -6350,15 +6382,18 @@
         8,
         14
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ],
-      "vtl": null
+      ]
     },
     {
       "coordinate": [
@@ -7156,15 +7191,18 @@
         9,
         14
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_POSITIVE"
       ],
-      "flow": [
-        "Z_POSITIVE",
+      "pedestrian_flows": [
+        "X_POSITIVE",
         "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
@@ -7972,9 +8010,10 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -9635,6 +9674,7 @@
         "Z_NEGATIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -9646,12 +9686,16 @@
         12,
         25
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "Z_POSITIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_NEGATIVE",
+        "Z_POSITIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -9668,6 +9712,7 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -9926,6 +9971,7 @@
         "Z_NEGATIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -9937,12 +9983,16 @@
         12,
         46
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -9959,6 +10009,7 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -10199,7 +10250,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -10417,7 +10469,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -10592,7 +10645,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -10952,12 +11006,16 @@
         14,
         13
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
-        "X_POSITIVE",
-        "X_NEGATIVE"
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
@@ -11158,12 +11216,16 @@
         14,
         28
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
-        "X_POSITIVE",
-        "X_NEGATIVE"
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
@@ -11324,12 +11386,16 @@
         14,
         39
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
@@ -11695,7 +11761,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -11909,7 +11976,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -12085,7 +12153,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -13912,8 +13981,8 @@
         "X_POSITIVE"
       ],
       "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE"
+        "Z_POSITIVE",
+        "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -14082,7 +14151,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -14133,10 +14203,11 @@
         "X_NEGATIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -14144,56 +14215,68 @@
         18,
         32
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "Z_NEGATIVE"
       ],
-      "flow": [
-        "X_POSITIVE",
-        "Z_POSITIVE"
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
         18,
         33
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [],
-      "flow": [
-        "X_POSITIVE",
+      "pedestrian_flows": [
+        "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
         18,
         34
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [],
-      "flow": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
         18,
         35
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "Z_POSITIVE"
       ],
-      "flow": [
-        "X_NEGATIVE",
+      "pedestrian_flows": [
+        "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
@@ -14207,9 +14290,10 @@
       ],
       "flow": [
         "Z_POSITIVE",
+        "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -14258,7 +14342,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -14291,6 +14376,7 @@
         "X_POSITIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
@@ -14302,12 +14388,16 @@
         18,
         42
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -14325,6 +14415,7 @@
       ],
       "flow": [
         "Z_POSITIVE",
+        "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
@@ -14907,12 +14998,16 @@
         19,
         28
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
-        "X_POSITIVE",
-        "X_NEGATIVE"
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
@@ -15073,12 +15168,16 @@
         19,
         39
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
-        "X_POSITIVE",
-        "X_NEGATIVE"
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
@@ -15732,7 +15831,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -15908,7 +16008,8 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
       "has_footbridge_edge": false,
       "ptl": null
@@ -17048,6 +17149,7 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17059,12 +17161,16 @@
         22,
         17
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17081,6 +17187,7 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17128,6 +17235,7 @@
         "Z_NEGATIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17139,12 +17247,16 @@
         22,
         23
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17161,6 +17273,7 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17446,6 +17559,7 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17457,12 +17571,16 @@
         22,
         48
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -17479,6 +17597,7 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
@@ -19369,9 +19488,10 @@
       ],
       "flow": [
         "Z_NEGATIVE",
-        "X_NEGATIVE"
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -20249,15 +20369,18 @@
         26,
         22
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
         "X_POSITIVE",
-        "Z_NEGATIVE"
+        "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
@@ -21043,14 +21166,17 @@
         27,
         22
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [],
-      "flow": [
+      "pedestrian_flows": [
         "X_POSITIVE",
-        "Z_NEGATIVE",
         "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
@@ -21833,15 +21959,18 @@
         28,
         22
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_POSITIVE"
       ],
-      "flow": [
-        "Z_NEGATIVE",
+      "pedestrian_flows": [
+        "X_POSITIVE",
         "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
@@ -22690,9 +22819,11 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -22799,9 +22930,10 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -22974,170 +23106,112 @@
         29,
         40
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "Z_NEGATIVE",
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         41
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         42
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         43
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         44
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         45
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         46
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         47
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         48
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         49
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "Z_POSITIVE",
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
@@ -23172,34 +23246,23 @@
         29,
         52
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "Z_NEGATIVE",
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
         29,
         53
       ],
-      "cell_type": "PAVEMENT",
+      "cell_type": "MEDIAN_STRIP",
       "borders": [
         "X_POSITIVE",
         "X_NEGATIVE"
-      ],
-      "flow": [
-        "Z_POSITIVE",
-        "Z_NEGATIVE"
-      ],
-      "has_footbridge_edge": false,
-      "ptl": null
+      ]
     },
     {
       "coordinate": [
@@ -23539,15 +23602,18 @@
         30,
         22
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "Z_POSITIVE",
         "X_POSITIVE"
-      ],
-      "vtl": null
+      ]
     },
     {
       "coordinate": [
@@ -23641,15 +23707,18 @@
         30,
         29
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_NEGATIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
         "X_POSITIVE",
-        "Z_POSITIVE"
+        "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
@@ -24327,14 +24396,17 @@
         31,
         22
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [],
-      "flow": [
+      "pedestrian_flows": [
         "X_POSITIVE",
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
@@ -24425,14 +24497,17 @@
         31,
         29
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [],
-      "flow": [
+      "pedestrian_flows": [
         "X_POSITIVE",
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+        "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
@@ -25111,15 +25186,18 @@
         32,
         22
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_POSITIVE"
       ],
-      "flow": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+      "pedestrian_flows": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
@@ -25216,15 +25294,18 @@
         32,
         29
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "X_POSITIVE"
       ],
-      "flow": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+      "pedestrian_flows": [
+        "X_POSITIVE",
+        "X_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
@@ -25989,9 +26070,10 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -26108,9 +26190,10 @@
       ],
       "flow": [
         "Z_POSITIVE",
-        "Z_NEGATIVE"
+        "Z_NEGATIVE",
+        "X_NEGATIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -26891,10 +26974,11 @@
         "Z_NEGATIVE"
       ],
       "flow": [
+        "Z_POSITIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -26902,56 +26986,68 @@
         34,
         33
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "Z_NEGATIVE"
       ],
-      "flow": [
-        "X_POSITIVE",
-        "Z_POSITIVE"
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
         34,
         34
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [],
-      "flow": [
-        "X_POSITIVE",
+      "pedestrian_flows": [
+        "Z_POSITIVE",
         "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_POSITIVE"
+      ]
     },
     {
       "coordinate": [
         34,
         35
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [],
-      "flow": [
-        "X_NEGATIVE",
-        "Z_POSITIVE"
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
       ],
-      "vtl": null
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE"
+      ]
     },
     {
       "coordinate": [
         34,
         36
       ],
-      "cell_type": "ROAD",
+      "cell_type": "FOOTBRIDGE",
       "borders": [
         "Z_POSITIVE"
       ],
-      "flow": [
+      "pedestrian_flows": [
+        "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
         "Z_NEGATIVE",
         "X_NEGATIVE"
-      ],
-      "vtl": null
+      ]
     },
     {
       "coordinate": [
@@ -26964,10 +27060,11 @@
         "Z_POSITIVE"
       ],
       "flow": [
+        "Z_NEGATIVE",
         "X_NEGATIVE",
         "X_POSITIVE"
       ],
-      "has_footbridge_edge": false,
+      "has_footbridge_edge": true,
       "ptl": null
     },
     {
@@ -27607,13 +27704,17 @@
         35,
         41
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_NEGATIVE"
       ],
-      "flow": [
-        "X_NEGATIVE",
+      "pedestrian_flows": [
         "Z_POSITIVE",
+        "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
+        "Z_POSITIVE",
+        "X_NEGATIVE",
         "X_POSITIVE"
       ],
       "vtl": null
@@ -27623,14 +27724,18 @@
         35,
         42
       ],
-      "cell_type": "ROAD",
+      "cell_type": "CROSSWALK",
       "borders": [
         "Z_POSITIVE"
       ],
-      "flow": [
-        "X_NEGATIVE",
-        "X_POSITIVE",
+      "pedestrian_flows": [
+        "Z_POSITIVE",
         "Z_NEGATIVE"
+      ],
+      "vehicular_flows": [
+        "Z_NEGATIVE",
+        "X_NEGATIVE",
+        "X_POSITIVE"
       ],
       "vtl": null
     },
