@@ -1,9 +1,119 @@
 """Pedestrian agent definition for the PR-City Mesa multi-agent simulation."""
 
-from mesa.discrete_space import CellAgent
+from __future__ import annotations
+from typing import TYPE_CHECKING
+from collections import deque
 
+from mesa.discrete_space import CellAgent, Cell
+
+if TYPE_CHECKING:
+    from model.model import PRCityModel
+    from model.map.cells import Side, Park
+
+DRIVABLE = ("CROSSWALK", "FOOTBRIDGE")
+
+LIGHT_RANGE = 5 #Deteccion de semaforo
 
 class Pedestrian(CellAgent):
-    """Mobile pedestrian agent that traverses pavement and crosswalk cells in PR-City."""
+    """Mobile pedestrian agent that traverses pavement and crosswalk cells in PR-City.
+    
+    Attributes:
+        direction: It indicates where the pedestrian is heading at.
+    """
 
-    ...
+    direction: Side
+    destination: Park
+
+    def __init__(
+            self,
+            model: PRCityModel,
+            cell: Cell,
+            direction: Side,
+            destination: Park
+        ) -> None:
+            
+            super().__init__(model)
+            self.pos = cell.coordinate
+            self.cell = cell
+            self.direction = direction
+            self.destination = destination
+            self.arrived = False
+            self.current_light = None
+            self.wait = False
+            self.route: list[Cell] = self.calcularRuta()
+    
+    @property
+    def destination(self) -> Park:
+        return self.destination
+
+    def mandarETA(self) -> None:
+        from agents.traffic_light import VTL
+        self.current_light = None
+
+        for pasos, cell in enumerate(self.route[:LIGHT_RANGE], start=1):
+            celdas = [cell] + list(cell.neighborhood)
+
+            for celda in celdas:
+                for agent in celda.agents:
+                    if isinstance(agent, VTL):
+                        agent.receiveETA(pasos)
+                        self.current_light = agent
+                        return
+
+    def calcularRuta(self) -> list[Cell]:
+        start = self.cell 
+        end = self.destination
+
+        visited = {start}
+        queue = deque([(start, [])])
+
+        while queue:
+            current, path = queue.popleft()
+
+            if current == end: 
+                return path
+
+            for neighbor in self._neighbors(current):
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append((neighbor, path + [neighbor]))
+
+        return []
+
+    def _neighbors(self,cell: Cell) ->list[Cell]: 
+        from model.map.cells import Side, Road
+        result= []
+
+        direcciones = {
+        (1, 0): Side.X_POSITIVE,  # Derecha
+        (-1, 0): Side.X_NEGATIVE, # Izquierda
+        (0, 1): Side.Z_POSITIVE,  # Arriba
+        (0, -1): Side.Z_NEGATIVE, # Abajo
+        }
+
+        for neighbor in cell.neighborhood:
+            transitable = neighbor.cell_type.name in DRIVABLE or neighbor is self.destination
+            
+            if transitable:
+                ladox = neighbor.coordinate[0] - cell.coordinate[0]
+                ladoz = neighbor.coordinate[1] - cell.coordinate[1]
+
+                steps = direcciones.get((ladox, ladoz))
+
+                if steps is None:
+                    continue
+
+                if isinstance(cell, Road) and steps not in cell.flow:
+                    continue
+
+                result.append(neighbor)
+
+        return result
+
+    def avanzar(self)->None:
+        """checa si ya llego a su destino checa si se tiene que parar por si hay otro vehiculo ocupando la celda y sigue avanzando segun su ruta """
+        ...
+                
+    def frenar (self):
+            """este es para frenar si el semaforo esta enfrente o a lado y no esta en verde """
+            ...
