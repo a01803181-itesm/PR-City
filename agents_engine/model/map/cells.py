@@ -14,7 +14,7 @@ from random import Random
 from typing import Set, Any, Optional, Tuple, TYPE_CHECKING
 from abc import ABC, abstractmethod
 
-from mesa.discrete_space import Cell
+from mesa.discrete_space import Cell, CellAgent
 from mesa.discrete_space.cell import Coordinate
 
 from agents.pedestrian import Pedestrian
