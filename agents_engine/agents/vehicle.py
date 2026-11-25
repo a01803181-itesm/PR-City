@@ -69,6 +69,7 @@ class Vehicle(CellAgent):
     def ask_for_directions(self) -> List[Cell]:
         zeppelin: Zeppelin = self.model.agents.select(lambda a: isinstance(a, Zeppelin))[0]
         return zeppelin.calculate_path(self.cell, self.destination)
+     # return zeppelin.calculate_path(True, self.cell, self.destination)
 
     def mandarETA (self) -> None:
         """checa si hay semaforo en las celdas de adelante o en las vecinas y manda el eta"""
@@ -76,13 +77,14 @@ class Vehicle(CellAgent):
         self.current_light = None
 
         for pasos, cell in enumerate(self.route[:LIGHT_RANGE], start=1):
-            celdas = [cell] + list(cell.neighborhood)
-
-            for celda in celdas:
-                for agent in celda.agents:
+                for agent in cell.agents:
                     if isinstance(agent, VTL):
-                            agent.receiveETA(pasos)
-                            self.current_light = agent
+                            self.current_light = agent 
+                            indice = agent.index
+                            for vtl in self.model.agents:
+                                if isinstance(vtl, VTL) and vtl.index == indice:
+                                    vtl.receiveETA(pasos)
+                                    print(f"ETA: {pasos} | Indice: {vtl.index} | Celda: {vtl.cell.coordinate}")
                             return
 
     def avanzar(self)->None:
@@ -94,7 +96,6 @@ class Vehicle(CellAgent):
             self.arrived = True
             return 
 
-        self.mandarETA()
         self.frenar()
 
 
@@ -127,7 +128,7 @@ class Vehicle(CellAgent):
         next_step = self.route[0]
 
         if light.light.name != "GREEN":
-            if light.cell is next_step or light.cell in next_step.neighborhood:
+            if light.cell is next_step:
                 self.wait = True
 
     def detectarColision(self, next_step: Cell) -> bool:
