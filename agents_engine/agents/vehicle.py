@@ -104,7 +104,7 @@ class Vehicle(CellAgent):
         next_step = self.route[0]
 
         if next_step is not self.destination:
-            if any(isinstance(a, Vehicle) for a in next_step.agents):
+            if self.detectarColision(next_step):
                 return
 
         self.cell = next_step
@@ -129,3 +129,36 @@ class Vehicle(CellAgent):
         if light.light.name != "GREEN":
             if light.cell is next_step or light.cell in next_step.neighborhood:
                 self.wait = True
+
+    def detectarColision(self, next_step: Cell) -> bool:
+        """Checa si un vehiculo viene enfrente en la misma celda (calles compartidas)"""
+        vehiculos = [a for a in next_step.agents
+            if isinstance(a, Vehicle) and a is not self]
+
+        if not vehiculos:
+            return False
+        
+        if len(vehiculos) >= 2:
+            return True
+
+        otro = vehiculos[0]
+
+        x, y = self.cell.coordinate
+        nx, ny = next_step.coordinate
+
+        dx = nx - x
+        dy = ny - y
+
+        if not otro.route:
+            return True
+
+        ox, oy = otro.cell.coordinate
+        onx, ony = otro.route[0].coordinate
+
+        odx = onx - ox
+        ody = ony - oy
+    
+        if dx == -odx and dy == -ody:
+            return False
+
+        return True
