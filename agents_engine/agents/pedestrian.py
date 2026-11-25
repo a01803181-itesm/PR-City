@@ -61,7 +61,7 @@ class Pedestrian(CellAgent):
         self.__destination = destination
         self.current_light = None
         self.wait = False
-        self.route: list[Cell] = self.calcularRuta()
+        self.route: list[Cell] = self.ask_for_directions()
         self.arrived = not self.route
 
     def ask_for_directions(self) -> List[Cell]:
@@ -158,64 +158,6 @@ class Pedestrian(CellAgent):
             bool: True if the pedestrian must wait because the next cell is full.
         """
         return getattr(self.route[0], "is_crowded", False)
-
-    def calcularRuta(self) -> list[Cell]:
-        """Computes the shortest route to the destination using BFS.
-
-        Returns:
-            list[Cell]: Cells to walk through (excluding the current one),
-                or an empty list if already there or no route exists.
-        """
-        start = self.cell
-        end = self.destination
-
-        visited = {start}
-        queue = deque([(start, [])])
-
-        while queue:
-            current, path = queue.popleft()
-
-            if current == end:
-                return path
-
-            for neighbor in self._neighbors(current):
-                if neighbor not in visited:
-                    visited.add(neighbor)
-                    queue.append((neighbor, path + [neighbor]))
-
-        return []
-
-    def _neighbors(self, cell: Cell) -> list[Cell]:
-        """Returns the cells a pedestrian can step to from the given cell.
-
-        Only orthogonal neighbors that are walkable (or the destination) and
-        that the cell's pedestrian flow allows are returned. Cells without a
-        ``pedestrian_flows`` attribute (such as a Park) allow every direction.
-
-        Args:
-            cell (Cell): Cell the pedestrian would leave.
-
-        Returns:
-            list[Cell]: Reachable neighboring cells.
-        """
-        flows = getattr(cell, "pedestrian_flows", None)
-        result = []
-
-        for neighbor in cell.neighborhood:
-            walkable = neighbor.cell_type.name in WALKABLE or neighbor is self.destination
-            if not walkable:
-                continue
-
-            side = self._side_between(cell, neighbor)
-            if side is None:  # Diagonal neighbor
-                continue
-
-            if flows is not None and side not in flows:
-                continue
-
-            result.append(neighbor)
-
-        return result
 
     def _side_between(self, origin: Cell, target: Cell) -> Side | None:
         """Gives the side of ``origin`` where an adjacent ``target`` cell lies.

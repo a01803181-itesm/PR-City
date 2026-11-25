@@ -86,7 +86,7 @@ class Vehicle(CellAgent):
                                     print(f"ETA: {pasos} | Indice: {vtl.index} | Celda: {vtl.cell.coordinate}")
                             return
 
-    def avanzar(self)->None:
+    def avanzar(self) -> None:
         """checa si ya llego a su destino checa si se tiene que parar por si hay otro vehiculo ocupando la celda y sigue avanzando segun su ruta """
         if self.arrived:
             return
