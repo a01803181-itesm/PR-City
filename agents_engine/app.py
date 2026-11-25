@@ -30,7 +30,8 @@ cell_types = {
     "PARK": 2,
     "PAVEMENT":3,
     "MEDIAN_STRIP": 4,
-    "BUILDING":5,
+    "BUILDING": 5,
+    "FOOTBRIDGE": 6,
 }
 
 def agentesEnMapa(agent):
@@ -56,6 +57,7 @@ colores = ListedColormap([
     "#F9063F",
     "#46FAEE",
     "#464CFA",
+    "#A046FA",
 ])
 
 if "coloresmapapr" not in matplotlib.colormaps:

@@ -518,14 +518,19 @@ class Footbridge(PRCityCell):
     """
 
     __pedestrian_flows: Set[Side]
+    __vehicular_flows: Set[Side]
     __max_pedestrians: int
+    vehicle: Optional[Vehicle]
+    pedestrians: Set[Pedestrian]
 
     def __init__(
         self,
         coordinate: Coordinate,
         borders: Set[Side],
+        vehicular_flows: Set[Side],
         pedestrian_flows: Set[Side],
-        pedestrians: Optional[Set[Pedestrian]] = None,
+        vehicle: Optional[Vehicle] = None,
+        pedestrians: Set[Pedestrian] = set(),
         max_pedestrians: int = 10,
     ) -> None:
         """Initialises a Footbridge cell.
@@ -540,15 +545,19 @@ class Footbridge(PRCityCell):
                 can hold at once. Defaults to ``10``.
         """
         super().__init__(coordinate, borders, CellType.FOOTBRIDGE)
+        self.__vehicular_flows = set(vehicular_flows)
         self.__pedestrian_flows = set(pedestrian_flows)
         self.__max_pedestrians = max_pedestrians
 
-        for pedestrian in pedestrians or ():
-            self.add(pedestrian)
+        self.vehicle = vehicle
+        self.pedestrians = pedestrians
+
+    @property
+    def vehicular_flows(self) -> Set[Side]:
+        return self.__vehicular_flows
 
     @property
     def pedestrian_flows(self) -> Set[Side]:
-        """Set[Side]: Allowed pedestrian travel directions along the footbridge."""
         return self.__pedestrian_flows
 
     @property
@@ -557,63 +566,29 @@ class Footbridge(PRCityCell):
         return self.__max_pedestrians
 
     @property
-    def pedestrians(self) -> Set[Pedestrian]:
-        """Set[Pedestrian]: Pedestrians currently on the footbridge cell."""
-        return {a for a in self.agents if isinstance(a, Pedestrian)}
-
-    @property
     def is_crowded(self) -> bool:
         """bool: Whether the cell already holds ``max_pedestrians`` pedestrians."""
         return len(self.pedestrians) >= self.__max_pedestrians
 
-    def add_agent(self, agent: CellAgent) -> None:
-        """Mesa hook that runs whenever an agent enters this cell; enforces the pedestrian limit.
-
-        Args:
-            agent (CellAgent): Agent entering the cell.
-
-        Raises:
-            TypeError: If ``agent`` is a vehicle.
-            ValueError: If ``agent`` is a pedestrian and the cell already holds
-                ``max_pedestrians`` pedestrians. The agent then stays where it was.
-        """
-        if isinstance(agent, Vehicle):
-            raise TypeError("Vehicles cannot enter a footbridge cell")
-        if isinstance(agent, Pedestrian) and self.is_crowded:
-            raise ValueError(f"Footbridge {self.coordinate} already holds {self.__max_pedestrians} pedestrians")
-        super().add_agent(agent)
-
-    def peek(self) -> Set[Pedestrian]:
+    def peek(self) -> Tuple[Set[Pedestrian], Optional[Vehicle]]:
         """Returns the pedestrians currently on this footbridge cell.
 
         Returns:
             Set[Pedestrian]: Current pedestrian occupants (empty if none).
         """
-        return self.pedestrians
+        return self.pedestrians, self.vehicle
 
-    def add(self, agent: Pedestrian) -> None:
-        """Places a pedestrian onto this footbridge cell.
+    def add(self, agent: Pedestrian | Vehicle) -> None:
+        if isinstance(agent, Pedestrian):
+            self.pedestrians.add(agent)
+        elif isinstance(agent, Vehicle):
+            self.vehicle = agent
 
-        Args:
-            agent (Pedestrian): Pedestrian entering the footbridge cell.
-
-        Raises:
-            TypeError: If ``agent`` is a vehicle (raised by ``add_agent``).
-            ValueError: If the cell is already crowded (raised by ``add_agent``).
-        """
-        agent.cell = self
-
-    def remove(self, agent: Pedestrian) -> Pedestrian:
-        """Takes the given pedestrian off this footbridge cell.
-
-        Args:
-            agent (Pedestrian): Pedestrian leaving the footbridge cell.
-
-        Returns:
-            Pedestrian: The removed pedestrian.
-        """
-        if agent.cell is self:
-            agent.cell = None
+    def remove(self, agent: Pedestrian | Vehicle) -> Pedestrian | Vehicle:
+        if isinstance(agent, Pedestrian):
+            self.pedestrians.remove(agent)
+        elif isinstance(agent, Vehicle):
+            self.vehicle = None
         return agent
 
 class Road(PRCityCell):
