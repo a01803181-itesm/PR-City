@@ -5,6 +5,7 @@ from typing import Dict, List, Optional, Tuple, Set
 from mesa import Model
 from mesa.discrete_space import OrthogonalMooreGrid, Cell
 
+from agents.pedestrian import Pedestrian
 from agents.vehicle import Vehicle
 from agents.traffic_light import VTL, TrafficLightColour
 from agents.zeppelin import Zeppelin
@@ -24,7 +25,7 @@ class PRCityModel(Model):
     __city_grid: OrthogonalMooreGrid
     __intersections: List[List[VTL]]
 
-    def __init__(self, *, n_vehicles: int = 19):
+    def __init__(self, *, n_vehicles: int = 19, n_pedestrians: int = 10):
         """Initialises the PR-City model, city grid, vehicles, and traffic lights.
 
         Args:
@@ -36,15 +37,18 @@ class PRCityModel(Model):
         
         Zeppelin.create_agents(model=self, n=1)
 
-        spawn_cells, destinations, spawn_directions, capacities = self._spawn_vehicles(n_vehicles)
+        vehicular_spawn_cells, vehicular_destinations, vehicular_spawn_directions, vehicular_capacities = self._spawn_vehicles(n_vehicles)
         Vehicle.create_agents(
             model=self,
             n=n_vehicles,
-            cell=spawn_cells,
-            direction=spawn_directions,
-            destination=destinations,
-            capacity=capacities,
+            cell=vehicular_spawn_cells,
+            direction=vehicular_spawn_directions,
+            destination=vehicular_destinations,
+            capacity=vehicular_capacities,
         )
+        print()
+        pedestrian_spawn_cells, pedestrian_destinations, pedestrian_spawn_directions = self._spawn_pedestrians(n_pedestrians)
+        Pedestrian.create_agents(model=self, n=n_pedestrians, cell=pedestrian_spawn_cells, direction=pedestrian_spawn_directions, destination=pedestrian_destinations)
         print()
         vtl_cells, vtl_directions, vtl_light_colours, vtl_indices = self._collect_vtl_data()
         vtls = VTL.create_agents(
@@ -131,34 +135,8 @@ class PRCityModel(Model):
             logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
         return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
-
-    def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Park], List[Park], List[Side], List[int]]:
-        park_options: Set[Park] = set()
-        origin_parks: List[Park] = []
-        vehicles_directions: List[Side] = []
-        destination_parks: List[Park] = []
-        vehicles_capacities: List[int] = [4 for _ in range(n_vehicles)]
-
-        for cell in self.__city_grid._celllist:
-            if isinstance(cell, Park):
-                park_options.add(cell)
-
-        for i in range(n_vehicles):
-            origin_park: Optional[Park] = None
-            destination_park: Optional[Park] = None
-            while origin_park == destination_park:
-                origin_park = self.random.choice(list(park_options))
-                destination_park = self.random.choice(list(park_options))
-            vehicle_direction: Side = list(self._park_exit(origin_park))[0]
-            origin_parks.append(origin_park)
-            vehicles_directions.append(vehicle_direction)
-            destination_parks.append(destination_park)
-
-            logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
-
-        return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
     
-    def _spawn_pedestrians(self, n_pedestrians: int) -> Tuple[List[Park], List[Park], List[Side], List[int]]:
+    def _spawn_pedestrians(self, n_pedestrians: int) -> Tuple[List[Park], List[Park], List[Side]]:
         park_options: Set[Park] = set()
         spawn_options: Set[Pavement] = set()
         origin_parks: List[Park] = []
@@ -183,7 +161,7 @@ class PRCityModel(Model):
             pedestrians_directions.append(pedestrian_direction)
             destination_parks.append(destination_park)
 
-            logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.index}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+            logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.position}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
         return origin_parks, destination_parks, pedestrians_directions
 
@@ -309,9 +287,16 @@ class PRCityModel(Model):
             if not vehicule.arrived and vehicule.route:
                 vehicule.mandarETA()
 
+        for pedestrian in list(self.agents_by_type[Pedestrian]):
+            if not pedestrian.arrived and pedestrian.route:
+                pedestrian.mandarETA()
+
         for group in self.__intersections:
             for vtl in group:
                 vtl.change_state(group)
 
         for vehicule in list(self.agents_by_type[Vehicle]):
             vehicule.avanzar()
+
+        for pedestrian in list(self.agents_by_type[Pedestrian]):
+            pedestrian.walk()

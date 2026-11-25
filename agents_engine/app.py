@@ -3,24 +3,35 @@
 from typing import Dict, Any
 import solara
 
+from mesa.discrete_space import PropertyLayer
 from mesa.visualization import SolaraViz, SpaceRenderer
 from mesa.visualization.components import PropertyLayerStyle, AgentPortrayalStyle    
-from mesa.discrete_space import PropertyLayer
-from matplotlib.colors import ListedColormap
+from mesa.visualization.utils import update_counter
 import matplotlib
+from matplotlib.colors import ListedColormap
+
+from agents.vehicle import Vehicle
+from agents.pedestrian import Pedestrian
+from agents.traffic_light import VTL
 from model.map.cells import CellType
 from model.model import PRCityModel
-from mesa.visualization.utils import update_counter
-from agents.traffic_light import VTL
 
 
 model_params: Dict[str, Any] = {
     "n_vehicles": {
         "type": "SliderInt",
         "value": 1,
-        "label": "N. of vehicles",
+        "label": "Vehicles",
         "min": 1,
         "max": 19,
+        "step": 1,
+    },
+    "n_pedestrians": {
+        "type": "SliderInt",
+        "value": 1,
+        "label": "Pedestrians",
+        "min": 1,
+        "max": 20,
         "step": 1,
     },
 }
@@ -52,7 +63,7 @@ def agentesEnMapa(agent):
             zorder=2,
         )
 
-    return AgentPortrayalStyle(color="#444444", marker="o", size=30, zorder=3)
+    return AgentPortrayalStyle(color="#4873FF" if isinstance(agent, Pedestrian) else "#444444", marker="o", size=30, zorder=3)
 
 if "coloresmapapr" not in matplotlib.colormaps:
     matplotlib.colormaps.register(colours, name="coloresmapapr")
@@ -99,7 +110,7 @@ def MapaFinal(model):
     )
 
 
-model = PRCityVisualization(n_vehicles=1)
+model = PRCityVisualization(n_vehicles=1, n_pedestrians=1)
 
 page = SolaraViz(
     model,
