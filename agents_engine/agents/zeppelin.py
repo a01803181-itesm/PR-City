@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from model.model import PRCityModel
 
 DRIVABLE = ("ROAD", "CROSSWALK", "FOOTBRIDGE")
+WALKABLE = ("CROSSWALK", "PAVEMENT", "FOOTBRIDGE")
 
 class Zeppelin(FixedAgent):
     def __init__(self, model: PRCityModel) -> None:
@@ -17,7 +18,7 @@ class Zeppelin(FixedAgent):
         self.pos = model.grid.width // 2, model.grid.height // 2
         logger.info(f"Zeppelin location: {self.pos}")
 
-    def calculate_path(self, origin: Cell, destination: Cell) -> List[Cell]:
+    def calculate_path(self, vehicular: bool, origin: Cell, destination: Cell) -> List[Cell]:
         visited: Set[Cell] = { origin }
         queue = deque([(origin, [])])
 
@@ -27,7 +28,7 @@ class Zeppelin(FixedAgent):
             if current == destination:
                 return path
 
-            for neighbour in self._neighbours(current, destination):
+            for neighbour in self._neighbours(vehicular, current, destination):
                 if neighbour in visited:
                     continue
 
@@ -37,7 +38,7 @@ class Zeppelin(FixedAgent):
         return []
 
     @staticmethod
-    def _neighbours(cell: Cell, destination: Cell) -> List[Cell]: 
+    def _neighbours(vehicular: bool, cell: Cell, destination: Cell) -> List[Cell]: 
             """Ya checa en que direccion debe de ir y checa si las celdas son para que pueda manejar en """
             from model.map.cells import Side, Road
             result = []
@@ -50,7 +51,7 @@ class Zeppelin(FixedAgent):
             }
     
             for neighbour in cell.neighborhood:
-                drivable = neighbour.cell_type.name in DRIVABLE or neighbour is destination
+                drivable = neighbour.cell_type.name in (DRIVABLE if vehicular else WALKABLE) or neighbour is destination
                 
                 if not drivable:
                     continue
