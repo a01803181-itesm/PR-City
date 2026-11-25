@@ -168,21 +168,22 @@ class PRCityModel(Model):
         for cell in self.__city_grid._celllist:
             if isinstance(cell, Park):
                 park_options.add(cell)
-            elif isinstance(cell, Pavement):
-                spawn_options.add(cell)
+            if cell.coordinate[1] == 0 or cell.coordinate[1] >= 53 or cell.coordinate[0] == 0 or cell.coordinate[0] >= 37:
+                if isinstance(cell, Pavement):
+                    spawn_options.add(cell)
 
         for i in range(n_pedestrians):
-            origin_park: Optional[Park] = None
+            origin_pavement: Optional[Park] = None
             destination_park: Optional[Park] = None
-            while origin_park == destination_park:
-                origin_park = self.random.choice(list(park_options))
+            while origin_pavement == destination_park:
+                origin_pavement = self.random.choice(list(spawn_options))
                 destination_park = self.random.choice(list(park_options))
-            vehicle_direction: Side = list(self._park_exit(origin_park))[0]
-            origin_parks.append(origin_park)
-            pedestrians_directions.append(vehicle_direction)
+            pedestrian_direction: Side = list(self._park_exit(origin_pavement))[0]
+            origin_parks.append(origin_pavement)
+            pedestrians_directions.append(pedestrian_direction)
             destination_parks.append(destination_park)
 
-            logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+            logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.index}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
         return origin_parks, destination_parks, pedestrians_directions
 
