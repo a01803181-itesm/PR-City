@@ -1,11 +1,12 @@
 """Pedestrian agent definition for the PR-City Mesa multi-agent simulation."""
 
 from __future__ import annotations
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 from collections import deque
 
 from mesa.discrete_space import CellAgent, Cell
 
+from agents.zeppelin import Zeppelin
 if TYPE_CHECKING:
     from model.model import PRCityModel
     from model.map.cells import Side, Park
@@ -13,7 +14,6 @@ if TYPE_CHECKING:
 WALKABLE = ("PAVEMENT", "CROSSWALK", "FOOTBRIDGE")
 
 LIGHT_RANGE = 5  # Route cells ahead that are scanned for a pedestrian light
-
 
 class Pedestrian(CellAgent):
     """Mobile pedestrian agent that follows a BFS route over walkable cells in PR-City.
@@ -64,6 +64,10 @@ class Pedestrian(CellAgent):
         self.route: list[Cell] = self.calcularRuta()
         self.arrived = not self.route
 
+    def ask_for_directions(self) -> List[Cell]:
+        zeppelin: Zeppelin = self.model.agents.select(lambda a: isinstance(a, Zeppelin))[0]
+        return zeppelin.calculate_path(False, self.cell, self.__destination)
+    
     @property
     def destination(self) -> Park:
         """Park: Destination the pedestrian is walking to."""
