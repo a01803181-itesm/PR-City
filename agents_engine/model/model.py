@@ -9,7 +9,7 @@ from agents.vehicle import Vehicle
 from agents.traffic_light import VTL, TrafficLightColour
 from agents.zeppelin import Zeppelin
 from model.map.factory import PRCityFactory
-from model.map.cells import Road, Side, Crosswalk, Park
+from model.map.cells import Road, Side, Crosswalk, Park, Pavement
 from utils.logger import logger
 
 
@@ -132,6 +132,61 @@ class PRCityModel(Model):
 
         return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
 
+    def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Park], List[Park], List[Side], List[int]]:
+        park_options: Set[Park] = set()
+        origin_parks: List[Park] = []
+        vehicles_directions: List[Side] = []
+        destination_parks: List[Park] = []
+        vehicles_capacities: List[int] = [4 for _ in range(n_vehicles)]
+
+        for cell in self.__city_grid._celllist:
+            if isinstance(cell, Park):
+                park_options.add(cell)
+
+        for i in range(n_vehicles):
+            origin_park: Optional[Park] = None
+            destination_park: Optional[Park] = None
+            while origin_park == destination_park:
+                origin_park = self.random.choice(list(park_options))
+                destination_park = self.random.choice(list(park_options))
+            vehicle_direction: Side = list(self._park_exit(origin_park))[0]
+            origin_parks.append(origin_park)
+            vehicles_directions.append(vehicle_direction)
+            destination_parks.append(destination_park)
+
+            logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+
+        return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
+    
+    def _spawn_pedestrians(self, n_pedestrians: int) -> Tuple[List[Park], List[Park], List[Side], List[int]]:
+        park_options: Set[Park] = set()
+        spawn_options: Set[Pavement] = set()
+        origin_parks: List[Park] = []
+        pedestrians_directions: List[Side] = []
+        destination_parks: List[Park] = []
+
+        for cell in self.__city_grid._celllist:
+            if isinstance(cell, Park):
+                park_options.add(cell)
+            if cell.coordinate[1] == 0 or cell.coordinate[1] >= 53 or cell.coordinate[0] == 0 or cell.coordinate[0] >= 37:
+                if isinstance(cell, Pavement):
+                    spawn_options.add(cell)
+
+        for i in range(n_pedestrians):
+            origin_pavement: Optional[Park] = None
+            destination_park: Optional[Park] = None
+            while origin_pavement == destination_park:
+                origin_pavement = self.random.choice(list(spawn_options))
+                destination_park = self.random.choice(list(park_options))
+            pedestrian_direction: Side = list(self._park_exit(origin_pavement))[0]
+            origin_parks.append(origin_pavement)
+            pedestrians_directions.append(pedestrian_direction)
+            destination_parks.append(destination_park)
+
+            logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.index}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+
+        return origin_parks, destination_parks, pedestrians_directions
+
     @staticmethod
     def _park_exit(park: Park) -> Set[Side]:
         borders: Set[Side] = park.borders
@@ -211,7 +266,6 @@ class PRCityModel(Model):
                 return Side.Z_NEGATIVE
         return None
     
-    
     def is_near(self, a:VTL, b:VTL, radio: int) -> bool:
         """Busca si dos semaforos si estan dentro de radio"""
         coordsA = a.cell.coordinate
@@ -226,7 +280,6 @@ class PRCityModel(Model):
         
         return radio >= maxDistance
         
-    
     # def createVtlsGroups(self, vtls: List[VTL], radius: int) -> List[List[VTL]]:
     #     """Agrupa semaforos cercanos para las intersecciones"""
     #     groups: List[List[VTL]] = []
