@@ -68,7 +68,7 @@ class Vehicle(CellAgent):
 
     def ask_for_directions(self) -> List[Cell]:
         zeppelin: Zeppelin = self.model.agents.select(lambda a: isinstance(a, Zeppelin))[0]
-        return zeppelin.calculate_path(self.cell, self.destination)
+        return zeppelin.calculate_path(True, self.cell, self.destination)
 
     def mandarETA (self) -> None:
         """checa si hay semaforo en las celdas de adelante o en las vecinas y manda el eta"""
