@@ -95,11 +95,15 @@ class VTL(TrafficLight):
             return False
         
         for vtl in others:
-            if vtl is self or vtl.ETA is None:
+            if vtl.index ==self.index or vtl.ETA is None:
                 continue
             if self.ETA == vtl.ETA:
                 if self.quantityETA < vtl.quantityETA:
-                    return False
+                                return False
+                if self.quantityETA == vtl.quantityETA:
+                    if self.index > vtl.index:
+                        return False
+                
             if self.ETA > vtl.ETA:
                 return False
             
