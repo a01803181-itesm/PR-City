@@ -8,6 +8,7 @@ from mesa.visualization.components import PropertyLayerStyle, AgentPortrayalStyl
 from mesa.discrete_space import PropertyLayer
 from matplotlib.colors import ListedColormap
 import matplotlib
+from model.map.cells import CellType
 from model.model import PRCityModel
 from mesa.visualization.utils import update_counter
 from agents.traffic_light import VTL
@@ -24,15 +25,18 @@ model_params: Dict[str, Any] = {
     },
 }
 
-cell_types = {
-    "ROAD": 0,
-    "CROSSWALK":1,
-    "PARK": 2,
-    "PAVEMENT":3,
-    "MEDIAN_STRIP": 4,
-    "BUILDING": 5,
-    "FOOTBRIDGE": 6,
+cells: Dict[CellType, str] = {
+    CellType.PARK: "#F7951E",
+    CellType.CROSSWALK: "#B29062",
+    CellType.PAVEMENT: "#C7BFBF",
+    CellType.ROAD: "#2E3440",
+    CellType.MEDIAN_STRIP: "#5DA040",
+    CellType.BUILDING: "#00A8F3",
+    CellType.FOOTBRIDGE: "#A63126",
 }
+
+cell_types = { name: i for i, name in enumerate(cells) }
+colours = ListedColormap(list(cells.values()))
 
 def agentesEnMapa(agent):
     if isinstance(agent, VTL):
@@ -50,18 +54,8 @@ def agentesEnMapa(agent):
 
     return AgentPortrayalStyle(color="#444444", marker="o", size=30, zorder=3)
 
-colores = ListedColormap([
-    "#F5F5F5",
-    "#F9AC06",
-    "#F7FA46",
-    "#F9063F",
-    "#46FAEE",
-    "#464CFA",
-    "#A046FA",
-])
-
 if "coloresmapapr" not in matplotlib.colormaps:
-    matplotlib.colormaps.register(colores, name="coloresmapapr")
+    matplotlib.colormaps.register(colours, name="coloresmapapr")
 
 def crearMapa(model):
     mapa = PropertyLayer (
@@ -71,7 +65,7 @@ def crearMapa(model):
         dtype=int,
     )
     for cell in model.grid._cells.values():
-        mapa.data[cell.coordinate] = cell_types[cell.cell_type.name]
+        mapa.data[cell.coordinate] = cell_types[cell.cell_type]
 
     model.grid.add_property_layer(mapa)
 
@@ -92,7 +86,7 @@ def MapaFinal(model):
         PropertyLayerStyle(
             colormap="coloresmapapr",
             vmin=0,
-            vmax=5,
+            vmax=len(cells),
             alpha=0.5,
         )
     )
