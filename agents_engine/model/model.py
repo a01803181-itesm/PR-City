@@ -38,14 +38,19 @@ class PRCityModel(Model):
         Zeppelin.create_agents(model=self, n=1)
 
         vehicular_spawn_cells, vehicular_destinations, vehicular_spawn_directions, vehicular_capacities = self._spawn_vehicles(n_vehicles)
-        Vehicle.create_agents(
-            model=self,
-            n=n_vehicles,
-            cell=vehicular_spawn_cells,
-            direction=vehicular_spawn_directions,
-            destination=vehicular_destinations,
-            capacity=vehicular_capacities,
-        )
+        
+        try:
+            Vehicle.create_agents(
+                model=self,
+                n=n_vehicles,
+                cell=vehicular_spawn_cells,
+                direction=vehicular_spawn_directions,
+                destination=vehicular_destinations,
+                capacity=vehicular_capacities,
+            )
+        except Exception as e:
+            logger.error(e)
+            logger.info(f"{len(self.agents.select(lambda a: isinstance(a, Vehicle))) = }")
         print()
         pedestrian_spawn_cells, pedestrian_destinations, pedestrian_spawn_directions = self._spawn_pedestrians(n_pedestrians)
         Pedestrian.create_agents(model=self, n=n_pedestrians, cell=pedestrian_spawn_cells, direction=pedestrian_spawn_directions, destination=pedestrian_destinations)
@@ -151,8 +156,8 @@ class PRCityModel(Model):
                     spawn_options.add(cell)
 
         for i in range(n_pedestrians):
-            origin_pavement: Optional[Park] = None
-            destination_park: Optional[Park] = None
+            origin_pavement: Park
+            destination_park: Park
             while origin_pavement == destination_park:
                 origin_pavement = self.random.choice(list(spawn_options))
                 destination_park = self.random.choice(list(park_options))

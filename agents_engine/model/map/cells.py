@@ -181,7 +181,7 @@ class Park(PRCityCell):
         coordinate: Coordinate,
         borders: Set[Side],
         index: int,
-        capacity: int = 5,
+        capacity: int = 1000,
         expected: int = 0,
         parked: Optional[Set[Vehicle]] = None,
     ) -> None:

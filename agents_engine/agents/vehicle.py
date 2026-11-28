@@ -9,6 +9,7 @@ from mesa.discrete_space import CellAgent, Cell
 
 from agents.zeppelin import Zeppelin
 
+from utils.logger import logger
 if TYPE_CHECKING:
     from model.model import PRCityModel
     from model.map.cells import Side, Park
@@ -107,8 +108,15 @@ class Vehicle(CellAgent):
             if self.detectarColision(next_step):
                 return
 
-        self.cell = next_step
-        self.pos = next_step.coordinate 
+        try:
+            self.cell = next_step
+        except Exception as e:
+            logger.error(e)
+            logger.error(f"{self.unique_id =}")
+            logger.error(f"{self.pos =}")
+            logger.error(f"{next_step =}")
+            logger.error(f"{self.cell =}")
+        self.pos = next_step.coordinate
         self.route.pop(0)
 
         if not self.route:

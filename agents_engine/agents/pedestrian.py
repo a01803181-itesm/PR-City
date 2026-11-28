@@ -6,6 +6,7 @@ from collections import deque
 
 from mesa.discrete_space import CellAgent, Cell
 
+from utils.logger import logger
 from agents.zeppelin import Zeppelin
 if TYPE_CHECKING:
     from model.model import PRCityModel
@@ -101,12 +102,14 @@ class Pedestrian(CellAgent):
         If the next cell already holds its maximum number of pedestrians, the
         pedestrian stands still instead.
         """
-        if self._crowd_blocks():
-            self.stand()
-            return
+        # if self._crowd_blocks():
+        #     self.stand()
+        #     return
+        if len(self.route) == 0: return
 
         self.wait = False
 
+        if self.unique_id == 29: logger.info(f"{len(self.route) = }, {self.unique_id = }")
         next_step = self.route[0]
         self.cell = next_step
         self.pos = next_step.coordinate
