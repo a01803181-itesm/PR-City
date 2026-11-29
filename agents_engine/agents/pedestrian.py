@@ -83,7 +83,7 @@ class Pedestrian(CellAgent):
         self.turn(self._side_between(self.cell, self.route[0]))
         self.mandarETA()
 
-        if self._light_blocks() or self._crowd_blocks() or self.detectarVehiculo:
+        if self._light_blocks() or self._crowd_blocks() or self.detectarVehiculo():
             self.stand()
         else:
             self.walk()
