@@ -83,7 +83,7 @@ class Pedestrian(CellAgent):
         self.turn(self._side_between(self.cell, self.route[0]))
         self.mandarETA()
 
-        if self._light_blocks() or self._crowd_blocks():
+        if self._light_blocks() or self._crowd_blocks() or self.detectarVehiculo:
             self.stand()
         else:
             self.walk()
@@ -183,3 +183,18 @@ class Pedestrian(CellAgent):
         dx = target.coordinate[0] - origin.coordinate[0]
         dz = target.coordinate[1] - origin.coordinate[1]
         return sides.get((dx, dz))
+
+    def detectarVehiculo(self)-> bool:
+        from agents.vehicle import Vehicle
+
+        if not self.route:
+            return False
+
+        next_step = self.route[0]
+        if next_step.cell_type.name != "CROSSWALK":
+            return False
+
+        for agent in next_step.agents:
+            if isinstance(agent, Vehicle):
+                return True 
+        return False 

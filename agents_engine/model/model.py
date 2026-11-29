@@ -304,4 +304,4 @@ class PRCityModel(Model):
             vehicule.avanzar()
 
         for pedestrian in list(self.agents_by_type[Pedestrian]):
-            pedestrian.walk()
+            pedestrian.step()

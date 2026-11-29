@@ -104,8 +104,13 @@ class Vehicle(CellAgent):
 
         next_step = self.route[0]
 
+        if self.detectarPeaton(next_step):
+            self.wait = True
+            return 
+
         if next_step is not self.destination:
             if self.detectarColision(next_step):
+                self.wait= True
                 return
 
         try:
@@ -116,6 +121,8 @@ class Vehicle(CellAgent):
             logger.error(f"{self.pos =}")
             logger.error(f"{next_step =}")
             logger.error(f"{self.cell =}")
+            self.wait = True 
+            return           
         self.pos = next_step.coordinate
         self.route.pop(0)
 
@@ -149,6 +156,7 @@ class Vehicle(CellAgent):
         if len(vehiculos) >= 2:
             return True
 
+
         otro = vehiculos[0]
 
         x, y = self.cell.coordinate
@@ -170,3 +178,16 @@ class Vehicle(CellAgent):
             return False
 
         return True
+
+    def detectarPeaton(self, next_step:Cell) -> bool:
+        """Por si quiere pasar sobre un cruce detecte al peaton y pare"""
+        from agents.pedestrian import Pedestrian
+
+        if next_step.cell_type.name != "CROSSWALK":
+            return False
+
+        for agent in next_step.agents:
+            if isinstance(agent,Pedestrian):
+                return True
+
+        return False 
