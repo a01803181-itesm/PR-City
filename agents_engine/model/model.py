@@ -156,8 +156,8 @@ class PRCityModel(Model):
                     spawn_options.add(cell)
 
         for i in range(n_pedestrians):
-            origin_pavement: Park
-            destination_park: Park
+            origin_pavement: Optional[Park] = None
+            destination_park: Optional[Park] = None
             while origin_pavement == destination_park:
                 origin_pavement = self.random.choice(list(spawn_options))
                 destination_park = self.random.choice(list(park_options))

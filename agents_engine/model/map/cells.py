@@ -271,7 +271,7 @@ class Pavement(PRCityCell):
         pedestrians: Optional[Set[Pedestrian]] = None,
         ptl_spec: Optional[TrafficLightSpec] = None,
         has_footbridge_edge: bool = False,
-        max_pedestrians: int = 10,
+        max_pedestrians: int = 1000,
     ) -> None:
         """Initialises a Pavement cell.
 
@@ -402,7 +402,7 @@ class Crosswalk(PRCityCell):
         pedestrians: Optional[Set[Pedestrian]] = None,
         vehicle: Optional[Vehicle] = None,
         vtl_spec: Optional[TrafficLightSpec] = None,
-        max_pedestrians: int = 10,
+        max_pedestrians: int = 1000,
     ) -> None:
         """Initialises a Crosswalk cell.
 
@@ -531,7 +531,7 @@ class Footbridge(PRCityCell):
         pedestrian_flows: Set[Side],
         vehicle: Optional[Vehicle] = None,
         pedestrians: Set[Pedestrian] = set(),
-        max_pedestrians: int = 10,
+        max_pedestrians: int = 1000,
     ) -> None:
         """Initialises a Footbridge cell.
 

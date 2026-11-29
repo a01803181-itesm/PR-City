@@ -234,7 +234,7 @@ class PRCityFactory:
 
         if cell_type == CellType.PARK:
             index = int(cell_data.get("index", 1))
-            capacity = int(cell_data.get("capacity", 5))
+            capacity = int(cell_data.get("capacity", 1000))
             return Park(
                 coordinate=coordinate,
                 borders=borders,

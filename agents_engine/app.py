@@ -20,18 +20,18 @@ from model.model import PRCityModel
 model_params: Dict[str, Any] = {
     "n_vehicles": {
         "type": "SliderInt",
-        "value": 1,
+        "value": 100,
         "label": "Vehicles",
         "min": 1,
-        "max": 100,
+        "max": 200,
         "step": 1,
     },
     "n_pedestrians": {
         "type": "SliderInt",
-        "value": 1,
+        "value": 100,
         "label": "Pedestrians",
         "min": 1,
-        "max": 100,
+        "max": 1000,
         "step": 1,
     },
 }
