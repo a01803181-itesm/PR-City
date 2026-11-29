@@ -124,6 +124,11 @@ public static class PRCityProBuilderGenerator
                 pbMesh.Refresh();
             }
 
+            if (PRCity.EditorTools.PRCityMaterialCatalog.AreCustomMaterialsGenerated())
+            {
+                PRCity.EditorTools.PRCityMaterialAutoAssigner.TryApplyToCityRoot(cityRoot);
+            }
+
             AssetDatabase.SaveAssets();
 
             PrefabUtility.SaveAsPrefabAssetAndConnect(
