@@ -49,6 +49,8 @@ class TrafficLight(FixedAgent):
         self.__direction = direction
         self.__light = light
         self.__index = index
+        self.ETA: float | None = None
+        self.quantityETA: int = 0
 
     @property
     def index(self) -> int:
@@ -72,22 +74,82 @@ class TrafficLight(FixedAgent):
             colour (TrafficLightColour): New traffic light colour to display.
         """
         self.__light = colour
-        
-        
+
+    def receiveETA(self, eta:float) -> None:
+            """Recibe el tiempo estimado de llegada."""
+            if self.ETA is None or eta < self.ETA:
+                    self.ETA = eta
+            self.quantityETA += 1
+
+    def resetETA(self) -> None:
+        """Resetea el estado, cada paso se vuelve a llamar esta funcion."""
+        self.ETA = None
+        self.quantityETA = 0
+
+    def detectProblem(self)-> bool:
+        """Inicio de contract net, detecta si existen algun agente pidiendo el paso"""
+        return self.ETA is not None 
+
+    def SendContract(self, others:set[TrafficLight])-> list:
+        """Envia la solicitud de contracto a los demas del grupo"""
+        propuestas = []
+
+        for traffic_light in others:
+              propuesta = traffic_light.receiveContract(self)
+              propuestas.append(propuesta)
+        return propuestas
+
+    def receiveContract (self, contratista: TrafficLight)-> dict:
+         """Respuesta del contrato"""
+         return {
+              "agent": self,
+              "contratista": contratista,
+              "ETA": self.ETA,
+              "quantityETA": self.quantityETA
+         }
+
+    def evaluateContracts(self, propuestas: list)-> TrafficLight:
+         """Evalua quien le contesto y selecciona al contratado"""
+
+         contratado = self 
+         for propuesta in propuestas:
+            agente = propuesta["agent"]
+            eta = propuesta["ETA"]
+            cantidad = propuesta["quantityETA"]
+
+            if eta is None:
+                continue
+
+            if contratado.ETA is None:
+                contratado = agente
+                
+            elif eta < contratado.ETA:
+                 contratado = agente
+
+            elif eta == contratado.ETA:
+                 
+                 if cantidad > contratado.quantityETA:
+                      contratado = agente
+
+                 elif cantidad == contratado.quantityETA:
+                    if isinstance (agente, PTL) and isinstance (contratado, VTL):
+                           contratado = agente
+         return contratado
+
+    def awardContract(self, aceptado: bool) -> None:
+        """Aplica el contract net"""
+
+        if aceptado:
+            self.change_light(TrafficLightColour.GREEN)
+        else:
+            self.change_light(TrafficLightColour.RED)
+            
 
 class VTL(TrafficLight):
     """Vehicular Traffic Light (VTL) regulating vehicular flow on roads and crosswalks."""
     def __init__(self, model, cell, direction, light = TrafficLightColour.YELLOW, index: int = 0):
         super().__init__(model, cell, direction, light, index=index)
-        self.ETA: float | None = None
-        self.quantityETA: int = 0
-        self.ptl: PTL | None = None
-        
-    def receiveETA(self, eta:float) -> None:
-        """Recibe el tiempo estimado de llegada."""
-        if self.ETA is None or eta < self.ETA:
-                self.ETA = eta
-        self.quantityETA += 1
+        self.ptls: set[PTL] = set()
     
     def checkOthers(self, others: list[VTL]) -> bool:
         """Compara el ETA con los otros semaforos."""
@@ -109,60 +171,18 @@ class VTL(TrafficLight):
             
         return True
     
-
     def change_state(self, others: list[VTL]) -> None:
         """Cambia el color de self a verde o rojo"""
-        if self.ETA is None:
-            self.change_light(TrafficLightColour.YELLOW)
-        elif self.ptl is not None and self.ptl.light == TrafficLightColour.GREEN:
-            self.change_light(TrafficLightColour.RED)
-        elif self.checkOthers(others):
-            self.change_light(TrafficLightColour.GREEN)
-        else:
-            self.change_light(TrafficLightColour.RED)          
+        return self.checkOthers(others)         
     
-    def resetETA(self) -> None:
-        """Resetea el estado, cada paso se vuelve a llamar esta funcion."""
-        self.ETA = None
-        self.quantityETA = 0
         
 
 
 class PTL(TrafficLight):
     """Pedestrian Traffic Light (PTL) regulating pedestrian crossings on pavements."""
-    def __init__(self, model, cell, direction, vtl: VTL, light = TrafficLightColour.RED):
-        super().__init__(model, cell, direction, light)
+    def __init__(self, model, cell, direction, light = TrafficLightColour.RED, index: int = 0):
+        super().__init__(model, cell, direction, light, index= index)
         #Para que tanto vtl como ptl se conozcan
-        self.vtl = vtl
-        vtl.ptl = self
-        self.ETA: float | None = None
-        self.quantityETA: int = 0
-            
-    def receiveETA(self, eta: float) -> None:
-        """Recibe el eta de los peatones"""
-        if self.ETA is None or eta < self.ETA:
-            self.ETA = eta
-        self.quantityETA += 1
+        self.vtls: set[VTL] = set()
 
-    def checkVTL(self) -> bool:
-        """Compara con su semaforo vehicular para saber si se puede poner en verde"""
-        if self.ETA is None:
-            return False                      
-        if self.vtl.ETA is None:
-            return True                      
-        if self.ETA == self.vtl.ETA:
-            return self.quantityETA > self.vtl.quantityETA   
-        return self.ETA < self.vtl.ETA   
-    
-    def change_state(self)-> None:
-        if self.checkVTL():
-            self.change_light(TrafficLightColour.GREEN)
-        else: 
-            self.change_light(TrafficLightColour.RED)
-    
-    
-    def resetETA(self) -> None:
-        """Resetea el estado, cada paso se vuelve a llamar esta funcion."""
-        self.ETA = None
-        self.quantityETA = 0    
     

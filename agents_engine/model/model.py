@@ -7,7 +7,7 @@ from mesa.discrete_space import OrthogonalMooreGrid, Cell
 
 from agents.pedestrian import Pedestrian
 from agents.vehicle import Vehicle
-from agents.traffic_light import VTL, TrafficLightColour
+from agents.traffic_light import VTL, TrafficLightColour, PTL
 from agents.zeppelin import Zeppelin
 from model.map.factory import PRCityFactory
 from model.map.cells import Road, Side, Crosswalk, Park, Pavement
@@ -65,7 +65,18 @@ class PRCityModel(Model):
             index=vtl_indices,
         )
         self.__intersections = self._build_vtl_groups(list(vtls))
-        
+
+        ptl_cells, ptl_directions, ptl_light_colours, ptl_indices = self._collect_ptl_data()
+        ptls = PTL.create_agents(
+                    model=self,
+                    n=len(ptl_cells),
+                    cell=ptl_cells,
+                    direction=ptl_directions,
+                    light=ptl_light_colours,
+                    index=ptl_indices,
+                )
+        self._build_vtl_ptl_groups(list(vtls), list(ptls))
+
     def _build_vtl_groups(self, vtls: List[VTL]) -> List[List[VTL]]:
         """Convierte los grupos de índices del city.json en grupos de agentes VTL."""
         porIndice: Dict[int, List[VTL]] = {}
@@ -79,6 +90,67 @@ class PRCityModel(Model):
                 grupos.append(grupo)
 
         return grupos
+
+    def _build_vtl_ptl_groups (self, vtls, ptls) -> None:
+        for grupo in PRCityFactory.get_vtl_ptl_groups():
+            for vtl in vtls:
+                if vtl.index in grupo.vtl_indices:
+                    for ptl in ptls:
+                        if ptl.index in grupo.ptl_indices:
+                            vtl.ptls.add(ptl)
+                            ptl.vtls.add(vtl)
+
+    def asignTrafficLight(self) -> None:
+        vtls = list (self.agents_by_type.get(VTL, []))
+
+        porIndice: Dict[int, List[VTL]] ={}
+
+        for vtl in vtls:
+            porIndice.setdefault(vtl.index, []).append(vtl)
+
+        decisions ={}
+
+        for indice, semaforo in porIndice.items():
+            lider =semaforo[0]
+            equipo = set()
+            for grupo in self.__intersections:
+                if any (vtl.index == indice for vtl in grupo):
+                    equipo.update(grupo)
+            solicitudVTL = lider.detectProblem()
+            solicitudPTL = any(ptl.detectProblem() for ptl in lider.ptls)
+            solicitudEquipo = any(vtl.detectProblem() for vtl in equipo)
+
+            if not solicitudVTL and not solicitudPTL and not solicitudEquipo:
+                decisions[indice] = TrafficLightColour.YELLOW
+                continue
+
+            mixto = True
+            if lider.ptls and (solicitudVTL or solicitudPTL):
+                propuestas = lider.SendContract(lider.ptls)
+                contratado = lider.evaluateContracts(propuestas)
+                mixto = isinstance(contratado, VTL)
+
+            vehiculos = lider.change_state(list(equipo))
+            if mixto and vehiculos:
+                decisions[indice] = TrafficLightColour.GREEN
+            else:
+                decisions[indice] = TrafficLightColour.RED
+
+        for indice, semaforo in porIndice.items():
+            color = decisions[indice]
+
+            for vtl in semaforo:
+                if color == TrafficLightColour.YELLOW:
+                    vtl.change_light(TrafficLightColour.YELLOW)
+                    for ptl in vtl.ptls:
+                        ptl.awardContract(True)
+                else:
+                    permiso = color == TrafficLightColour.GREEN
+                    vtl.awardContract(permiso)
+
+                    for ptl in vtl.ptls:
+                        ptl.awardContract(not permiso)
+
 
     @property
     def grid(self) -> OrthogonalMooreGrid:
@@ -114,6 +186,38 @@ class PRCityModel(Model):
                     f"Light Colour: {cell.vtl_spec.initial_light}"
                 )
         return cells, vtl_directions, vtl_light_colours, vtl_indices
+
+    def _collect_ptl_data(
+            self,
+        ) -> Tuple[List[Cell], List[Side], List[TrafficLightColour], List[int]]:
+            """Collects cell references and signal metadata for all PTL-equipped cells.
+    
+            Scans the city grid for ``Pavement`` cells that define a
+            ``ptl_spec`` and prepares parallel lists for batch agent creation.
+    
+            Returns:
+                Tuple[List[Cell], List[Side], List[TrafficLightColour], List[int]]: Parallel
+                lists of target cells, facing directions, initial light colours, and shared
+                logical indices for each VTL.
+            """
+            cells: List[Cell] = []
+            ptl_directions: List[Side] = []
+            ptl_light_colours: List[TrafficLightColour] = []
+            ptl_indices: List[int] = []
+    
+            for cell in self.__city_grid._celllist:
+                if isinstance(cell, Pavement) and cell.ptl_spec:
+                    cells.append(cell)
+                    ptl_directions.append(cell.ptl_spec.direction)
+                    ptl_light_colours.append(cell.ptl_spec.initial_light)
+                    ptl_indices.append(cell.ptl_spec.index)
+                    logger.info(
+                        f"PTL {len(cells)} (idx={cell.ptl_spec.index}) | Coords{cell.coordinate}. "
+                        f"Direction: {cell.ptl_spec.direction}. "
+                        f"Light Colour: {cell.ptl_spec.initial_light}"
+                    )
+            return cells, ptl_directions, ptl_light_colours, ptl_indices
+    
 
     def _spawn_vehicles(self, n_vehicles: int) -> Tuple[List[Park], List[Park], List[Side], List[int]]:
         park_options: Set[Park] = set()
@@ -284,9 +388,11 @@ class PRCityModel(Model):
     def step(self) -> None:
         """Lo que se hace (hasta ahora), es que se resetea el tiempo de llegada, despues los vehiculos registrados mandan su tiempo
         despues por group se ponen de acuerdo de que va a a cambiar de color y luego cada vehiculo avanza"""
-        for group in self.__intersections:
-            for vtl in group:
-                vtl.resetETA()
+        for ptl in list(self.agents_by_type[PTL]):
+            ptl.resetETA()
+        
+        for vtl in list(self.agents_by_type[VTL]):
+            vtl.resetETA()
 
         for vehicule in list(self.agents_by_type[Vehicle]):
             if not vehicule.arrived and vehicule.route:
@@ -296,9 +402,7 @@ class PRCityModel(Model):
             if not pedestrian.arrived and pedestrian.route:
                 pedestrian.mandarETA()
 
-        for group in self.__intersections:
-            for vtl in group:
-                vtl.change_state(group)
+        self.asignTrafficLight()
 
         for vehicule in list(self.agents_by_type[Vehicle]):
             vehicule.avanzar()

@@ -12,7 +12,7 @@ from matplotlib.colors import ListedColormap
 
 from agents.vehicle import Vehicle
 from agents.pedestrian import Pedestrian
-from agents.traffic_light import VTL
+from agents.traffic_light import VTL, PTL
 from model.map.cells import CellType
 from model.model import PRCityModel
 
@@ -50,18 +50,27 @@ cell_types = { name: i for i, name in enumerate(cells) }
 colours = ListedColormap(list(cells.values()))
 
 def agentesEnMapa(agent):
-    if isinstance(agent, VTL):
+    if isinstance(agent, (VTL, PTL)):
         colores_semaforo = {
             "RED": "#FC1919",
             "YELLOW": "#FAEE05",
             "GREEN": "#15FA05",
         }
-        return AgentPortrayalStyle(
+        if isinstance(agent, VTL):
+            return AgentPortrayalStyle(
             color=colores_semaforo[agent.light.name],
             marker="s",
             size=30,
             zorder=2,
         )
+
+        if isinstance(agent, PTL):
+            return AgentPortrayalStyle(
+                color = colores_semaforo[agent.light.name],
+                marker="^",
+                size=30,
+                zorder=2
+            )
 
     return AgentPortrayalStyle(color="#4873FF" if isinstance(agent, Pedestrian) else "#444444", marker="o", size=30, zorder=3)
 

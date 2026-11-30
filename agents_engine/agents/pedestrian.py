@@ -81,7 +81,6 @@ class Pedestrian(CellAgent):
             return
 
         self.turn(self._side_between(self.cell, self.route[0]))
-        self.mandarETA()
 
         if self._light_blocks() or self._crowd_blocks() or self.detectarVehiculo():
             self.stand()
@@ -129,14 +128,11 @@ class Pedestrian(CellAgent):
         self.current_light = None
 
         for pasos, cell in enumerate(self.route[:LIGHT_RANGE], start=1):
-            celdas = [cell] + list(cell.neighborhood)
-
-            for celda in celdas:
-                for agent in celda.agents:
+                for agent in cell.agents:
                     if isinstance(agent, PTL):
-                        agent.receiveETA(pasos)
                         self.current_light = agent
-                        return
+                        agent.receiveETA(pasos)
+
 
     def _light_blocks(self) -> bool:
         """Rule 1a: checks if a light that is not green guards the next step.
