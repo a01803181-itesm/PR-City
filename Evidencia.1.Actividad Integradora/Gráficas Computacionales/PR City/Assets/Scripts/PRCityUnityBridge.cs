@@ -310,7 +310,8 @@ public class PRCityUnityBridge : MonoBehaviour
                     go.transform.rotation = SideToRotation(dto.direction, "PTL");
                 }
 
-                ApplyLightColor(go, dto.light);
+                ApplyLightColor(go, dto.light, prefix);
+                
             
         }
 
@@ -379,16 +380,28 @@ public class PRCityUnityBridge : MonoBehaviour
 
     }
 
-    private void ApplyLightColor(GameObject lightGo, string lightName)
+    private void ApplyLightColor(GameObject lightGo, string lightName, string prefix)
     {
 
-        Transform red = lightGo.transform.Find("Red");
-        Transform yellow = lightGo.transform.Find("Yellow");
-        Transform green = lightGo.transform.Find("Green");
+        if (prefix == "VTL")
+        {
+            Transform red = lightGo.transform.Find("Red");
+            Transform yellow = lightGo.transform.Find("Yellow");
+            Transform green = lightGo.transform.Find("Green");
 
-        if (red != null) red.gameObject.SetActive(lightName == "RED");
-        if (red != null) yellow.gameObject.SetActive(lightName == "YELLOW");
-        if (red != null) green.gameObject.SetActive(lightName == "GREEN");
+            if (red != null) red.gameObject.SetActive(lightName == "RED");
+            if (yellow != null) yellow.gameObject.SetActive(lightName == "YELLOW");
+            if (green != null) green.gameObject.SetActive(lightName == "GREEN");
+        }
+        
+        if (prefix == "PTL")
+        {
+            Transform red = lightGo.transform.Find("Red");
+            Transform green = lightGo.transform.Find("Green");
+
+            if (red != null) red.gameObject.SetActive(lightName == "RED");
+            if (green != null) green.gameObject.SetActive(lightName == "GREEN");
+        }
     }
 
     private void OnDestroy()

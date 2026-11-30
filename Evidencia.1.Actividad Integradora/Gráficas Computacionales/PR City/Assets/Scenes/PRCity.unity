@@ -74919,7 +74919,7 @@ MonoBehaviour:
   vehiclePrefab: {fileID: 4036150975422217897, guid: 040deac42df494be29bb75080bd9c9ee, type: 3}
   pedestrianPrefab: {fileID: 4512946430802500400, guid: ee097ea1271654e2eb93c6aabf37ce07, type: 3}
   vtlPrefab: {fileID: 8741054036397022778, guid: 5cace015deb064a23b46703b616e6e88, type: 3}
-  ptlPrefab: {fileID: 7378220850129958443, guid: 8bc5bb15b687f44aeb67c25bc9f88d5f, type: 3}
+  ptlPrefab: {fileID: 7997334941712039965, guid: aa335def4517c4493b175a4a9b4dff26, type: 3}
   mapOrigin: {fileID: 1665624418}
   cellCenterOffset: 0.5
   surfaceMask:
