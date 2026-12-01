@@ -221,6 +221,7 @@ class Pedestrian(CellAgent):
 
     direction: Side
     __destination: Park
+    __walk_countdown: int
 
     def __init__(
         self,
@@ -246,6 +247,7 @@ class Pedestrian(CellAgent):
         self.wait = False
         self.route: list[Cell] = self.ask_for_directions()
         self.arrived = not self.route
+        self.__walk_countdown = 3
 
     def ask_for_directions(self) -> List[Cell]:
         zeppelin: Zeppelin = self.model.agents.select(lambda a: isinstance(a, Zeppelin))[0]
@@ -258,6 +260,12 @@ class Pedestrian(CellAgent):
 
     def step(self) -> None:
         """Applies the pedestrian rules in priority order (rule 1, then rule 3)."""
+        if self.__walk_countdown:
+            self.__walk_countdown -= 1
+            return
+
+        self.__walk_countdown = 3
+
         if self.arrived:
             self.stand()
             return
