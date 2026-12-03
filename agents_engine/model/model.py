@@ -132,7 +132,7 @@
 #             vehicles_directions.append(vehicle_direction)
 #             destination_parks.append(destination_park)
 
-#             logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+#             logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) -> Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
 #         return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
     
@@ -161,7 +161,7 @@
 #             pedestrians_directions.append(pedestrian_direction)
 #             destination_parks.append(destination_park)
 
-#             logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.position}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+#             logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.position}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) -> Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
 #         return origin_parks, destination_parks, pedestrians_directions
 
@@ -544,7 +544,7 @@ class PRCityModel(Model):
             vehicles_directions.append(vehicle_direction)
             destination_parks.append(destination_park)
 
-            logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+            logger.info(f"Vehicle {i + 1} | Origin park: index = {origin_park.index}, coords = ({origin_park.coordinate[0]}x, {origin_park.coordinate[1]}y) -> Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
         return origin_parks, destination_parks, vehicles_directions, vehicles_capacities
     
@@ -573,7 +573,7 @@ class PRCityModel(Model):
             pedestrians_directions.append(pedestrian_direction)
             destination_parks.append(destination_park)
 
-            logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.position}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) → Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
+            logger.info(f"Pedestrian {i + 1} | Origin cell: index = {origin_pavement.position}, coords = ({origin_pavement.coordinate[0]}x, {origin_pavement.coordinate[1]}y) -> Destination Park: index = {destination_park.index}, coords = ({destination_park.coordinate[0]}x, {destination_park.coordinate[1]}y)")
 
         return origin_parks, destination_parks, pedestrians_directions
 

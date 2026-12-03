@@ -1,5 +1,23 @@
 import sys
+import time
 from model.model import PRCityModel
+from server.publisher import CityStatePublisher
+from server.serialiser import serialise_model_state
 
 if __name__ == "__main__":
-    model: PRCityModel = PRCityModel(n_vehicles=int(sys.argv[1]) if sys.argv[1] else 10, n_pedestrians=int(sys.argv[2]) if sys.argv[2] else 10)
+    vehicles: int = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    pedestrians: int = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+
+    model: PRCityModel = PRCityModel(n_vehicles=vehicles, n_pedestrians=pedestrians)
+    publisher: CityStatePublisher = CityStatePublisher(model=model)
+
+    tick: int = 0
+    try:
+        while True:
+            time.sleep(1.0)
+            model.step()
+            tick += 1
+            payload = serialise_model_state(model, tick)
+            publisher.publish(payload)
+    finally:
+        publisher.close()
