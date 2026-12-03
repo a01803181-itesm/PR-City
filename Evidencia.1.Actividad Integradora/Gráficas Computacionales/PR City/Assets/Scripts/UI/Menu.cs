@@ -99,6 +99,7 @@ public class Menu : MonoBehaviour
         Debug.Log($"<color=yellow>Vehicles: {Math.Round(vehicles.value)}</color>");
         Debug.Log($"<color=yellow>Pedestrians: {Math.Round(pedestrians.value)}</color>");
         StartMesaEngine(Math.Round(vehicles.value), Math.Round(pedestrians.value));
+        root.style.display = DisplayStyle.None;
     }
     private void StopMesaEngine()
     {
