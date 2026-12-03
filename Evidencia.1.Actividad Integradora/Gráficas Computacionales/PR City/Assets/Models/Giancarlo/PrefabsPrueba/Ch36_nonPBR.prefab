@@ -1519,7 +1519,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6956751818235791877}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 1.15, y: 0, z: 86.6}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
@@ -1527,7 +1527,7 @@ Transform:
   - {fileID: 3278735823431111472}
   - {fileID: 2252900184654334653}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!95 &5355934395365936601
 Animator:
   serializedVersion: 7
@@ -1537,7 +1537,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6956751818235791877}
   m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 8115b1bd09a974387aeb1aba29db0385, type: 3}
+  m_Avatar: {fileID: 9000000, guid: 3b69198c3494a4120ad306e57560dd2d, type: 3}
   m_Controller: {fileID: 9100000, guid: 11f50969e50024830a81d173c821bfa4, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
@@ -1562,7 +1562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcc439880db1e45cdbc76efb1dee871f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AgentMotion
-  moveSpeed: 50
+  moveSpeed: 1
   turnSpeed: 12
 --- !u!1 &7011784901952616837
 GameObject:

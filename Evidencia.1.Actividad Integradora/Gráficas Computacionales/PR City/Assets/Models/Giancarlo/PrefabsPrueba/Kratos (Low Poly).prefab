@@ -305,6 +305,10 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 219d41ed5fa8e44589415a5a27faef8d, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 3b69198c3494a4120ad306e57560dd2d, type: 3}
+    - target: {fileID: 5866666021909216657, guid: 219d41ed5fa8e44589415a5a27faef8d, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: c1dfd8d571c0d4e1db2244277136dfa0, type: 2}
