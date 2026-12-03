@@ -26110,6 +26110,7 @@ GameObject:
   - component: {fileID: 93655750}
   - component: {fileID: 93655749}
   - component: {fileID: 93655752}
+  - component: {fileID: 93655753}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -26235,6 +26236,35 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &93655753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93655748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1612d15d6705e574c85bc87c9710aa10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraNavigator
+  orbitSensitivity: 3.5
+  lookSensitivity: 2.5
+  minPitch: -89
+  maxPitch: 89
+  lockCursorDuringFlythrough: 1
+  panSensitivity: 0.08
+  dollyZoomSensitivity: 0.12
+  scrollZoomSensitivity: 0.18
+  initialPivotDistance: 20
+  minPivotDistance: 1
+  maxPivotDistance: 400
+  flySpeed: 15
+  minFlySpeed: 2
+  maxFlySpeed: 150
+  flySpeedScrollStep: 2.5
+  shiftMultiplier: 3
+  damping: 18
 --- !u!1 &94004992
 GameObject:
   m_ObjectHideFlags: 0
@@ -128256,6 +128286,8 @@ GameObject:
   - component: {fileID: 422876560}
   - component: {fileID: 422876559}
   - component: {fileID: 422876561}
+  - component: {fileID: 422876562}
+  - component: {fileID: 422876563}
   m_Layer: 5
   m_Name: Menu
   m_TagString: Untagged
@@ -128313,10 +128345,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65da3acdcef675848a7036d452f68a18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Menu
+  zmqSubscriber: {fileID: 422876562}
   autoLaunchPython: 1
   agentsEngineFolder: ../../../agents_engine
   venvPythonRelativePath: .venv/Scripts/python.exe
   entryScript: main.py
+--- !u!114 &422876562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422876558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d67273478b0846947ab639105feabfe8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZmqSubscriber
+  pubEndpoint: tcp://127.0.0.1:5555
+  syncEndpoint: tcp://127.0.0.1:5556
+--- !u!114 &422876563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 422876558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39cb43f034def40b5a1053a0e9b2a5db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PRCityUnityBridge
+  menu: {fileID: 422876561}
+  endpoint: tcp://127.0.0.1:5555
+  vtlPrefab: {fileID: 8741054036397022778, guid: 5cace015deb064a23b46703b616e6e88, type: 3}
+  ptlPrefab: {fileID: 7997334941712039965, guid: aa335def4517c4493b175a4a9b4dff26, type: 3}
+  mapOrigin: {fileID: 1665624418}
+  cellCenterOffset: 0.5
+  roadAndSidewalkMask:
+    serializedVersion: 2
+    m_Bits: 64
+  rayHeight: 25
+  vehiclePrefab1: {fileID: 7865571731161930841, guid: a484911448ad249eb8fcff4211f3ca5a, type: 3}
+  vehiclePrefab2: {fileID: 9033941764120229444, guid: a74bb4df76bc341a78462af9f5b33f45, type: 3}
+  vehiclePrefab3: {fileID: 7694479182830425853, guid: 5b378ba3316f64539ba4a13ed3ed6c78, type: 3}
+  vehiclePrefab4: {fileID: 4036150975422217897, guid: 040deac42df494be29bb75080bd9c9ee, type: 3}
+  vehicleSpeed: 14
+  pedestrianPrefab1: {fileID: 6956751818235791877, guid: 6cb2aa16f1b994fe6b0ad9357481d1b7, type: 3}
+  pedestrianPrefab2: {fileID: 6956751818235791877, guid: 6cb2aa16f1b994fe6b0ad9357481d1b7, type: 3}
+  pedestrianSpeed: 5
+  bridgeElevation: 3.5
+  bridgeCellType: FOOTBRIDGE
+  cellSize: 1
+  offsetCarril: 0.25
+  detectionRadius: 0.85
 --- !u!1001 &423195830
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -288638,69 +288720,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &950203014
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 950203015}
-  - component: {fileID: 950203016}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &950203015
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 950203014}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.27835, y: -0.48709, z: -24.77482}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &950203016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 950203014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39cb43f034def40b5a1053a0e9b2a5db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PRCityUnityBridge
-  endpoint: tcp://127.0.0.1:5555
-  vtlPrefab: {fileID: 8741054036397022778, guid: 5cace015deb064a23b46703b616e6e88, type: 3}
-  ptlPrefab: {fileID: 7997334941712039965, guid: aa335def4517c4493b175a4a9b4dff26, type: 3}
-  mapOrigin: {fileID: 1665624418}
-  cellCenterOffset: 0.5
-  roadAndSidewalkMask:
-    serializedVersion: 2
-    m_Bits: 64
-  rayHeight: 25
-  vehiclePrefab1: {fileID: 7865571731161930841, guid: a484911448ad249eb8fcff4211f3ca5a, type: 3}
-  vehiclePrefab2: {fileID: 9033941764120229444, guid: a74bb4df76bc341a78462af9f5b33f45, type: 3}
-  vehiclePrefab3: {fileID: 7694479182830425853, guid: 5b378ba3316f64539ba4a13ed3ed6c78, type: 3}
-  vehiclePrefab4: {fileID: 4036150975422217897, guid: 040deac42df494be29bb75080bd9c9ee, type: 3}
-  vehicleSpeed: 14
-  pedestrianPrefab1: {fileID: 6956751818235791877, guid: 6cb2aa16f1b994fe6b0ad9357481d1b7, type: 3}
-  pedestrianPrefab2: {fileID: 6956751818235791877, guid: 6cb2aa16f1b994fe6b0ad9357481d1b7, type: 3}
-  pedestrianSpeed: 5
-  bridgeElevation: 3.5
-  bridgeCellType: FOOTBRIDGE
 --- !u!43 &950482074
 Mesh:
   m_ObjectHideFlags: 0
@@ -484861,6 +484880,12 @@ PrefabInstance:
     - {fileID: 6193425258428781588, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
     - {fileID: 2493521094188313953, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
     - {fileID: 7726020412433075587, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
+    - {fileID: 6511009235250302275, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
+    - {fileID: 4070787618533535041, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
+    - {fileID: 7918864350619156889, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
+    - {fileID: 659450543874540142, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
+    - {fileID: 5040475072312093900, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
+    - {fileID: 5798618905960544257, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6041921376220360213, guid: 1e1add42e1dfc4fe29bef1f894f29605, type: 3}
       insertIndex: -1
@@ -686928,6 +686953,5 @@ SceneRoots:
   - {fileID: 942937662}
   - {fileID: 622195160}
   - {fileID: 1504111378}
-  - {fileID: 950203015}
   - {fileID: 702413735}
   - {fileID: 422876560}

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-// using System.Numerics;
-using System.Runtime.Serialization;
 using System.Threading;
 using NetMQ;
 using NetMQ.Sockets;
@@ -43,6 +41,8 @@ public class CityStatePayloadDto
 
 public class PRCityUnityBridge : MonoBehaviour
 {
+    [Header("Menu")]
+    [SerializeField] private Menu menu;
     [Header("ZeroMQ")]
     [SerializeField] private string endpoint = "tcp://127.0.0.1:5555";
 
@@ -77,18 +77,59 @@ public class PRCityUnityBridge : MonoBehaviour
     [SerializeField] private float offsetCarril = 0.25f;
     [SerializeField] private float detectionRadius = 0.85f;
 
-    private readonly ConcurrentQueue<string> _queue = new ConcurrentQueue<string>();
-    private readonly Dictionary<int, GameObject> _vehicles = new Dictionary<int, GameObject>();
-    private readonly Dictionary<int, GameObject> _pedestrians = new Dictionary<int, GameObject>();
-    private readonly Dictionary<int, GameObject> _vtls = new Dictionary<int, GameObject>();
-    private readonly Dictionary<int, GameObject> _ptls = new Dictionary<int, GameObject>();
+    private readonly ConcurrentQueue<string> _queue = new();
+    private readonly Dictionary<int, GameObject> _vehicles = new();
+    private readonly Dictionary<int, GameObject> _pedestrians = new();
+    private readonly Dictionary<int, GameObject> _vtls = new();
+    private readonly Dictionary<int, GameObject> _ptls = new();
 
-    private readonly Dictionary<int, Vector3> _vehicleTargets = new Dictionary<int, Vector3>();
-    private readonly Dictionary<int, Vector3> _pedestrianTargets = new Dictionary<int, Vector3>();
+    private readonly Dictionary<int, Vector3> _vehicleTargets = new();
+    private readonly Dictionary<int, Vector3> _pedestrianTargets = new();
 
     private Thread _thread;
     private volatile bool _running;
     private int _lastTick = -1;
+
+    private void OnEnable()
+    {
+        if (menu != null)
+        {
+            menu.OnSimulationRestarted += HandleSimulationRestarted;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (menu != null)
+        {
+            menu.OnSimulationRestarted -= HandleSimulationRestarted;
+        }
+    }
+
+    public void HandleSimulationRestarted()
+    {
+        while (_queue.TryDequeue(out _)) { }
+        _lastTick = -1;
+        DestroyAndClear(_vehicles);
+        DestroyAndClear(_pedestrians);
+        DestroyAndClear(_vtls);
+        DestroyAndClear(_ptls);
+
+        _vehicleTargets.Clear();
+        _pedestrianTargets.Clear();
+    }
+
+    private void DestroyAndClear(Dictionary<int, GameObject> pool)
+    {
+        foreach (var kvp in pool)
+        {
+            if (kvp.Value != null)
+            {
+                Destroy(kvp.Value);
+            }
+        }
+        pool.Clear();
+    }
 
     private void Start()
     {
