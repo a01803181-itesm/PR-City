@@ -5,8 +5,9 @@ colour sequences according to the log record's severity.
 """
 
 import logging
+import sys
 
-SUCCESS = 60
+SUCCESS = 25
 
 logging.addLevelName(SUCCESS, "SUCCESS")
 
@@ -40,8 +41,16 @@ class ColouredFormatter(logging.Formatter):
         record.msg = f"{record.msg}"
         return super().format(record)
 
-handler = logging.StreamHandler()
-handler.setFormatter(ColouredFormatter("[%(levelname)s] %(message)s"))
-logging.basicConfig(level=logging.INFO, handlers=[handler])
+formatter = ColouredFormatter("[%(levelname)s] %(message)s")
+
+handler_stdout = logging.StreamHandler(sys.stdout)
+handler_stdout.setLevel(logging.INFO)
+handler_stdout.setFormatter(formatter)
+
+handler_stderr = logging.StreamHandler(sys.stderr)
+handler_stderr.setLevel(logging.WARNING)
+handler_stderr.setFormatter(formatter)
+
+logging.basicConfig(level=logging.INFO, handlers=[handler_stdout, handler_stderr])
 
 logger = logging.getLogger(__name__)
