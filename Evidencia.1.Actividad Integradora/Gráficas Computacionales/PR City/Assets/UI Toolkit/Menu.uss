@@ -1,0 +1,31 @@
+:root {
+}
+
+
+
+.unity-base-slider__text-field {
+    min-width: 150px;
+}
+
+.unity-base-field__input {
+    background-color: rgba(0, 0, 0, 0);
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+}
+
+.button:hover {
+    background-color: rgb(174, 234, 213);
+    align-self: center;
+    -unity-font-definition: url("project://database/Assets/Fonts/Michroma-Regular.ttf?fileID=12800000&guid=d1bcfc53a97b05a42812689d370bba37&type=3#Michroma-Regular");
+}
+
+.button {
+    width: 50%;
+    background-color: rgb(163, 226, 204);
+    -unity-font-definition: url("project://database/Assets/Fonts/Michroma-Regular.ttf?fileID=12800000&guid=d1bcfc53a97b05a42812689d370bba37&type=3#Michroma-Regular");
+    -unity-font-style: bold;
+    font-size: 20px;
+    align-self: center;
+}

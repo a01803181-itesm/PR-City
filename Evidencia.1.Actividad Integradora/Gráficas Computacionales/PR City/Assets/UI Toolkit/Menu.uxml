@@ -1,0 +1,13 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Menu.uss?fileID=7433441132597879392&amp;guid=d8ea1c0fb08592c44a57384a9c4a8c1f&amp;type=3#Menu"/>
+    <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.745);">
+        <ui:Label text="PR City" name="PR-City" style="font-size: 120px; -unity-font-style: bold; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Michroma-Regular.ttf?fileID=12800000&amp;guid=d1bcfc53a97b05a42812689d370bba37&amp;type=3#Michroma-Regular&quot;); -unity-text-align: upper-center; color: rgb(255, 255, 255);"/>
+        <ui:VisualElement name="Sliders" style="height: 40%; justify-content: center;">
+            <ui:Slider label="Vehicles" value="150" high-value="200" fill="true" inverted="false" name="Vehicles" show-input-field="true" low-value="1" style="-unity-font-definition: url(&quot;project://database/Assets/Fonts/Michroma-Regular.ttf?fileID=12800000&amp;guid=d1bcfc53a97b05a42812689d370bba37&amp;type=3#Michroma-Regular&quot;); font-size: 40px; color: rgb(255, 255, 255);"/>
+            <ui:Slider label="Pedestrians" value="150" high-value="200" name="Pedestrians" fill="true" show-input-field="true" low-value="1" style="font-size: 40px; -unity-font-definition: url(&quot;project://database/Assets/Fonts/Michroma-Regular.ttf?fileID=12800000&amp;guid=d1bcfc53a97b05a42812689d370bba37&amp;type=3#Michroma-Regular&quot;); -unity-text-align: upper-center; color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Button" style="flex-grow: 1; justify-content: center;">
+            <ui:Button text="Restart Simulation" name="Restart-Simulation" class="button"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
