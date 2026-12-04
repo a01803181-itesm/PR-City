@@ -132,21 +132,33 @@ class PRCityFactory:
             ) from exc
 
     @classmethod
-    def _parse_light_spec(cls, light_data: Any, default_dir: str) -> Optional[TrafficLightSpec]:
+    def _parse_light_spec(
+        cls,
+        light_data: Any,
+        default_dir: str,
+        default_light: str = "YELLOW",
+        allow_yellow: bool = True,
+    ) -> Optional[TrafficLightSpec]:
         """Parses a JSON traffic light dictionary into a ``TrafficLightSpec``.
 
         Args:
             light_data (Any): Raw ``vtl`` or ``ptl`` JSON field from a cell entry.
             default_dir (str): Fallback ``Side`` name if ``direction`` is omitted.
+            default_light (str): Default colour string if omitted (``"YELLOW"`` for VTL,
+                ``"GREEN"`` for PTL).
+            allow_yellow (bool): When ``False`` (for PTLs), maps ``YELLOW`` to ``GREEN``.
 
         Returns:
             Optional[TrafficLightSpec]: Parsed specification if enabled, or ``None``.
         """
         if not isinstance(light_data, dict) or not light_data.get("enabled", True):
             return None
+        colour = cls._parse_colour(light_data.get("light", default_light))
+        if not allow_yellow and colour == TrafficLightColour.YELLOW:
+            colour = TrafficLightColour.GREEN
         return TrafficLightSpec(
             direction=cls._parse_side(light_data.get("direction", default_dir)),
-            initial_light=cls._parse_colour(light_data.get("light", "YELLOW")),
+            initial_light=colour,
             index=int(light_data.get("index", 0)),
         )
 
@@ -266,7 +278,12 @@ class PRCityFactory:
                 coordinate=coordinate,
                 borders=borders,
                 flow=flows,
-                ptl_spec=cls._parse_light_spec(cell_data.get("ptl"), default_dir="X_POSITIVE"),
+                ptl_spec=cls._parse_light_spec(
+                    cell_data.get("ptl"),
+                    default_dir="X_POSITIVE",
+                    default_light="GREEN",
+                    allow_yellow=False,
+                ),
                 has_footbridge_edge=has_footbridge_edge,
             )
 

@@ -1,72 +1,303 @@
-from __future__ import annotations
-from collections import deque
-from typing import TYPE_CHECKING, List, Set
+"""Centralised non-agentic GPS navigation service (Zeppelin) for PR-City.
 
-from mesa.discrete_space import FixedAgent, Cell
+Computes flow- and border-compliant routes for ``Vehicle`` and ``Pedestrian``
+agents using a Hybrid Congestion + Planned-Load Weighted Dijkstra search with
+keep-right bidirectional separation so multi-lane and two-way corridors flow
+smoothly without oscillatory detours.
+"""
+
+from __future__ import annotations
+
+import heapq
+import itertools
+from collections import Counter
+from typing import Dict, Iterable, List, Optional, Tuple, TYPE_CHECKING
+
+from mesa.discrete_space import Cell, FixedAgent
 
 from utils.logger import logger
 
 if TYPE_CHECKING:
+    from agents.vehicle import Vehicle
     from model.model import PRCityModel
 
 DRIVABLE = ("ROAD", "CROSSWALK", "FOOTBRIDGE")
 WALKABLE = ("CROSSWALK", "PAVEMENT", "FOOTBRIDGE")
+PLANNED_HORIZON = 8
+
 
 class Zeppelin(FixedAgent):
+    """Non-agentic GPS service computing congestion-aware shortest routes."""
+
     def __init__(self, model: PRCityModel) -> None:
         super().__init__(model)
         self.pos = model.grid.width // 2, model.grid.height // 2
-        logger.info(f"Zeppelin location: {self.pos}")
+        self._planned_load: Counter[Tuple[int, int]] = Counter()
+        self._tie_counter = itertools.count()
+        logger.info(f"Zeppelin GPS service initialised at: {self.pos}")
 
-    def calculate_path(self, vehicular: bool, origin: Cell, destination: Cell) -> List[Cell]:
-        visited: Set[Cell] = { origin }
-        queue = deque([(origin, [])])
+    def refresh_planned_load(
+        self,
+        vehicles: Iterable[Vehicle],
+        horizon: int = PLANNED_HORIZON,
+    ) -> None:
+        """Rebuilds the short-horizon corridor load map from active vehicles."""
+        load: Counter[Tuple[int, int]] = Counter()
+        for veh in vehicles:
+            if getattr(veh, "arrived", False):
+                continue
+            for cell in veh.route[:horizon]:
+                if cell.cell_type.name != "PARK":
+                    load[cell.coordinate] += 1
+        self._planned_load = load
 
-        while queue:
-            current, path = queue.popleft()
+    def register_route(self, route: List[Cell], horizon: int = PLANNED_HORIZON) -> None:
+        """Incrementally records a newly assigned vehicular route into planned load."""
+        for cell in route[:horizon]:
+            if cell.cell_type.name != "PARK":
+                self._planned_load[cell.coordinate] += 1
 
-            if current == destination:
-                return path
+    def calculate_path(
+        self,
+        vehicular: bool,
+        origin: Cell,
+        destination: Cell,
+        blocked_penalties: Optional[Dict[Tuple[int, int], float]] = None,
+        register: bool = True,
+    ) -> List[Cell]:
+        """Computes a minimum-cost path from ``origin`` to ``destination``."""
+        if origin is destination:
+            return []
 
-            for neighbour in self._neighbours(vehicular, current, destination):
-                if neighbour in visited:
-                    continue
+        path = self._dijkstra(
+            vehicular=vehicular,
+            origin=origin,
+            destination=destination,
+            blocked_penalties=blocked_penalties,
+            strict_flows=True,
+        )
+        if not path:
+            path = self._dijkstra(
+                vehicular=vehicular,
+                origin=origin,
+                destination=destination,
+                blocked_penalties=blocked_penalties,
+                strict_flows=False,
+            )
 
-                visited.add(neighbour)
-                queue.append((neighbour, path + [neighbour]))
+        if vehicular and register and path:
+            self.register_route(path)
+        return path
+
+    def _dijkstra(
+        self,
+        vehicular: bool,
+        origin: Cell,
+        destination: Cell,
+        blocked_penalties: Optional[Dict[Tuple[int, int], float]],
+        strict_flows: bool,
+    ) -> List[Cell]:
+        rng = self.model.random
+        penalties = blocked_penalties or {}
+
+        dist: Dict[Cell, float] = {origin: 0.0}
+        parent: Dict[Cell, Cell] = {}
+        heading_at: Dict[Cell, Tuple[int, int]] = {}
+        heap: List[Tuple[float, int, Cell]] = [(0.0, next(self._tie_counter), origin)]
+
+        while heap:
+            cost_u, _, current = heapq.heappop(heap)
+            if current is destination:
+                return self._reconstruct(parent, origin, destination)
+
+            if cost_u > dist.get(current, float("inf")):
+                continue
+
+            prev_vec = heading_at.get(current)
+            for neighbour in self._neighbours(
+                vehicular=vehicular,
+                cell=current,
+                destination=destination,
+                strict_flows=strict_flows,
+            ):
+                step_vec = (
+                    neighbour.coordinate[0] - current.coordinate[0],
+                    neighbour.coordinate[1] - current.coordinate[1],
+                )
+                turn_penalty = 0.14 if (prev_vec is not None and step_vec != prev_vec) else 0.0
+                step_cost = turn_penalty + self._edge_cost(
+                    vehicular=vehicular,
+                    target=neighbour,
+                    destination=destination,
+                    step_vec=step_vec,
+                    penalties=penalties,
+                    jitter=rng.uniform(0.0, 0.03),
+                )
+                new_cost = cost_u + step_cost
+                if new_cost < dist.get(neighbour, float("inf")):
+                    dist[neighbour] = new_cost
+                    parent[neighbour] = current
+                    heading_at[neighbour] = step_vec
+                    heapq.heappush(heap, (new_cost, next(self._tie_counter), neighbour))
 
         return []
 
     @staticmethod
-    def _neighbours(vehicular: bool, cell: Cell, destination: Cell) -> List[Cell]: 
-            """Ya checa en que direccion debe de ir y checa si las celdas son para que pueda manejar en """
-            from model.map.cells import Side, Road
-            result = []
+    def _reconstruct(parent: Dict[Cell, Cell], origin: Cell, destination: Cell) -> List[Cell]:
+        path: List[Cell] = []
+        node = destination
+        while node is not origin:
+            path.append(node)
+            node = parent[node]
+        path.reverse()
+        return path
 
-            directions = {
-                (1, 0): Side.X_POSITIVE,
-                (-1, 0): Side.X_NEGATIVE,
-                (0, 1): Side.Z_POSITIVE,
-                (0, -1): Side.Z_NEGATIVE,
-            }
-    
-            for neighbour in cell.neighborhood:
-                drivable = neighbour.cell_type.name in (DRIVABLE if vehicular else WALKABLE) or neighbour is destination
-                
-                if not drivable:
-                    continue
-    
-                ladox = neighbour.coordinate[0] - cell.coordinate[0]
-                ladoz = neighbour.coordinate[1] - cell.coordinate[1]
-    
-                steps = directions.get((ladox, ladoz))
-    
-                if steps is None:
-                    continue
-    
-                if isinstance(cell, Road) and steps not in cell.flow:
-                    continue
-    
-                result.append(neighbour)
+    def _edge_cost(
+        self,
+        vehicular: bool,
+        target: Cell,
+        destination: Cell,
+        step_vec: Tuple[int, int],
+        penalties: Dict[Tuple[int, int], float],
+        jitter: float,
+    ) -> float:
+        if target is destination or target.cell_type.name == "PARK":
+            return 1.0
 
-            return result
+        cost = 1.0 + jitter
+        coord = target.coordinate
+        if coord in penalties:
+            cost += penalties[coord]
+
+        if vehicular:
+            from agents.pedestrian import Pedestrian
+            from agents.vehicle import Vehicle
+            from model.map.cells import Crosswalk, Road, Side
+
+            veh_count = 0
+            stalled = False
+            ped_on_crosswalk = False
+
+            for agent in target.agents:
+                if isinstance(agent, Vehicle) and not getattr(agent, "arrived", False):
+                    veh_count += 1
+                    if getattr(agent, "wait_ticks", 0) >= 3:
+                        stalled = True
+                elif isinstance(agent, Pedestrian) and target.cell_type.name == "CROSSWALK":
+                    ped_on_crosswalk = True
+
+            cost += 2.5 * veh_count
+            if stalled:
+                cost += 2.0
+            cost += min(2.5, 0.35 * self._planned_load.get(coord, 0))
+            if ped_on_crosswalk:
+                cost += 1.5
+
+            flows = (
+                target.flow
+                if isinstance(target, Road)
+                else (target.vehicular_flows if isinstance(target, Crosswalk) else set())
+            )
+            if flows:
+                bi_x = {Side.X_POSITIVE, Side.X_NEGATIVE}.issubset(flows)
+                bi_z = {Side.Z_POSITIVE, Side.Z_NEGATIVE}.issubset(flows)
+
+                if bi_x and step_vec[0] != 0:
+                    if step_vec == (1, 0):
+                        if Side.Z_POSITIVE in target.borders and Side.Z_NEGATIVE not in target.borders:
+                            cost += 0.65
+                    elif step_vec == (-1, 0):
+                        if Side.Z_NEGATIVE in target.borders and Side.Z_POSITIVE not in target.borders:
+                            cost += 0.65
+                    if {Side.Z_POSITIVE, Side.Z_NEGATIVE}.issubset(target.borders):
+                        cost += 0.8
+
+                if bi_z and step_vec[1] != 0:
+                    if step_vec == (0, 1):
+                        if Side.X_NEGATIVE in target.borders and Side.X_POSITIVE not in target.borders:
+                            cost += 0.65
+                    elif step_vec == (0, -1):
+                        if Side.X_POSITIVE in target.borders and Side.X_NEGATIVE not in target.borders:
+                            cost += 0.65
+                    if {Side.X_POSITIVE, Side.X_NEGATIVE}.issubset(target.borders):
+                        cost += 0.8
+        else:
+            peds = getattr(target, "pedestrians", None)
+            if peds:
+                cost += 0.15 * len(peds)
+
+        return cost
+
+    @staticmethod
+    def _neighbours(
+        vehicular: bool,
+        cell: Cell,
+        destination: Cell,
+        strict_flows: bool = True,
+    ) -> List[Cell]:
+        """Returns orthogonal neighbours reachable under flow and border rules."""
+        from model.map.cells import Crosswalk, Footbridge, Park, Pavement, Road, Side
+
+        directions = {
+            (1, 0): Side.X_POSITIVE,
+            (-1, 0): Side.X_NEGATIVE,
+            (0, 1): Side.Z_POSITIVE,
+            (0, -1): Side.Z_NEGATIVE,
+        }
+        opposite = {
+            Side.X_POSITIVE: Side.X_NEGATIVE,
+            Side.X_NEGATIVE: Side.X_POSITIVE,
+            Side.Z_POSITIVE: Side.Z_NEGATIVE,
+            Side.Z_NEGATIVE: Side.Z_POSITIVE,
+        }
+
+        allowed_types = DRIVABLE if vehicular else WALKABLE
+        result: List[Cell] = []
+
+        for neighbour in cell.neighborhood:
+            dx = neighbour.coordinate[0] - cell.coordinate[0]
+            dz = neighbour.coordinate[1] - cell.coordinate[1]
+            step = directions.get((dx, dz))
+            if step is None:
+                continue
+
+            if neighbour.cell_type.name not in allowed_types and neighbour is not destination:
+                continue
+
+            opp = opposite[step]
+
+            if vehicular and strict_flows:
+                if isinstance(cell, Park) and step in cell.borders:
+                    continue
+                if neighbour is destination and isinstance(neighbour, Park) and opp in neighbour.borders:
+                    continue
+
+            if vehicular:
+                if strict_flows and not isinstance(cell, Park) and neighbour is not destination:
+                    if step in cell.borders or opp in neighbour.borders:
+                        continue
+
+                if strict_flows and neighbour is not destination:
+                    if isinstance(cell, Road) and cell.flow and step not in cell.flow:
+                        continue
+                    if isinstance(cell, (Crosswalk, Footbridge)) and cell.vehicular_flows:
+                        if step not in cell.vehicular_flows:
+                            continue
+                    if isinstance(neighbour, Road) and neighbour.flow == {opp}:
+                        continue
+                    if isinstance(neighbour, (Crosswalk, Footbridge)) and neighbour.vehicular_flows == {opp}:
+                        continue
+            else:
+                if strict_flows and neighbour is not destination:
+                    if isinstance(cell, Pavement) and isinstance(neighbour, Footbridge):
+                        if cell.flow and step not in cell.flow and not cell.has_footbridge_edge:
+                            continue
+                    elif isinstance(cell, Pavement) and cell.flow and step not in cell.flow:
+                        continue
+                    elif isinstance(cell, (Crosswalk, Footbridge)) and cell.pedestrian_flows:
+                        if step not in cell.pedestrian_flows:
+                            continue
+
+            result.append(neighbour)
+
+        return result
