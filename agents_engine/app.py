@@ -23,8 +23,8 @@ model_params: Dict[str, Any] = {
         "value": 100,
         "label": "Vehicles",
         "min": 1,
-        "max": 500,
-        "step": 50,
+        "max": 1000,
+        "step": 100,
     },
     "n_pedestrians": {
         "type": "SliderInt",
@@ -32,7 +32,7 @@ model_params: Dict[str, Any] = {
         "label": "Pedestrians",
         "min": 1,
         "max": 1000,
-        "step": 50,
+        "step": 100,
     },
 }
 
