@@ -10,10 +10,11 @@ public class Menu : MonoBehaviour
 
     [Header("Mesa Engine Config")]
     [SerializeField] private bool autoLaunchPython = true;
+    [SerializeField] private bool macOS = false;
     [SerializeField] private string agentsEngineFolder = "../../../agents_engine";
-    [SerializeField] private string venvPythonRelativePath = ".venv/Scripts/python.exe";
     [SerializeField] private string entryScript = "main.py";
 
+    private string venvPythonRelativePath = ".venv/Scripts/python.exe";
     public event Action OnSimulationRestarted;
 
     private VisualElement root;
@@ -28,6 +29,8 @@ public class Menu : MonoBehaviour
         if (autoLaunchPython)
         {
             _engine.Start(GetUnityRoot(), agentsEngineFolder, venvPythonRelativePath, entryScript, 100, 100);
+            venvPythonRelativePath = macOS ? ".venv/Scripts/python.exe" : ".venv/bin/python3";
+            Debug.Log($".venv path: {venvPythonRelativePath}");
         }
     }
 
