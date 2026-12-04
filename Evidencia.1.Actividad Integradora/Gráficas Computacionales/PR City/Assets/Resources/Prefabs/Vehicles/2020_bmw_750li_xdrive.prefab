@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 7cff68b1d61afd04791cac12ee8d9985, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 7cff68b1d61afd04791cac12ee8d9985, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y

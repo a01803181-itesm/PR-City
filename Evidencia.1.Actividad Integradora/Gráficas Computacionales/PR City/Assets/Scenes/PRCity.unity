@@ -128386,10 +128386,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   rayHeight: 25
-  vehiclePrefab1: {fileID: 7865571731161930841, guid: a484911448ad249eb8fcff4211f3ca5a, type: 3}
-  vehiclePrefab2: {fileID: 9033941764120229444, guid: a74bb4df76bc341a78462af9f5b33f45, type: 3}
-  vehiclePrefab3: {fileID: 7694479182830425853, guid: 5b378ba3316f64539ba4a13ed3ed6c78, type: 3}
-  vehiclePrefab4: {fileID: 4036150975422217897, guid: 040deac42df494be29bb75080bd9c9ee, type: 3}
+  vehiclesResourcesPath: Prefabs/Vehicles
   vehicleSpeed: 14
   pedestrianPrefab1: {fileID: 6956751818235791877, guid: 6cb2aa16f1b994fe6b0ad9357481d1b7, type: 3}
   pedestrianPrefab2: {fileID: 6956751818235791877, guid: 6cb2aa16f1b994fe6b0ad9357481d1b7, type: 3}
