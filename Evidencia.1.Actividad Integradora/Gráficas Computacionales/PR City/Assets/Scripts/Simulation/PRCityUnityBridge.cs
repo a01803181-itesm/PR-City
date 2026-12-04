@@ -33,6 +33,7 @@ public class TrafficLightDto
 public class CityStatePayloadDto
 {
     public int tick;
+    public bool finished;
     public List<MobileAgentDto> vehicles;
     public List<MobileAgentDto> pedestrians;
     public List<TrafficLightDto> vtls;
@@ -89,6 +90,7 @@ public class PRCityUnityBridge : MonoBehaviour
     private Thread _thread;
     private volatile bool _running;
     private int _lastTick = -1;
+    private bool _hasFinished;
 
     private void OnEnable()
     {
@@ -160,15 +162,28 @@ public class PRCityUnityBridge : MonoBehaviour
 
     private void Update()
     {
-        string latest = null;
+        string latestStateJson = null;
+        bool finishedReceived = false;
+        
         while (_queue.TryDequeue(out string msg))
         {
-            latest = msg;
+            if (string.IsNullOrEmpty(msg)) continue;
+
+            if (msg.Contains("\"finished\""))
+            {
+                CityStatePayloadDto endMsg = JsonUtility.FromJson<CityStatePayloadDto>(msg);
+                if (endMsg != null && endMsg.finished)
+                {
+                    finishedReceived = true;
+                    continue;
+                }
+            }
+            latestStateJson = msg;
         }
 
-        if (!string.IsNullOrEmpty(latest))
+        if (!string.IsNullOrEmpty(latestStateJson))
         {
-            CityStatePayloadDto state = JsonUtility.FromJson<CityStatePayloadDto>(latest);
+            CityStatePayloadDto state = JsonUtility.FromJson<CityStatePayloadDto>(latestStateJson);
             if (state != null && state.tick > _lastTick)
             {
                 _lastTick = state.tick;
@@ -181,6 +196,13 @@ public class PRCityUnityBridge : MonoBehaviour
 
         MoveSmoothly(_vehicles, _vehicleTargets, vehicleSpeed);
         MoveSmoothly(_pedestrians, _pedestrianTargets, pedestrianSpeed);
+
+        if (finishedReceived && !_hasFinished)
+        {
+            _hasFinished = true;
+            Debug.Log($"[PR-City] <color=green> Simulation finished notification received from Mesa.</color>");
+            EndManager.Enviar("X");
+        }
     }
 
     private void SyncVehicles(List<MobileAgentDto> items)

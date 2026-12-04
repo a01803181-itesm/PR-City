@@ -284,6 +284,7 @@ class Vehicle(CellAgent):
         """Marks the vehicle as arrived inside its destination Park."""
         self.route.clear()
         self.arrived = True
+        self.model.decrease_n_vehicles_not_arrived()
         self.wait = False
         self.wait_ticks = 0
         self.stuck_ticks = 0

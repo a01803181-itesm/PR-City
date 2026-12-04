@@ -10,7 +10,6 @@ from mesa.visualization.utils import update_counter
 import matplotlib
 from matplotlib.colors import ListedColormap
 
-from agents.vehicle import Vehicle
 from agents.pedestrian import Pedestrian
 from agents.traffic_light import VTL, PTL
 from model.map.cells import CellType

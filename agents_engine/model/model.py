@@ -29,6 +29,8 @@ class PRCityModel(Model):
     __city_grid: OrthogonalMooreGrid
     __parks: List[Park]
     __intersections: List[List[VTL]]
+    __total_vehicles_not_arrived: int
+    __total_pedestrians_not_arrived: int
     zeppelin: Zeppelin
     vtls_by_index: Dict[int, List[VTL]]
     ptls_by_index: Dict[int, List[PTL]]
@@ -37,6 +39,9 @@ class PRCityModel(Model):
         super().__init__(rng=None)
 
         self.__city_grid = PRCityFactory.build_city(rng=self.random, force_reload=True)
+        self.__total_vehicles_not_arrived = n_vehicles
+        self.__total_pedestrians_not_arrived = n_pedestrians
+        self.running = (self.__total_vehicles_not_arrived or self.__total_pedestrians_not_arrived)
         self.__parks = [cell for cell in self.__city_grid._celllist if isinstance(cell, Park)]
         self.zeppelin = Zeppelin(self)
 
@@ -119,6 +124,12 @@ class PRCityModel(Model):
                 direction=pedestrian_spawn_directions,
                 destination=pedestrian_destinations,
             )
+
+    def decrease_n_vehicles_not_arrived(self) -> None:
+        self.__total_vehicles_not_arrived -= 1
+
+    def decrease_n_pedestrians_not_arrived(self) -> None:
+        self.__total_pedestrians_not_arrived -= 1
 
     @property
     def grid(self) -> OrthogonalMooreGrid:
@@ -428,6 +439,9 @@ class PRCityModel(Model):
 
     def step(self) -> None:
         """Advances the PR-City simulation by one discrete time step."""
+        if self.__total_vehicles_not_arrived <= 0 and self.__total_pedestrians_not_arrived <= 0:
+            self.running = False
+            return
         vehicles = list(self.agents_by_type.get(Vehicle, ()))
         pedestrians = list(self.agents_by_type.get(Pedestrian, ()))
 
@@ -458,3 +472,6 @@ class PRCityModel(Model):
         self.random.shuffle(pedestrians)
         for pedestrian in pedestrians:
             pedestrian.step()
+
+        if self.__total_vehicles_not_arrived <= 0 and self.__total_pedestrians_not_arrived <= 0:
+            self.running = False

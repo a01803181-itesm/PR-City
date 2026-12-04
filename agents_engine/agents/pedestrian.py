@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 WALKABLE = ("PAVEMENT", "CROSSWALK", "FOOTBRIDGE")
 LIGHT_RANGE = 5
-WALK_CADENCE_TICKS = 3
+WALK_CADENCE_TICKS = 1
 PATIENCE_MIN = 10
 PATIENCE_MAX = 15
 PATIENCE_CANDIDATES = 4
@@ -104,10 +104,15 @@ class Pedestrian(CellAgent):
         """int: Initial randomised patience budget for this pedestrian."""
         return self.__patience_capacity
 
+    def _mark_arrived(self) -> None:
+        if not self.arrived:
+            self.arrived = True
+            self.model.decrease_n_pedestrians_not_arrived()
+
     def step(self) -> None:
         """Executes the Pedestrian bottom-to-top decision table (Rows 1 -> 6)."""
         if self.arrived or not self.route:
-            self.arrived = True
+            self._mark_arrived()
             self.stand(increment_wait=False)
             return
 
@@ -147,7 +152,7 @@ class Pedestrian(CellAgent):
     def walk(self) -> None:
         """Advances the pedestrian one step along ``self.route``."""
         if not self.route:
-            self.arrived = True
+            self._mark_arrived()
             return
 
         self.wait = False
@@ -160,7 +165,7 @@ class Pedestrian(CellAgent):
         self.__walk_countdown = WALK_CADENCE_TICKS
 
         if not self.route:
-            self.arrived = True
+            self._mark_arrived()
 
     def stand(self, increment_wait: bool = True) -> None:
         """Keeps the pedestrian stationary on its current cell; consumes patience when waiting."""
@@ -323,6 +328,7 @@ class Pedestrian(CellAgent):
         from agents.vehicle import Vehicle
 
         if not self.route:
+            self._mark_arrived()
             return False
 
         next_step = self.route[0]
