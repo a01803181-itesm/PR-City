@@ -287172,7 +287172,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0f45a7444a63f4f38a2161617ddd875e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -410040,6 +410040,37 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1342954233
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1342954234}
+  m_Layer: 0
+  m_Name: EndManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1342954234
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342954233}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1343297834
 GameObject:
   m_ObjectHideFlags: 0
@@ -435290,6 +435321,10 @@ PrefabInstance:
     - target: {fileID: 8128668236925612103, guid: 6ad55aad9d36c46a8a75f2f56ebb2cd9, type: 3}
       propertyPath: m_Name
       value: gojira
+      objectReference: {fileID: 0}
+    - target: {fileID: 8128668236925612103, guid: 6ad55aad9d36c46a8a75f2f56ebb2cd9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8897093224900880590, guid: 6ad55aad9d36c46a8a75f2f56ebb2cd9, type: 3}
       propertyPath: m_LocalScale.x
@@ -687046,3 +687081,4 @@ SceneRoots:
   - {fileID: 1711182877}
   - {fileID: 485760555}
   - {fileID: 1427178504}
+  - {fileID: 1342954234}

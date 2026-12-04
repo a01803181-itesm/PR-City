@@ -9,6 +9,7 @@ public class EndManager : MonoBehaviour
 
     public static void Enviar(string nombre)
     {
+        Debug.Log("Termino");
         OnNotificacion?.Invoke(nombre);
     }
 
