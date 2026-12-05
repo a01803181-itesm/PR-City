@@ -128604,7 +128604,6 @@ MonoBehaviour:
   zmqSubscriber: {fileID: 422876562}
   autoLaunchPython: 1
   agentsEngineFolder: ../../../agents_engine
-  venvPythonRelativePath: .venv/bin/python3
   entryScript: main.py
 --- !u!114 &422876562
 MonoBehaviour:
