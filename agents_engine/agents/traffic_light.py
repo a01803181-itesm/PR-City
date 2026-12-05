@@ -14,6 +14,15 @@ if TYPE_CHECKING:
 
 
 def _same_axis(a: Side, b: Side) -> bool:
+    """Return whether two cardinal ``Side`` directions lie on the same grid axis.
+
+    Args:
+        a (Side): First cardinal direction.
+        b (Side): Second cardinal direction.
+
+    Returns:
+        bool: ``True`` if both lie on the X-axis or both lie on the Z-axis.
+    """
     x_axis = {Side.X_POSITIVE, Side.X_NEGATIVE}
     z_axis = {Side.Z_POSITIVE, Side.Z_NEGATIVE}
     return (a in x_axis and b in x_axis) or (a in z_axis and b in z_axis)
@@ -34,6 +43,15 @@ class TrafficLight(FixedAgent):
         light: TrafficLightColour = TrafficLightColour.YELLOW,
         index: int = 0,
     ) -> None:
+        """Initialise a traffic light agent at ``cell``.
+
+        Args:
+            model (Model): Parent simulation model.
+            cell (Cell): Grid cell hosting the traffic light.
+            direction (Side): Cardinal direction the signal faces.
+            light (TrafficLightColour): Initial signal colour.
+            index (int): Shared logical group index for synchronised signals.
+        """
         super().__init__(model)
         self.cell = cell
         self.__direction = direction
@@ -135,6 +153,15 @@ class VTL(TrafficLight):
         light: TrafficLightColour = TrafficLightColour.YELLOW,
         index: int = 0,
     ) -> None:
+        """Initialise a Vehicular Traffic Light (VTL) with empty PTL pairings and streak counters.
+
+        Args:
+            model (Model): Parent simulation model.
+            cell (Cell): Road cell hosting the VTL.
+            direction (Side): Cardinal direction the VTL faces.
+            light (TrafficLightColour): Initial signal colour (defaults to ``YELLOW``).
+            index (int): Shared logical VTL group index.
+        """
         super().__init__(model, cell, direction, light=light, index=index)
         self.ptls: Set[PTL] = set()
         self.red_wait_ticks: int = 0
@@ -152,6 +179,15 @@ class PTL(TrafficLight):
         light: TrafficLightColour = TrafficLightColour.GREEN,
         index: int = 0,
     ) -> None:
+        """Initialise a Pedestrian Traffic Light (PTL) restricted to ``GREEN``/``RED``.
+
+        Args:
+            model (Model): Parent simulation model.
+            cell (Cell): Pavement/curb cell hosting the PTL.
+            direction (Side): Cardinal direction aligned with the guarded crosswalk strip.
+            light (TrafficLightColour): Initial signal colour (``YELLOW`` is coerced to ``GREEN``).
+            index (int): Shared logical PTL group index.
+        """
         if light == TrafficLightColour.YELLOW:
             light = TrafficLightColour.GREEN
         super().__init__(model, cell, direction, light=light, index=index)
@@ -172,6 +208,11 @@ class PTL(TrafficLight):
         return self._guarded_crosswalks
 
     def _discover_guarded_crosswalks(self) -> Set[Crosswalk]:
+        """Breadth-first search for contiguous ``Crosswalk`` cells aligned with this PTL's axis.
+
+        Returns:
+            Set[Crosswalk]: All connected crosswalk cells along ``self.direction``'s axis.
+        """
         sides = {
             (1, 0): Side.X_POSITIVE,
             (-1, 0): Side.X_NEGATIVE,

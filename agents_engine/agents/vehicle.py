@@ -24,6 +24,14 @@ PATIENCE_MAX = 25
 PATIENCE_CANDIDATES = 4
 
 def _opposite_side(side: Side) -> Side:
+    """Return the cardinal ``Side`` directly opposite to ``side``.
+
+    Args:
+        side (Side): Input cardinal direction.
+
+    Returns:
+        Side: Opposite cardinal direction on the same axis.
+    """
     from model.map.cells import Side
 
     return {
@@ -35,6 +43,14 @@ def _opposite_side(side: Side) -> Side:
 
 
 def _perpendicular_sides(side: Side) -> List[Side]:
+    """Return the two cardinal ``Side`` directions perpendicular to ``side``.
+
+    Args:
+        side (Side): Input cardinal direction.
+
+    Returns:
+        List[Side]: Both lateral directions orthogonal to ``side``.
+    """
     from model.map.cells import Side
 
     if side in (Side.Z_POSITIVE, Side.Z_NEGATIVE):
@@ -73,6 +89,17 @@ class Vehicle(CellAgent):
         capacity: int = 4,
         patience: Optional[int] = None,
     ) -> None:
+        """Initialise a Vehicle agent, register it on its starting Park if applicable, and plan its route.
+
+        Args:
+            model (PRCityModel): Parent simulation model.
+            cell (Cell): Starting grid cell (typically a ``Park`` cell).
+            direction (Side): Initial cardinal heading.
+            destination (Park): Target ``Park`` cell the vehicle aims to reach.
+            capacity (int): Passenger capacity of the vehicle.
+            patience (Optional[int]): Optional patience budget in waiting ticks; when
+                ``None``, sampled uniformly from ``[PATIENCE_MIN, PATIENCE_MAX]``.
+        """
         from model.map.cells import Park as ParkCell
 
         super().__init__(model)
@@ -660,6 +687,14 @@ class Vehicle(CellAgent):
         ]
 
     def _has_active_vehicle(self, cell: Cell) -> bool:
+        """Return ``True`` if ``cell`` currently contains any active non-Park vehicle other than ``self``.
+
+        Args:
+            cell (Cell): Grid cell to inspect.
+
+        Returns:
+            bool: Whether another active vehicle occupies ``cell``.
+        """
         return bool(self._active_vehicles_on(cell))
 
     def detectarColision(self, next_step: Cell) -> bool:
@@ -682,6 +717,15 @@ class Vehicle(CellAgent):
 
     @staticmethod
     def _side_between(origin: Cell, target: Cell) -> Optional[Side]:
+        """Return the cardinal ``Side`` from ``origin`` to an orthogonally adjacent ``target`` cell.
+
+        Args:
+            origin (Cell): Source grid cell.
+            target (Cell): Candidate adjacent grid cell.
+
+        Returns:
+            Optional[Side]: Cardinal step direction, or ``None`` if not orthogonally adjacent.
+        """
         from model.map.cells import Side
 
         sides = {
@@ -696,6 +740,15 @@ class Vehicle(CellAgent):
 
     @classmethod
     def _neighbour_on_side(cls, origin: Cell, target_side: Side) -> Optional[Cell]:
+        """Return the immediate neighbour of ``origin`` lying in ``target_side``, if any.
+
+        Args:
+            origin (Cell): Source grid cell.
+            target_side (Side): Desired cardinal direction.
+
+        Returns:
+            Optional[Cell]: Adjacent cell in ``target_side``, or ``None`` at grid boundaries.
+        """
         for nb in origin.neighborhood:
             if cls._side_between(origin, nb) == target_side:
                 return nb

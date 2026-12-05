@@ -1,4 +1,4 @@
-"""Entry point for running the PR-City Mesa multi-agent simulation."""
+"""Entry point for running the PR-City Mesa multi-agent simulation on Solara."""
 
 from typing import Dict, Any
 import solara
@@ -49,6 +49,14 @@ cell_types = { name: i for i, name in enumerate(cells) }
 colours = ListedColormap(list(cells.values()))
 
 def agentesEnMapa(agent):
+    """Build the Matplotlib portrayal style for a single simulation agent.
+
+    Args:
+        agent: Mesa agent instance (``VTL``, ``PTL``, ``Pedestrian``, or ``Vehicle``).
+
+    Returns:
+        AgentPortrayalStyle: Marker shape, colour, size, and draw order for ``agent``.
+    """
     if isinstance(agent, (VTL, PTL)):
         colores_semaforo = {
             "RED": "#FC1919",
@@ -77,6 +85,11 @@ if "coloresmapapr" not in matplotlib.colormaps:
     matplotlib.colormaps.register(colours, name="coloresmapapr")
 
 def crearMapa(model):
+    """Populate and attach the integer cell-type ``PropertyLayer`` to the model grid.
+
+    Args:
+        model (PRCityModel): Simulation model whose grid will receive the ``"mapa"`` layer.
+    """
     mapa = PropertyLayer (
         name= "mapa",
         dimensions=(model.grid.width, model.grid.height),
@@ -89,13 +102,26 @@ def crearMapa(model):
     model.grid.add_property_layer(mapa)
 
 class PRCityVisualization(PRCityModel):
+    """``PRCityModel`` subclass that registers the cell-type map layer on initialisation."""
+
     def __init__(self, **kwargs):
+        """Initialise the city model and attach the visualisation property layer.
+
+        Args:
+            **kwargs: Keyword arguments forwarded to :class:`PRCityModel` (any
+                ``scenario`` key injected by SolaraViz is stripped).
+        """
         kwargs.pop("scenario", None)
         super().__init__(**kwargs)
         crearMapa(self)
 
 @solara.component
 def MapaFinal(model):
+    """Render the interactive PR-City grid and agents as a Solara Matplotlib component.
+
+    Args:
+        model (PRCityVisualization): Active simulation model instance to render.
+    """
 
     update_counter.get()
 

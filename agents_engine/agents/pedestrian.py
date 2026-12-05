@@ -57,6 +57,16 @@ class Pedestrian(CellAgent):
         destination: Park,
         patience: Optional[int] = None,
     ) -> None:
+        """Initialise a Pedestrian agent and compute its initial walkable route.
+
+        Args:
+            model (PRCityModel): Parent simulation model.
+            cell (Cell): Starting grid cell for the pedestrian.
+            direction (Side): Initial cardinal facing direction.
+            destination (Park): Target ``Park`` cell the pedestrian aims to reach.
+            patience (Optional[int]): Optional patience budget in waiting ticks; when
+                ``None``, sampled uniformly from ``[PATIENCE_MIN, PATIENCE_MAX]``.
+        """
         super().__init__(model)
         self.pos = cell.coordinate
         self.cell = cell
@@ -105,6 +115,7 @@ class Pedestrian(CellAgent):
         return self.__patience_capacity
 
     def _mark_arrived(self) -> None:
+        """Mark the pedestrian as arrived once and decrement the model's active counter."""
         if not self.arrived:
             self.arrived = True
             self.model.decrease_n_pedestrians_not_arrived()

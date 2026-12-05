@@ -20,8 +20,7 @@ agents_engine/
 │   └── map/
 │       ├── cells.py              # Side, CellType, TrafficLightColour, TrafficLightSpec, PRCityCell hierarchy
 │       ├── city.json             # Serialized 38×54 city grid configuration
-│       ├── factory.py            # PRCityFactory singleton grid builder
-│       └── draw-editor/          # Interactive browser-based grid map editor for city.json
+│       └── factory.py            # PRCityFactory singleton grid builder
 └── utils/
     └── logger.py                 # Centralised ANSI-coloured logger with custom SUCCESS level
 ```

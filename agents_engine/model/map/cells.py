@@ -551,10 +551,12 @@ class Footbridge(PRCityCell):
 
     @property
     def vehicular_flows(self) -> Set[Side]:
+        """Set[Side]: Permitted vehicular travel directions passing underneath the footbridge."""
         return self.__vehicular_flows
 
     @property
     def pedestrian_flows(self) -> Set[Side]:
+        """Set[Side]: Permitted pedestrian travel directions along the elevated footbridge deck."""
         return self.__pedestrian_flows
 
     @property
@@ -590,9 +592,22 @@ class Footbridge(PRCityCell):
         return self.pedestrians, self.vehicle
 
     def add(self, agent: Pedestrian | Vehicle) -> None:
+        """Assign ``agent`` to this footbridge cell.
+
+        Args:
+            agent (Pedestrian | Vehicle): Agent entering the footbridge or roadway beneath it.
+        """
         agent.cell = self
 
     def remove(self, agent: Pedestrian | Vehicle) -> Pedestrian | Vehicle:
+        """Detach ``agent`` from this footbridge cell if currently assigned here.
+
+        Args:
+            agent (Pedestrian | Vehicle): Agent leaving the cell.
+
+        Returns:
+            Pedestrian | Vehicle: The detached agent.
+        """
         if agent.cell is self:
             agent.cell = None
         return agent

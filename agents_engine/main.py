@@ -1,3 +1,11 @@
+"""Headless CLI runner that steps the PR-City Mesa model and streams state to Unity over ZeroMQ.
+
+Usage:
+    python main.py [n_vehicles] [n_pedestrians]
+
+Defaults to 10 vehicles and 10 pedestrians when command-line arguments are omitted.
+"""
+
 import sys
 import time
 from model.model import PRCityModel

@@ -30,6 +30,11 @@ class Zeppelin(FixedAgent):
     """Non-agentic GPS service computing congestion-aware shortest routes."""
 
     def __init__(self, model: PRCityModel) -> None:
+        """Initialise the Zeppelin GPS service centred over the city grid.
+
+        Args:
+            model (PRCityModel): Parent simulation model providing the city grid and RNG.
+        """
         super().__init__(model)
         self.pos = model.grid.width // 2, model.grid.height // 2
         self._planned_load: Counter[Tuple[int, int]] = Counter()
@@ -97,6 +102,19 @@ class Zeppelin(FixedAgent):
         blocked_penalties: Optional[Dict[Tuple[int, int], float]],
         strict_flows: bool,
     ) -> List[Cell]:
+        """Run congestion- and turn-aware Dijkstra search from ``origin`` to ``destination``.
+
+        Args:
+            vehicular (bool): ``True`` for road/vehicle routing; ``False`` for walkable pedestrian routing.
+            origin (Cell): Starting grid cell.
+            destination (Cell): Goal grid cell.
+            blocked_penalties (Optional[Dict[Tuple[int, int], float]]): Extra per-coordinate traversal penalties.
+            strict_flows (bool): Whether to strictly enforce directed road/footbridge flow constraints.
+
+        Returns:
+            List[Cell]: Ordered sequence of cells after ``origin`` ending at ``destination``,
+            or an empty list if unreachable.
+        """
         rng = self.model.random
         penalties = blocked_penalties or {}
 
@@ -144,6 +162,16 @@ class Zeppelin(FixedAgent):
 
     @staticmethod
     def _reconstruct(parent: Dict[Cell, Cell], origin: Cell, destination: Cell) -> List[Cell]:
+        """Reconstruct the forward path from ``origin`` (exclusive) to ``destination`` (inclusive).
+
+        Args:
+            parent (Dict[Cell, Cell]): Back-pointer map produced by Dijkstra search.
+            origin (Cell): Starting cell of the search.
+            destination (Cell): Reached goal cell.
+
+        Returns:
+            List[Cell]: Ordered list of cells from the first step after ``origin`` to ``destination``.
+        """
         path: List[Cell] = []
         node = destination
         while node is not origin:
@@ -161,6 +189,19 @@ class Zeppelin(FixedAgent):
         penalties: Dict[Tuple[int, int], float],
         jitter: float,
     ) -> float:
+        """Compute the traversal cost of entering ``target`` given live traffic and planned load.
+
+        Args:
+            vehicular (bool): ``True`` when costing a vehicular move; ``False`` for a pedestrian move.
+            target (Cell): Candidate next cell.
+            destination (Cell): Final goal cell.
+            step_vec (Tuple[int, int]): ``(dx, dz)`` step vector into ``target``.
+            penalties (Dict[Tuple[int, int], float]): Additional coordinate-keyed detour penalties.
+            jitter (float): Small random tie-breaking noise to distribute traffic across equal lanes.
+
+        Returns:
+            float: Positive edge cost for moving into ``target``.
+        """
         if target is destination or target.cell_type.name == "PARK":
             return 1.0
 

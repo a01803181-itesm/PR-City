@@ -14,6 +14,7 @@ PR-City multi-agent urban mobility simulation in Python (Mesa 3.3) and Unity.
 │   ├── agents/                   # Vehicle, Pedestrian, TrafficLight (VTL, PTL)
 │   ├── model/                    # PRCityModel and city map factory/cells/draw-editor
 │   └── utils/                    # Centralised ANSI-coloured logger
+├── draw-editor/          # Interactive browser-based grid map editor for city.json
 ├── docs/                         # Architecture documentation, diagrams, and deliverables
 │   ├── architecture/
 │   │   ├── AGENTS.md

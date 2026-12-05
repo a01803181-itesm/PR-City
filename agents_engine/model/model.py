@@ -36,6 +36,12 @@ class PRCityModel(Model):
     ptls_by_index: Dict[int, List[PTL]]
 
     def __init__(self, *, n_vehicles: int = 19, n_pedestrians: int = 10) -> None:
+        """Build the PR-City grid, traffic light network, Zeppelin GPS, and initial agents.
+
+        Args:
+            n_vehicles (int): Number of :class:`Vehicle` agents to spawn.
+            n_pedestrians (int): Number of :class:`Pedestrian` agents to spawn.
+        """
         super().__init__(rng=None)
 
         self.__city_grid = PRCityFactory.build_city(rng=self.random, force_reload=True)
@@ -126,9 +132,11 @@ class PRCityModel(Model):
             )
 
     def decrease_n_vehicles_not_arrived(self) -> None:
+        """Decrement the count of vehicles that have not yet reached their destination."""
         self.__total_vehicles_not_arrived -= 1
 
     def decrease_n_pedestrians_not_arrived(self) -> None:
+        """Decrement the count of pedestrians that have not yet reached their destination."""
         self.__total_pedestrians_not_arrived -= 1
 
     @property
@@ -217,6 +225,7 @@ class PRCityModel(Model):
         ]
 
         def _vtl_rank_key(idx: int) -> Tuple[float, int, int]:
+            """Compute the priority sort key ``(effective_eta, -effective_load, idx)`` for a VTL group."""
             leader = self.vtls_by_index[idx][0]
             effective_eta = 0.0 if leader.red_wait_ticks >= 8 else float(leader.ETA or 99.0)
             platoon_bonus = (
@@ -387,6 +396,14 @@ class PRCityModel(Model):
 
     @staticmethod
     def _park_exit(cell: Cell) -> Set[Side]:
+        """Return the set of open (non-bordered) cardinal sides leading out of ``cell``.
+
+        Args:
+            cell (Cell): Park cell whose open exits are queried.
+
+        Returns:
+            Set[Side]: Cardinal directions not blocked by ``cell.borders``.
+        """
         borders: Set[Side] = getattr(cell, "borders", set())
         all_sides = {Side.X_POSITIVE, Side.X_NEGATIVE, Side.Z_POSITIVE, Side.Z_NEGATIVE}
         return all_sides.difference(borders)

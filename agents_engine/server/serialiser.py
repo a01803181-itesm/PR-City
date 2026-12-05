@@ -1,3 +1,5 @@
+"""Serialisation helpers converting PR-City Mesa model state into JSON-ready payloads."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Dict, List
@@ -10,10 +12,28 @@ if TYPE_CHECKING:
     from model.model import PRCityModel
 
 def _serialize_side(agent: Any) -> str:
+    """Return the string name of an agent's facing ``Side``, defaulting to ``"X_POSITIVE"``.
+
+    Args:
+        agent (Any): Agent expected to expose an optional ``direction`` enum attribute.
+
+    Returns:
+        str: Enum member name for ``agent.direction``, or ``"X_POSITIVE"`` if unset.
+    """
     direction = getattr(agent, "direction", None)
     return direction.name if direction is not None else "X_POSITIVE"
 
 def serialise_model_state(model: PRCityModel, tick: int) -> Dict[str, Any]:
+    """Snapshot all positioned vehicles, pedestrians, and traffic lights into a JSON-ready dict.
+
+    Args:
+        model (PRCityModel): Simulation model to inspect.
+        tick (int): Current simulation step counter.
+
+    Returns:
+        Dict[str, Any]: Dictionary containing ``tick``, ``vehicles``, ``pedestrians``,
+        ``vtls``, and ``ptls`` lists with coordinates, headings, and status flags.
+    """
     vehicles: List[Dict[str, Any]] = []
     pedestrians: List[Dict[str, Any]] = []
     vtls: List[Dict[str, Any]] = []

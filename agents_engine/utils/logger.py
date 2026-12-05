@@ -1,6 +1,6 @@
 """Centralised logging configuration and ANSI colour formatting for PR City Multi-agents modelling.
 
-Configures custom severity levels such as SUCCESS (level 60) and applies ANSI escape
+Configures custom severity levels such as SUCCESS (level 25) and applies ANSI escape
 colour sequences according to the log record's severity.
 """
 
