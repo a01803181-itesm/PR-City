@@ -18,6 +18,7 @@ PR-City multi-agent urban mobility simulation in Python (Mesa 3.3) and Unity.
 │   ├── architecture/
 │   │   ├── AGENTS.md
 │   │   ├── CITY.md
+│   │   ├── ENVIRONMENT.md
 │   │   ├── OOP_agents_implementation.png
 │   │   ├── city_map.png
 │   │   └── pavement_shapes.png
